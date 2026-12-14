@@ -477,6 +477,9 @@ test("photo upload uses supported JPEG and the existing private object key, then
  });
  const png=Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Wl6Fx0AAAAASUVORK5CYII=","base64");
  await page.getByLabel("Choose a profile photo",{exact:true}).setInputFiles({name:"photo.png",mimeType:"image/png",buffer:png});
+ await expect(page.locator(".photo-consent input")).not.toBeChecked();
+ await expect(page.getByRole("button",{name:"Save photo",exact:true})).toBeDisabled();
+ await page.locator(".photo-consent input").check();
  await page.getByRole("button",{name:"Save photo",exact:true}).click();
  await expect(page.getByText("Your profile photo has been updated.",{exact:true})).toBeVisible();expect(uploads).toBe(1);expect(savedPath).toBe(`${user.id}/avatar.webp`);
  await page.reload();await expect(page.getByRole("img",{name:"Your profile photo",exact:true})).toHaveAttribute("src",/mock-avatar/);
@@ -487,6 +490,9 @@ test("private Storage denial shows a readable error and never claims a photo was
  await page.route(`${backend}/rest/v1/profiles**`,async route=>{if(route.request().method()==="PATCH")profileWrites++;await route.fulfill({json:memberProfile});});
  const png=Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Wl6Fx0AAAAASUVORK5CYII=","base64");
  await page.getByLabel("Choose a profile photo",{exact:true}).setInputFiles({name:"photo.png",mimeType:"image/png",buffer:png});
+ await expect(page.locator(".photo-consent input")).not.toBeChecked();
+ await expect(page.getByRole("button",{name:"Save photo",exact:true})).toBeDisabled();
+ await page.locator(".photo-consent input").check();
  await page.getByRole("button",{name:"Save photo",exact:true}).click();
  await expect(page.getByText(/Photo access was denied/)).toBeVisible();
  await expect(page.getByText("Your profile photo has been updated.",{exact:true})).toHaveCount(0);expect(profileWrites).toBe(0);

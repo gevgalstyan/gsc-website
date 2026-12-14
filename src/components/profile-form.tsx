@@ -5,6 +5,8 @@
  * Profile rows live in Supabase; prepared photos live in profile-avatars Storage.
  */
 
+import { SupportEmail } from "@/components/operator-details";
+import { DataNotice, PhotoConsent } from "@/components/data-notice";
 import { MemberPersonalDetails } from "./member-personal-details";
 import Image from "next/image";
 import { ChangeEvent, FormEvent, useEffect, useRef, useState } from "react";
@@ -49,6 +51,7 @@ export function ProfileForm({
   const [noticeArea,setNoticeArea] = useState<"photo"|"profile">("profile");
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [photoConsent, setPhotoConsent] = useState(false);
   const [cropFile, setCropFile] = useState<File | null>(null);
   const [cropUrl, setCropUrl] = useState<string | null>(null);
   const [cropX, setCropX] = useState(0);
@@ -80,6 +83,7 @@ export function ProfileForm({
     try { await validateAvatarSource(file); await loadAvatarImage(file); }
     catch (error) { setNotice({ kind:"error", text:error instanceof AvatarImageError ? error.message : "We couldn’t read the photo. Try a JPEG file." }); return; }
     if (cropUrl) URL.revokeObjectURL(cropUrl);
+    setPhotoConsent(false);
     setCropFile(file);
     setCropUrl(URL.createObjectURL(file));
     setCropX(0);
@@ -91,7 +95,7 @@ export function ProfileForm({
   // AVATAR UPLOAD
   // ======================================================
   async function saveCroppedPhoto() {
-    if (!cropFile) return;
+    if (!cropFile || !photoConsent) return;
     setNoticeArea("photo"); setUploading(true);
     setNotice(null);
     try {
@@ -224,8 +228,8 @@ export function ProfileForm({
     </div>
     {noticeArea==="photo" && notice && <p className={`form-status ${notice.kind}`} role="status" aria-live="polite">{notice.text}</p>}
     {uploading && <p className="form-status" role="status">Preparing and uploading your photo… Keep this page open.</p>}
-    {cropFile && cropUrl && <div className="modal-backdrop" role="presentation"><section className="avatar-crop-dialog" role="dialog" aria-modal="true" aria-labelledby="avatar-crop-title"><span className="eyebrow">Profile photo</span><h2 id="avatar-crop-title">Frame your photo</h2><p>Move, zoom, and preview the square image before it is saved.</p><div className="avatar-crop-preview"><Image src={cropUrl} alt="Photo crop preview" width={280} height={280} unoptimized style={{ transform: `translate(${cropX * 12}%, ${cropY * 12}%) scale(${cropZoom})` }} /></div><label>Zoom<input type="range" min="1" max="2.5" step="0.05" value={cropZoom} onChange={(event) => setCropZoom(Number(event.target.value))} /></label><label>Horizontal position<input type="range" min="-1" max="1" step="0.05" value={cropX} onChange={(event) => setCropX(Number(event.target.value))} /></label><label>Vertical position<input type="range" min="-1" max="1" step="0.05" value={cropY} onChange={(event) => setCropY(Number(event.target.value))} /></label><div className="public-actions"><button className="button button-outline-dark" type="button" onClick={cancelCrop} disabled={uploading}>Cancel</button><button className="button button-primary" type="button" onClick={saveCroppedPhoto} disabled={uploading}>{uploading ? "Saving…" : "Save photo"}</button></div></section></div>}
-    <form className="account-form" onSubmit={submit} aria-busy={saving}>
+    {cropFile && cropUrl && <div className="modal-backdrop" role="presentation"><section className="avatar-crop-dialog" role="dialog" aria-modal="true" aria-labelledby="avatar-crop-title"><span className="eyebrow">Profile photo</span><h2 id="avatar-crop-title">Frame your photo</h2><p>Move, zoom, and preview the square image before it is saved.</p><div className="avatar-crop-preview"><Image src={cropUrl} alt="Photo crop preview" width={280} height={280} unoptimized style={{ transform: `translate(${cropX * 12}%, ${cropY * 12}%) scale(${cropZoom})` }} /></div><label>Zoom<input type="range" min="1" max="2.5" step="0.05" value={cropZoom} onChange={(event) => setCropZoom(Number(event.target.value))} /></label><label>Horizontal position<input type="range" min="-1" max="1" step="0.05" value={cropX} onChange={(event) => setCropX(Number(event.target.value))} /></label><label>Vertical position<input type="range" min="-1" max="1" step="0.05" value={cropY} onChange={(event) => setCropY(Number(event.target.value))} /></label><PhotoConsent checked={photoConsent} onChange={setPhotoConsent} /><div className="public-actions"><button className="button button-outline-dark" type="button" onClick={cancelCrop} disabled={uploading}>Cancel</button><button className="button button-primary" type="button" onClick={saveCroppedPhoto} disabled={uploading || !photoConsent}>{uploading ? "Saving…" : "Save photo"}</button></div></section></div>}
+    <form className="account-form" onSubmit={submit} aria-busy={saving}><DataNotice kind="profile" />
       <label>Display name<input name="display_name" value={displayName} onChange={(event) => setDisplayName(event.target.value)} maxLength={80} autoComplete="name" required={onboarding} disabled={busy} /></label>
       <label>Telegram username<input name="telegram_username" defaultValue={initialProfile.telegram_username ?? ""} pattern="@?[A-Za-z0-9_]{5,32}" placeholder="@username" disabled={busy} /></label>
       <label>English level<select name="english_level" value={englishLevel} onChange={(event) => setEnglishLevel(event.target.value)} disabled={busy}><option value="">Choose your level</option><option value="beginner">Beginner</option><option value="elementary">Elementary</option><option value="pre-intermediate">Pre-intermediate</option><option value="intermediate">Intermediate</option><option value="upper-intermediate">Upper-intermediate</option><option value="advanced">Advanced</option></select></label>
@@ -236,7 +240,7 @@ export function ProfileForm({
       <div>
         <p className="dashboard-kicker">Account and data</p>
         <h2 id="deletion-request-title">Request account deletion</h2><a href="/privacy-requests/">Виды запросов и безопасная подготовка / Prepare a privacy request</a>
-        <p>A deletion request is reviewed by the club before any account or member data is removed. Your bookings, attendance history, rewards, and question progress may no longer be available afterwards.</p>
+        <p>A deletion request is reviewed by the club before any account or member data is removed. Your bookings, attendance history, rewards, and question progress may no longer be available afterwards. Send your request to <SupportEmail />.</p>
       </div>
       {!deletionRequestOpen ? <button className="button button-outline-dark button-compact" type="button" onClick={() => setDeletionRequestOpen(true)}>Request deletion</button> : <div className="deletion-confirmation">
         <label><input type="checkbox" checked={deletionConfirmed} onChange={(event) => setDeletionConfirmed(event.target.checked)} />I understand that this is a deletion request and that the club will verify it before acting.</label>

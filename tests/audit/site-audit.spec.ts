@@ -59,7 +59,10 @@ test("member loyalty translations, themes and photo preparation",async({page})=>
   await route.fulfill({json:{Key:`profile-avatars/${id}/avatar.webp`}});
  });
  const jpeg=Buffer.from("/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////2wBDAf//////////////////////////////////////////////////////////////////////////////////////wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAX/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwC/AB//2Q==","base64");
- await page.getByLabel("Choose a profile photo").setInputFiles({name:"iphone.jpg",mimeType:"",buffer:jpeg});await expect(page.getByRole("dialog",{name:"Frame your photo"})).toBeVisible();await page.getByRole("button",{name:"Save photo",exact:true}).click();await expect(page.getByText("Your profile photo has been updated.")).toBeVisible();expect(uploads).toBe(1);expect(errors).toEqual([]);
+ await page.getByLabel("Choose a profile photo").setInputFiles({name:"iphone.jpg",mimeType:"",buffer:jpeg});await expect(page.getByRole("dialog",{name:"Frame your photo"})).toBeVisible();await expect(page.locator(".photo-consent input")).not.toBeChecked();
+ await expect(page.getByRole("button",{name:"Save photo",exact:true})).toBeDisabled();
+ await page.locator(".photo-consent input").check();
+ await page.getByRole("button",{name:"Save photo",exact:true}).click();await expect(page.getByText("Your profile photo has been updated.")).toBeVisible();expect(uploads).toBe(1);expect(errors).toEqual([]);
 });
 test("admin legacy profiles load without hiding records; every tab fits both themes",async({page})=>{
  const errors=await setup(page,"admin",true);await page.goto("/admin/");await expect(page.locator(".admin-shell")).toBeVisible();

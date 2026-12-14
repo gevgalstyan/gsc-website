@@ -13,205 +13,123 @@ export const legalDocuments: Record<LegalKind, LegalDocumentData> = {
     "sections": [
       {
         "id": "operator",
-        "title": "Who runs the service",
-        "titleRu": "Кто ведёт сервис",
-        "paragraphs": [
-          "Galstyan’s Speaking Club is founded and hosted by Gevorg Galstyan in Sergiev Posad. The repository identifies the organizer but does not establish the legal identity and address of the personal-data operator.",
-          "Before this revision becomes effective, the owner must confirm the operator’s full legal details and a private contact for data requests. The Contact page and official Telegram community provide the current route to the organizer."
-        ],
+        "titleRu": "Кто отвечает за данные",
+        "title": "Who handles your data",
         "paragraphsRu": [
-          "Основатель и ведущий Galstyan’s Speaking Club в Сергиевом Посаде — Геворг Галстян. В коде указан организатор, но не подтверждены юридический статус и адрес оператора персональных данных.",
-          "До вступления этой редакции в силу владелец должен подтвердить полные сведения об операторе и отдельный контакт для личных запросов. Сейчас связаться с организатором можно через страницу контактов и официальное сообщество Telegram."
+          "За обработку данных клуба отвечает Gevorg Galstyan Araikovich, самозанятый. Адрес для писем и электронная почта указаны в разделе контактов ниже. По вопросам аккаунта и персональных данных пишите напрямую. Не размещайте их в сообществе Telegram.",
+          "Для ответа на обращение и рассмотрения претензий оператор обрабатывает адрес отправителя, имя, дату, текст письма и приложенные вами файлы. Почтовый сервис Beget принимает, хранит и отправляет эту переписку. Предлагаемый срок хранения — до решения вопроса и завершения связанных споров, если закон не требует более длительного срока."
+        ],
+        "paragraphs": [
+          "Gevorg Galstyan Araikovich, self-employed, is the club’s data controller. The contact section below lists the postal and email addresses. Send account and privacy questions directly. Keep personal details out of the Telegram community.",
+          "To answer requests and handle complaints, the controller processes the sender’s email, name, date, message and any attachments you provide. Beget receives, stores and sends this correspondence. Proposed retention runs through resolution of the request and related disputes unless a longer statutory period applies."
         ]
       },
       {
-        "id": "registration",
-        "title": "Registration information",
-        "titleRu": "Данные регистрации",
-        "paragraphs": [
-          "Email registration requests first name, surname, age, nationality, a gender choice, email and acknowledgement of the displayed Terms and Privacy Policy. The gender choices include “Prefer not to say”; the form currently requires a choice, but not disclosure of gender.",
-          "Age is a snapshot, with a recorded date in the planned profile schema; date of birth is not requested. Some additional profile columns are not enabled in the connected database, although registration submissions can still contain these fields in Auth metadata."
-        ],
+        "id": "visits",
+        "titleRu": "Посещение и защита сайта",
+        "title": "Visits and site security",
         "paragraphsRu": [
-          "При регистрации по почте запрашиваются имя, фамилия, возраст, гражданство, вариант пола, адрес почты и подтверждение ознакомления с показанными условиями и политикой. Среди вариантов пола есть «Предпочитаю не указывать»: форма требует выбрать вариант, но не раскрывать пол.",
-          "Возраст — это значение на момент заполнения; предусмотренная схема профиля хранит дату его фиксации. Дата рождения не запрашивается. Часть дополнительных столбцов профиля не включена в подключённой базе, хотя данные регистрации могут содержать эти поля в метаданных Auth."
+          "Открывая страницу, вы передаёте серверу IP-адрес, время, путь запроса и сведения о браузере. Они нужны для доставки страниц, поиска ошибок и защиты от злоупотреблений. Настройки и часть прогресса хранятся в браузере. Просматривать материалы можно без аккаунта.",
+          "При открытии формы входа браузер обращается к Cloudflare Turnstile ещё до отправки формы. Cloudflare получает IP-адрес и технические сигналы браузера для проверки на автоматические запросы. Результат проверки передаётся службе входа."
+        ],
+        "paragraphs": [
+          "When you open a page, the server receives your IP address, request time, path and browser information to deliver pages, diagnose errors and prevent abuse. Your browser stores preferences and some practice progress. You can browse without an account.",
+          "Opening the login form contacts Cloudflare Turnstile before you submit anything. Cloudflare receives your IP address and browser signals to detect automated requests. The sign-in service receives the verification result."
         ]
       },
       {
-        "id": "profile",
-        "title": "Profile and optional information",
-        "titleRu": "Профиль и необязательные сведения",
-        "paragraphs": [
-          "A member profile can contain a display name, Telegram username, English level and uploaded photo. Photo, Telegram username and English level are not required by the normal profile editor; onboarding asks for a display name.",
-          "Legacy accounts may retain the name or image received from a previous sign-in provider. Uploading a new avatar prepares a smaller JPEG in your browser and stores it in a private bucket."
-        ],
+        "id": "account",
+        "titleRu": "Аккаунт и письма",
+        "title": "Account and email",
         "paragraphsRu": [
-          "Профиль может содержать отображаемое имя, имя пользователя Telegram, уровень английского и загруженное фото. Обычная форма не требует фото, Telegram и уровень; при первичной настройке нужно отображаемое имя.",
-          "В прежних аккаунтах могут сохраниться имя или фото от ранее использовавшегося провайдера входа. При загрузке аватара браузер создаёт уменьшенный JPEG и отправляет его в закрытое хранилище."
+          "Регистрация приостановлена. Для входа и восстановления доступа служба авторизации обрабатывает email, пароль при входе, идентификатор аккаунта, данные сеанса и проверки. Для подтверждения адреса и сброса пароля почтовый сервис получает адрес, служебное письмо и ссылку. Не пересылайте такие ссылки.",
+          "В профиле могут быть имя, фамилия, отображаемое имя, уровень английского, имя в Telegram, отметка о знакомстве с сайтом, дата и версия принятых условий. Форма также предусматривает возраст на дату заполнения, страну в поле Nationality и выбор пола, включая отказ от ответа. Цель и необходимость этих трёх полей требуют проверки до возобновления сбора. Не указывайте этническое происхождение.",
+          "Фото необязательно. Браузер готовит обрезанный JPEG. Файл хранится отдельно от профиля, в котором записан путь к нему. Доступ предусмотрен для владельца и уполномоченных администраторов. Публичные изображения сайта хранятся отдельно."
+        ],
+        "paragraphs": [
+          "Registration is paused. Authentication uses your email, password when signing in, account ID, session and verification data to provide or restore access. Email verification and password recovery involve a mail service receiving your address, the service message and a link. Keep these links private.",
+          "Profiles can include first, last and display names, English level, Telegram username, onboarding status and the date and version of accepted terms. The form also includes age when recorded, a country selection labelled Nationality and a gender choice including prefer not to say. The purpose and necessity of these three fields need review before collection resumes. Do not provide ethnicity.",
+          "A photo is optional. Your browser prepares a cropped JPEG. The file is stored separately with a reference in the profile. Access is designed for the member and authorised administrators. Public site images use separate storage."
         ]
       },
       {
-        "id": "activity",
-        "title": "Participation and practice records",
-        "titleRu": "Участие и практика",
-        "paragraphs": [
-          "Member features can record bookings and cancellations, attendance, payment status and recorded amounts/currency, loyalty and special rewards, notifications, explored questions, favorites and continuation state. These records support club operations and your account history.",
-          "The current site has no card-payment checkout. Recording payment status is different from collecting card details or taking an online payment."
-        ],
+        "id": "club",
+        "titleRu": "Встречи, практика и управление",
+        "title": "Meetups, practice and administration",
         "paragraphsRu": [
-          "Функции участника могут хранить записи и отмены, посещения, статус и учтённые суммы и валюту оплаты, обычные и специальные награды, уведомления, изученные вопросы, избранное и продолжение практики. Эти записи нужны для работы клуба и истории в кабинете.",
-          "В текущем сайте нет формы оплаты банковской картой. Учёт статуса оплаты отличается от сбора карточных реквизитов или проведения платежа на сайте."
+          "Для организации встреч и учёта поощрений клуб связывает аккаунт со встречей, статусом записи или отмены, посещением, отметкой об оплате, служебными заметками, начислением, сроком и использованием наград. Новые записи приостановлены. Для оповещений сохраняются сообщения и отметки о прочтении.",
+          "В режиме паузы история вопросов и избранное остаются в браузере даже после входа. Когда синхронизация доступна, для продолжения практики на разных устройствах могут синхронизироваться идентификаторы и даты просмотренных вопросов, избранное и положение в колоде. При входе гостевой прогресс может добавиться к аккаунту.",
+          "У администраторов учитываются также роли, действия, время изменений, связанные записи, версии материалов и загрузки. Это позволяет разграничивать доступ, проверять изменения и разбирать обращения.",
+          "Сайт показывает цену участия. Оплата проходит на месте встречи. Сайт не принимает онлайн-платежи и не собирает реквизиты банковских карт."
+        ],
+        "paragraphs": [
+          "To manage places and rewards, the club links your account to a meetup, booking or cancellation, attendance, payment status, staff notes and reward issue, expiry and redemption. New bookings are paused. Notifications include messages and read status.",
+          "During the pause, question history and favourites stay in the browser even after sign-in. When sync is available, the site can sync question IDs and viewing dates, favourites and deck position. Signing in may merge guest progress into your account.",
+          "Administrator records also include roles, actions, timestamps, affected records, content revisions and uploads to control access, review changes and investigate requests.",
+          "The site displays the attendance price. Payment takes place at the venue. The site takes no online payments and collects no card details."
         ]
       },
       {
-        "id": "purposes",
-        "title": "Purposes and legal bases",
-        "titleRu": "Цели и правовые основания",
-        "paragraphs": [
-          "Email enables account access, verification and recovery. Profile and activity records enable the member interface, event administration, loyalty accounting and synchronization. Security checks protect sign-in and registration from abuse.",
-          "The owner must confirm the necessity and lawful basis of each requested field, especially age, nationality and gender choice. Acceptance of Terms or acknowledgement of a Privacy Policy is not, by itself, a completed separate personal-data consent document."
-        ],
+        "id": "grounds",
+        "titleRu": "На каком основании и как",
+        "title": "Legal grounds and operations",
         "paragraphsRu": [
-          "Почта используется для входа, подтверждения и восстановления доступа. Профиль и история обеспечивают работу кабинета, организацию встреч, учёт лояльности и синхронизацию. Проверки безопасности защищают вход и регистрацию от злоупотреблений.",
-          "Владелец должен подтвердить необходимость и правовое основание для каждого поля, особенно возраста, гражданства и варианта пола. Принятие условий или ознакомление с политикой само по себе не является оформленным отдельным согласием на обработку персональных данных."
-        ]
-      },
-      {
-        "id": "auth",
-        "title": "Authentication",
-        "titleRu": "Вход и пароли",
-        "paragraphs": [
-          "Supabase Auth processes account credentials and verification/recovery links. Passwords are not stored in member profile tables; session tokens are saved in browser local storage by the static application.",
-          "Keep passwords and email links private, and use Log out on shared devices. Existing provider identities are preserved, but the current registration interface offers email/password access rather than promising a Google login button."
+          "Проект оснований по ст. 6 закона № 152-ФЗ: для запрошенного обслуживания, записи и синхронизации — заключение по вашей инициативе или исполнение договора в необходимом объёме. Для ответов на законные требования и обязательного учёта — исполнение закона. Для безопасности и аудита — законные интересы при соблюдении ваших прав. Применимость оснований ещё проверяется.",
+          "Для необязательного фото предусмотрено отдельное согласие. Ознакомление с политикой и принятие условий его не заменяют. Данные собираются от вас, из браузера и от организатора, записываются, систематизируются, накапливаются, хранятся, уточняются, извлекаются, используются, передаются по назначению, блокируются и удаляются или уничтожаются автоматически и вручную."
         ],
-        "paragraphsRu": [
-          "Supabase Auth обрабатывает данные входа и ссылки подтверждения и восстановления. Пароли не хранятся в таблицах профилей; статическое приложение сохраняет токены сессии в локальном хранилище браузера.",
-          "Не передавай пароли и ссылки из писем, а на общих устройствах выходи из аккаунта. Прежние идентичности провайдеров сохраняются, но текущая форма предлагает вход по почте и паролю и не обещает кнопку Google."
-        ]
-      },
-      {
-        "id": "access",
-        "title": "Who can access records",
-        "titleRu": "Кто видит записи",
         "paragraphs": [
-          "The current member area is not a public member directory. Database row-level rules restrict access to personal records; authorized administrators have broader access for bookings, attendance, payments, rewards, member management and audit history.",
-          "Private avatars use temporary signed links subject to storage permissions. Information you post in a Telegram community is governed by that service and the audience you choose; it is not made private by your website account."
-        ],
-        "paragraphsRu": [
-          "Текущий личный кабинет не является публичным каталогом участников. Политики доступа к строкам базы ограничивают личные записи; уполномоченные администраторы имеют расширенный доступ для записей, посещений, оплат, наград, управления участниками и истории действий.",
-          "Для закрытых аватаров используются временные подписанные ссылки с проверкой прав хранилища. Сведения, опубликованные тобой в Telegram, подчиняются правилам сервиса и выбранной аудитории; аккаунт сайта не делает их закрытыми."
+          "Proposed grounds under Article 6 of Federal Law 152-FZ are steps you request to enter a contract or performance as necessary for service, bookings and sync, legal duties for statutory requests and records, and legitimate interests for security and audits subject to your rights. Applicability remains under review.",
+          "Optional photos have a separate consent step. Reading the policy or accepting terms does not provide that consent. Data from you, your browser and the organiser is collected, recorded, organised, accumulated, stored, updated, retrieved, used, shared for its stated purpose, restricted and erased or destroyed by automated and manual means."
         ]
       },
       {
         "id": "providers",
-        "title": "Service providers",
-        "titleRu": "Сторонние сервисы",
-        "paragraphs": [
-          "Timeweb hosts the public website according to the deployment setup supplied by the owner. Supabase provides authentication, database and file storage. Cloudflare Turnstile processes technical security signals, including IP address and browser information, for anti-bot checks.",
-          "Account emails are delivered through the email infrastructure configured for Supabase Auth; the repository includes Resend SMTP setup, but the live provider agreement and delivery configuration need owner confirmation. Opening external social links sends you to those services under their own terms."
-        ],
+        "titleRu": "Доступ и место обработки",
+        "title": "Access and processing locations",
         "paragraphsRu": [
-          "По предоставленной владельцем схеме публичный сайт размещён на Timeweb. Supabase предоставляет вход, базу и файловое хранилище. Cloudflare Turnstile обрабатывает технические сигналы, включая IP-адрес и сведения о браузере, для защиты от ботов.",
-          "Письма об аккаунте доставляются через почтовую инфраструктуру, настроенную для Supabase Auth; код содержит настройку SMTP Resend, но договор и рабочую конфигурацию должен подтвердить владелец. Переход по внешним социальным ссылкам ведёт на сервисы с собственными условиями."
-        ]
-      },
-      {
-        "id": "location",
-        "title": "Processing location and transfers",
-        "titleRu": "Место обработки и передачи",
-        "paragraphs": [
-          "The inspected connected Supabase project is configured in the Paris region (eu-west-3), outside Russia. Hosting the static website on Timeweb does not establish that account data is stored in Russia.",
-          "The owner must review Russian localization and cross-border-transfer requirements, the relevant notifications and provider arrangements before approving this revision. This text does not certify compliance or claim that data stays in Russia."
+          "В этой версии база аккаунтов и вход используют программное обеспечение Supabase на платформе «Татнет». Это отдельная инфраструктура от Supabase Cloud. В типовой конфигурации «Татнет» указывает Россию для PostgreSQL и авторизации, Казань для файлов проекта. Конфигурацию и договор именно этого проекта ещё нужно подтвердить.",
+          "Доступ в пределах задач могут получать уполномоченные представители клуба, поставщики инфраструктуры, доставки почты и защиты форм, а по законному требованию — компетентные органы. Для этой редакции ещё не установлены поставщики публичного хостинга и писем авторизации, страны обработки журналов и копий, доступ поддержки и маршруты передачи данных. При проверке браузера и доставке писем возможна обработка за рубежом.",
+          "До запуска необходимо проверить локализацию при сборе данных граждан РФ по ч. 5 ст. 18 закона № 152-ФЗ, а для трансграничных передач — основания, получателей и отдельное предварительное уведомление Роскомнадзора по ст. 12, когда оно требуется."
         ],
-        "paragraphsRu": [
-          "Проверенный подключённый проект Supabase настроен в регионе Парижа (eu-west-3), за пределами России. Размещение статического сайта на Timeweb не подтверждает хранение данных аккаунтов в России.",
-          "До утверждения редакции владелец должен проверить требования к локализации и трансграничной передаче, необходимые уведомления и отношения с провайдерами. Этот текст не подтверждает соблюдение закона и не утверждает, что данные остаются в России."
-        ]
-      },
-      {
-        "id": "browser",
-        "title": "Browser storage",
-        "titleRu": "Хранилище браузера",
         "paragraphs": [
-          "Local storage keeps the session, theme/language preferences, guest question activity, onboarding hints and pending synchronization changes. Session storage holds a resend-cooldown timestamp. These mechanisms are distinct from cookies.",
-          "The audited source does not install advertising or audience-analytics scripts. Third-party security and hosting behavior must be checked in the deployed environment; see the separate browser-storage notice for details and controls."
-        ],
-        "paragraphsRu": [
-          "Локальное хранилище содержит сессию, тему и язык, гостевую историю вопросов, подсказки первого входа и изменения, ожидающие синхронизации. Сессионное хранилище содержит таймер повторной отправки письма. Это не то же самое, что cookie.",
-          "В проверенном коде нет рекламных скриптов или аналитики аудитории. Поведение сторонней защиты и хостинга нужно проверить на рабочем сайте; сведения и способы управления приведены в отдельном документе о хранилище браузера."
-        ]
-      },
-      {
-        "id": "security",
-        "title": "Security and limitations",
-        "titleRu": "Защита и ограничения",
-        "paragraphs": [
-          "The application uses verified account checks for protected pages, database/storage access rules and time-limited image links. Administrator audit records support review of sensitive changes.",
-          "These controls reduce risk but do not guarantee absolute security. Avoid sending sensitive personal information, passwords or tokens in public messages; request a private conversation for an account issue."
-        ],
-        "paragraphsRu": [
-          "Защищённые страницы проверяют аккаунт; применяются права доступа базы и хранилища, а также временные ссылки на фото. Журнал действий администратора помогает проверять важные изменения.",
-          "Эти меры снижают риск, но не гарантируют абсолютной безопасности. Не отправляй чувствительные сведения, пароли и токены в открытых сообщениях; для вопроса об аккаунте попроси личный разговор."
+          "This version uses Supabase software on Tatnet for accounts and authentication. This infrastructure is separate from Supabase Cloud. Tatnet describes its standard PostgreSQL and authentication hosting as in Russia and project file storage in Kazan. The specific configuration and contract still need confirmation.",
+          "Authorised club representatives, infrastructure, mail and form security providers may receive data for their tasks, as may authorities on lawful request. Public hosting and authentication email providers, log and backup locations, support access and data routes remain unconfirmed for this version. Browser checks and email delivery may involve processing abroad.",
+          "Before launch, collection of Russian citizens’ data needs a localisation review under Article 18(5) of 152-FZ. Cross-border transfers require review of grounds, recipients and any separate prior notice to Roskomnadzor under Article 12."
         ]
       },
       {
         "id": "retention",
-        "title": "Retention and deletion",
-        "titleRu": "Хранение и удаление",
-        "paragraphs": [
-          "A complete retention schedule for accounts, bookings, payment records, logs and backups is not documented in the repository and must be confirmed before approval. No fixed deletion deadline is invented here; applicable statutory duties must be assessed.",
-          "Deleting browser data does not delete server records. The profile interface opens a deletion request in Telegram; the club verifies ownership and reviews any legal retention duties before removing records. It is not an automatic deletion job."
-        ],
+        "titleRu": "Сроки и защита",
+        "title": "Retention and safeguards",
         "paragraphsRu": [
-          "Полные сроки хранения аккаунтов, записей, оплат, журналов и резервных копий в коде не установлены; их нужно подтвердить до утверждения. Здесь не придумывается срок удаления: применимые законные обязанности нужно оценить отдельно.",
-          "Очистка браузера не удаляет записи на сервере. Интерфейс профиля открывает запрос удаления в Telegram; клуб проверяет владение аккаунтом и необходимые сроки хранения до удаления. Это не автоматическая процедура удаления."
+          "Предлагаемые сроки: профиль и прогресс — пока нужен аккаунт, фото — до замены, удаления или отзыва, записи о встречах и наградах — до расчётов, исполнения обязательств и разрешения споров. Записи о проверке безопасности — до завершения разбора инцидента, обязательные документы — на срок по закону. Периоды хранения почты, журналов и смены резервных копий ещё не подтверждены.",
+          "Применяются HTTPS, разграничение доступа по ролям и правила доступа к строкам базы. Для фото предусмотрены временные ссылки. Эти меры снижают риск, но не исключают его. На общем устройстве выйдите из аккаунта."
+        ],
+        "paragraphs": [
+          "Proposed limits are the account’s useful life for profile and progress, replacement, removal or withdrawal for photos, and settlement of obligations and disputes for meetup and reward records. Incident records are needed through investigation and statutory records for the legally required period. Mail and log retention and backup rotation remain unconfirmed.",
+          "Safeguards include HTTPS, role restrictions, database row access policies and temporary photo links. These reduce risk but cannot eliminate it. Sign out on shared devices."
         ]
       },
       {
         "id": "rights",
-        "title": "Requests and controls",
-        "titleRu": "Запросы и управление",
-        "paragraphs": [
-          "You can edit supported profile fields, remove your uploaded avatar and manage question favorites. You can ask the organizer about access, correction, deletion, restrictions or withdrawal of any consent on which processing actually relies; the applicable rights and response periods depend on law.",
-          "For privacy requests, start from Contact and ask for a private reply. Do not post passwords or verification links; the owner must supply a dedicated private contact and a verified request-handling process."
-        ],
+        "titleRu": "Запросы и удаление аккаунта",
+        "title": "Requests and account deletion",
         "paragraphsRu": [
-          "Можно менять доступные поля профиля, удалять загруженный аватар и управлять избранными вопросами. У организатора можно запросить доступ, исправление, удаление, ограничение обработки или отзыв согласия, если обработка на нём основана; права и сроки ответа определяются применимым законом.",
-          "Для запроса о данных начни со страницы контактов и попроси личный ответ. Не публикуй пароли и ссылки подтверждения; владелец должен указать отдельный закрытый контакт и порядок проверки запросов."
-        ]
-      },
-      {
-        "id": "minors",
-        "title": "Age and participation",
-        "titleRu": "Возраст и участие",
-        "paragraphs": [
-          "The current registration validator accepts a non-negative age and does not implement an age threshold or parental-consent workflow. This is a description of the software, not permission for every age to participate.",
-          "The owner must confirm eligibility, arrangements for minors and any required representative consent before finalizing these documents. Ask the organizer about the event’s age conditions."
+          "Можно запросить сведения об обработке и получателях, исправление, блокирование, прекращение обработки, отзыв согласия или удаление данных и аккаунта. Подготовьте текст по ссылке ниже и передайте его оператору лично по согласованному защищённому каналу. Для формального запроса укажите сведения по ст. 14 закона № 152-ФЗ, в том числе данные документа, подтверждение отношений с оператором и подпись. Не размещайте их в открытом доступе. Копирование текста не отправляет запрос.",
+          "По ст. 14 ответ о доступе предоставляется в течение 10 рабочих дней, с мотивированным продлением до 5 рабочих дней. Подтверждённые неточности исправляются в течение 7 рабочих дней. После достижения цели или отзыва согласия при отсутствии другого основания данные подлежат уничтожению, как правило, в течение 30 дней по ст. 21.",
+          "Выход и деактивация не удаляют аккаунт. Запрос требует проверки записей входа, профиля, файлов и связанных данных. Обязательные записи сохраняются отдельно в необходимом объёме. Порядок блокировки копий и повторного удаления после восстановления нужно подтвердить. Обжаловать действия можно в Роскомнадзоре или суде."
         ],
-        "paragraphsRu": [
-          "Текущая проверка регистрации принимает неотрицательный возраст и не содержит возрастного порога или процедуры согласия представителя. Это описание программы, а не разрешение участвовать людям любого возраста.",
-          "До утверждения документов владелец должен определить условия участия несовершеннолетних и необходимые согласия представителей. Возрастные условия встречи уточняй у организатора."
-        ]
-      },
-      {
-        "id": "updates",
-        "title": "Policy changes and status",
-        "titleRu": "Обновления и статус",
         "paragraphs": [
-          "This revision is a review draft, not an approved replacement. Its effective date is intentionally unset, and prior acceptance/version records are unchanged.",
-          "Any approved revision should state its actual effective date and explain material changes. The owner must confirm how members will be notified; this draft does not promise an unimplemented notification channel."
-        ],
-        "paragraphsRu": [
-          "Эта редакция — проект для проверки, а не утверждённая замена. Дата вступления в силу намеренно не назначена; прежние версии и записи о принятии не изменены.",
-          "Утверждённая редакция должна содержать фактическую дату вступления в силу и пояснение важных изменений. Владелец должен определить способ уведомления; проект не обещает несуществующий канал рассылки."
+          "You can request details of processing and recipients, correction, restriction, cessation, withdrawal of consent or deletion of data and your account. Use the template below and deliver it privately to the controller via an agreed secure channel. For a formal request include the details required by Article 14 of 152-FZ, including identity document details, evidence of your relationship with the controller and a signature. Keep these private. Copying a template does not send it.",
+          "Under Article 14, access information is due within 10 working days, with a reasoned extension of up to 5 working days. Confirmed inaccuracies must be corrected within 7 working days. Once the purpose is met or consent withdrawn, where no other basis remains, destruction is generally due within 30 days under Article 21.",
+          "Signing out or deactivating does not erase an account. Deletion requires reviewing authentication records, profile, files and linked data. Legally required records must be limited to what is necessary. Backup restrictions and reapplying erasures after restoration need confirmation. You can complain to Roskomnadzor or go to court."
         ]
       }
     ],
     "reviewIssues": [
-      "Operator identity, postal/private contact and request process",
-      "Purposes, necessity and lawful bases of extra registration fields",
-      "Russian localization, cross-border arrangements and regulator notifications",
-      "Retention/backups, minors and approval/effective date"
+      "Retention and provider routes",
+      "RKN notification outstanding",
+      "Owner approval and effective date"
     ]
   },
   "terms": {
@@ -224,172 +142,85 @@ export const legalDocuments: Record<LegalKind, LegalDocumentData> = {
     "sections": [
       {
         "id": "service",
-        "title": "The club and website",
-        "titleRu": "Клуб и сайт",
-        "paragraphs": [
-          "Galstyan’s Speaking Club supports in-person English conversation meetups in Sergiev Posad and a question library for practice. It is not described as a formal accredited school, and no certificate or fluency result is promised."
-        ],
+        "titleRu": "Возможности сайта",
+        "title": "What the site offers",
         "paragraphsRu": [
-          "Galstyan’s Speaking Club организует очную разговорную практику на английском в Сергиевом Посаде и предоставляет библиотеку вопросов. Клуб не заявлен как аккредитованная школа; сертификат и конкретный результат владения языком не обещаются."
-        ]
-      },
-      {
-        "id": "eligibility",
-        "title": "Eligibility and accounts",
-        "titleRu": "Участие и аккаунты",
-        "paragraphs": [
-          "Use accurate information and keep your credentials private. Current sign-up and login use email/password with email verification; legacy provider accounts remain supported through existing identities and recovery paths.",
-          "The owner must confirm event eligibility and arrangements for minors. The software’s age field is not an eligibility policy; contact the organizer before booking for a minor."
+          "Galstyan’s Speaking Club — разговорный клуб английского языка в Сергиевом Посаде. Ведущий — Геворг Галстян. На сайте можно изучать расписание и практиковаться с вопросами. Для участников предусмотрены личный кабинет, история практики, избранное, встречи и награды. Регистрация и новая запись временно приостановлены.",
+          "Встречи проводит самозанятый Gevorg Galstyan Araikovich. Письменные претензии можно направить по почтовому или электронному адресу в конце документа."
         ],
-        "paragraphsRu": [
-          "Указывай достоверные сведения и сохраняй данные входа в тайне. Текущие регистрация и вход используют почту и пароль с подтверждением адреса; прежние аккаунты провайдеров сохраняются через существующие идентичности и восстановление доступа.",
-          "Владелец должен подтвердить требования к участникам и условия для несовершеннолетних. Поле возраста в программе не устанавливает правила допуска; перед записью несовершеннолетнего свяжись с организатором."
-        ]
-      },
-      {
-        "id": "bookings",
-        "title": "Booking and availability",
-        "titleRu": "Запись и доступность",
         "paragraphs": [
-          "A verified account is required for website bookings. A place is confirmed only after the booking succeeds; capacity, publication status and booking windows can prevent a reservation.",
-          "Read the event’s date, Moscow time, venue, capacity, price and instructions. Schedules or venues can change; check current details and announcements rather than relying on an old screenshot."
-        ],
-        "paragraphsRu": [
-          "Для записи на сайте нужен подтверждённый аккаунт. Место подтверждается только после успешного бронирования; лимит, статус публикации и сроки записи могут препятствовать записи.",
-          "Проверь дату, московское время, место, вместимость, цену и указания. Расписание и площадка могут меняться; сверяй актуальное описание и объявления, а не старый скриншот."
-        ]
-      },
-      {
-        "id": "payments",
-        "title": "Prices and payments",
-        "titleRu": "Цены и оплата",
-        "paragraphs": [
-          "Use the price and currency on the published event. The current website records payment status and has no card-payment checkout; confirm payment method, timing and any venue purchases with the organizer before paying.",
-          "This draft does not set a standard price, deposit, fee or purchase requirement. Commercial terms still need owner confirmation and must be clearly disclosed for the relevant event."
-        ],
-        "paragraphsRu": [
-          "Ориентируйся на цену и валюту опубликованного события. Текущий сайт хранит статус оплаты и не имеет формы карточного платежа; способ, срок оплаты и покупки на площадке уточняй у организатора заранее.",
-          "Этот проект не устанавливает единую цену, предоплату, комиссию или обязательную покупку. Коммерческие условия должен подтвердить владелец и понятно раскрыть для соответствующей встречи."
-        ]
-      },
-      {
-        "id": "cancellation",
-        "title": "Cancellation, changes and refunds",
-        "titleRu": "Отмена, изменения и возврат",
-        "paragraphs": [
-          "Use the booking cancellation control when available, or contact the organizer. The system preserves cancellation history; a status change is not a payment refund.",
-          "Cancellation/refund deadlines and handling of a cancelled or rescheduled event must be confirmed by the owner and disclosed before purchase. No blanket non-refund rule, penalty or waiver of mandatory consumer rights is introduced here."
-        ],
-        "paragraphsRu": [
-          "Используй доступную кнопку отмены или свяжись с организатором. История отмен сохраняется; изменение статуса не означает возврат платежа.",
-          "Сроки отмены и возврата, а также действия при переносе или отмене встречи должен подтвердить владелец и раскрыть до оплаты. Здесь не вводятся безусловный отказ в возврате, штраф или отказ от обязательных прав потребителя."
-        ]
-      },
-      {
-        "id": "conduct",
-        "title": "Respectful participation",
-        "titleRu": "Уважительное общение",
-        "paragraphs": [
-          "Use the website and meetups lawfully and respectfully. Harassment, discrimination, threats, spam, impersonation and attempts to access another account or bypass security are not acceptable.",
-          "Respect other participants’ privacy. Do not share someone else’s personal information, account links or photographs without the necessary permission."
-        ],
-        "paragraphsRu": [
-          "Пользуйся сайтом и участвуй во встречах законно и уважительно. Недопустимы травля, дискриминация, угрозы, спам, выдача себя за другого и попытки доступа к чужому аккаунту или обхода защиты.",
-          "Уважай приватность участников. Не распространяй чужие личные сведения, ссылки аккаунта и фотографии без необходимых разрешений."
-        ]
-      },
-      {
-        "id": "content",
-        "title": "Practice content",
-        "titleRu": "Материалы для практики",
-        "paragraphs": [
-          "Questions are conversation prompts, not professional, medical or legal advice. You may skip a topic you do not wish to discuss; the library includes different difficulty levels and does not guarantee that every event suits an absolute beginner."
-        ],
-        "paragraphsRu": [
-          "Вопросы предназначены для общения, а не для профессиональных, медицинских или юридических рекомендаций. Можно пропустить нежелательную тему; разные уровни вопросов не гарантируют пригодность каждой встречи для начинающего с нуля."
-        ]
-      },
-      {
-        "id": "loyalty",
-        "title": "Loyalty rewards",
-        "titleRu": "Награды лояльности",
-        "paragraphs": [
-          "Six visits recorded as attended and paid qualify for one free-meetup reward under the existing ledger rules. Unpaid visits, no-shows and reward-funded visits do not advance the card; a booking alone is not attendance.",
-          "An available reward does not reserve a seat. The organizer records eligible redemption; rewards can have an expiry, and redemption requires an available, unexpired reward. No unimplemented tier benefits are promised."
-        ],
-        "paragraphsRu": [
-          "Шесть встреч, отмеченных как посещённые и оплаченные, дают одну бесплатную встречу по действующим правилам учёта. Неоплаченные посещения, пропуски и встречи по награде карту не продвигают; бронирование не равно посещению.",
-          "Доступная награда не резервирует место. Организатор отмечает её использование; у награды может быть срок, а использовать можно только доступную и непросроченную награду. Преимущества несуществующих уровней не обещаются."
+          "Galstyan’s Speaking Club is an English conversation club in Sergiev Posad hosted by Gevorg Galstyan. You can browse the schedule and practise with questions. Member features include a dashboard, practice history, favourites, meetups and rewards. Registration and new bookings are temporarily paused.",
+          "Gevorg Galstyan Araikovich, self-employed, runs the meetups. You can send complaints by post or email using the contact details below."
         ]
       },
       {
         "id": "access",
-        "title": "Account access and requests",
-        "titleRu": "Доступ и запросы по аккаунту",
-        "paragraphs": [
-          "Contact the organizer about a security issue, disputed restriction or deletion request. The current interface does not implement a self-service suspension or instant account-deletion workflow.",
-          "The owner must define a fair process for any suspension or termination, including handling existing bookings and payments. This draft does not create an unrestricted right to remove paid access without considering applicable law."
-        ],
+        "titleRu": "Аккаунт и общение",
+        "title": "Accounts and conduct",
         "paragraphsRu": [
-          "По вопросам безопасности, спорного ограничения доступа или удаления обращайся к организатору. Текущий интерфейс не содержит самостоятельной приостановки или мгновенного удаления аккаунта.",
-          "Владелец должен определить справедливый порядок ограничения и прекращения доступа, включая судьбу записей и оплаты. Проект не вводит безусловное право лишать оплаченного участия без учёта применимого закона."
+          "Используйте свой адрес и достоверные данные, храните пароль и ссылки входа в тайне. Сообщите организатору о чужом доступе. Не пытайтесь получить чужие данные или обойти ограничения. Администраторы используют доступ только для задач клуба.",
+          "На встречах уважайте собеседников, давайте другим высказаться. Недопустимы травля, угрозы, дискриминация и спам. Не публикуйте чужие сообщения, фото или записи встречи без необходимых разрешений."
+        ],
+        "paragraphs": [
+          "Use your own email and accurate information. Keep passwords and login links private and report unauthorised access. Do not access other people’s data or bypass restrictions. Administrators may use their access only for club duties.",
+          "Respect other speakers and give everyone a turn. Harassment, threats, discrimination and spam are unacceptable. Do not publish others’ messages, photos or recordings of a meetup without the necessary permissions."
         ]
       },
       {
-        "id": "privacy",
-        "title": "Personal information",
-        "titleRu": "Личные данные",
-        "paragraphs": [
-          "The Privacy Policy describes account, participation and practice records and third-party processing. Browser storage is explained separately; acknowledgement of these notices is not a substitute for any separate consent that applicable law requires."
-        ],
+        "id": "booking",
+        "titleRu": "Запись и отмена",
+        "title": "Booking and cancellation",
         "paragraphsRu": [
-          "В политике конфиденциальности описаны данные аккаунта, участия и практики, а также обработка сторонними сервисами. Хранилище браузера описано отдельно; ознакомление с документами не заменяет отдельное согласие, если оно требуется законом."
+          "Когда запись открыта, войдите, проверьте дату, место и наличие мест в карточке встречи. Дождитесь подтверждения в аккаунте. Если запись закрыта или мест нет, кнопка недоступна. При изменении планов выберите отмену у подтверждённой записи и проверьте результат. Если кнопки нет или возникла ошибка, свяжитесь с организатором.",
+          "Организатор отмечает посещения и статус оплаты. Условия и срок доступной награды смотрите в кабинете. Если обнаружите ошибку в истории, сообщите дату встречи организатору."
+        ],
+        "paragraphs": [
+          "When bookings are open, sign in and check the date, venue and availability on the meetup page. Wait for account confirmation. Booking is unavailable when closed or full. If plans change, cancel the confirmed booking and check the result. Contact the organiser if the control is missing or fails.",
+          "The organiser records attendance and payment status. Check your dashboard for available reward conditions and expiry. To report a history error, tell the organiser the meetup date."
         ]
       },
       {
-        "id": "availability",
-        "title": "Interruptions and responsibility",
-        "titleRu": "Перерывы и ответственность",
-        "paragraphs": [
-          "The website, network or third-party services can be unavailable, and a meetup is not guaranteed merely because it was once listed. Contact the organizer if access problems affect an existing booking.",
-          "The service cannot guarantee a learning result or uninterrupted access. Nothing in this draft excludes responsibility or mandatory remedies that cannot lawfully be excluded."
-        ],
+        "id": "cost",
+        "titleRu": "Цена и оплата",
+        "title": "Price and payment",
         "paragraphsRu": [
-          "Сайт, сеть и сторонние сервисы могут быть недоступны; прежняя публикация встречи сама по себе не гарантирует её проведение. Если сбой затронул запись, свяжись с организатором.",
-          "Сервис не гарантирует учебного результата или непрерывного доступа. Проект не исключает ответственность и обязательные способы защиты, которые нельзя отменить законом."
+          "Стоимость участия указана в карточке встречи. Оплата производится на месте проведения встречи. Сайт не принимает онлайн-платежи и не собирает реквизиты банковских карт. В личном кабинете может отображаться отметка об оплате. Отмена записи сама по себе не оформляет возврат.",
+          "Если применяется законодательство о защите прав потребителей, вы вправе отказаться от услуги в любое время с оплатой фактически понесённых исполнителем расходов, связанных с исполнением этого договора (ст. 32 закона РФ № 2300-1). Для расчёта возврата направьте исполнителю требование. Иные законные права сохраняются."
+        ],
+        "paragraphs": [
+          "The meetup listing shows the attendance price. Pay at the meeting venue. The website takes no online payments and collects no card details. Your account may show payment status. Cancelling a booking does not itself issue a refund.",
+          "Where Russian consumer law applies, you may cancel a service at any time subject to paying expenses actually incurred by the provider in performing that contract (Article 32 of Law 2300-1). Request a refund calculation from the provider. Other statutory rights remain intact."
         ]
       },
       {
-        "id": "law",
-        "title": "Law and disputes",
-        "titleRu": "Закон и споры",
-        "paragraphs": [
-          "The club operates in Russia; mandatory applicable law must be respected. The operator’s legal status and the appropriate dispute-handling disclosures need confirmation.",
-          "Start with the Contact page for a problem. No mandatory arbitration agreement, invented court venue or waiver of consumer rights is imposed by this draft."
-        ],
+        "id": "materials",
+        "titleRu": "Права на материалы",
+        "title": "Content rights",
         "paragraphsRu": [
-          "Клуб работает в России; обязательные нормы применимого права подлежат соблюдению. Юридический статус оператора и необходимые сведения о рассмотрении споров нужно подтвердить.",
-          "При возникновении проблемы начни со страницы контактов. Проект не вводит обязательный арбитраж, выдуманную подсудность или отказ от прав потребителя."
+          "Используйте вопросы для личной практики. Права на тексты, изображения и оформление принадлежат соответствующим правообладателям. Для перепубликации или продажи материалов требуется разрешение, кроме случаев, предусмотренных законом. Загружайте только изображения, которыми вправе пользоваться."
+        ],
+        "paragraphs": [
+          "Use questions for personal practice. Text, images and design belong to their respective rights holders. Unless the law allows otherwise, obtain permission to republish or sell materials. Upload only images you have the right to use."
         ]
       },
       {
-        "id": "changes",
-        "title": "Changes, date and contact",
-        "titleRu": "Изменения, дата и контакты",
-        "paragraphs": [
-          "This proposed revision is not yet effective. The previously published Terms and recorded version remain available below; no past acceptance is rewritten.",
-          "Before approval, the owner must complete the legal/commercial details, set an actual effective date and decide how material changes will be communicated. Use Contact for questions and request a private reply for personal matters."
-        ],
+        "id": "disputes",
+        "titleRu": "Ограничения, ответственность и претензии",
+        "title": "Restrictions, responsibility and complaints",
         "paragraphsRu": [
-          "Предложенная редакция ещё не вступила в силу. Ниже доступны прежние опубликованные условия; записи о принятии не переписываются.",
-          "До утверждения владелец должен дополнить юридические и коммерческие сведения, назначить фактическую дату и определить способ сообщения о важных изменениях. Вопросы направляй через контакты; для личных тем попроси закрытый ответ."
+          "При угрозе безопасности или нарушении правил организатор может соразмерно ограничить доступ на время проверки. Попросить пересмотр или сообщить о проблеме можно через контакты клуба. Укажите дату, описание и желаемое решение без паролей и кодов.",
+          "Возможны перерывы в работе сайта. Результат практики зависит в том числе от участия. Ответственность сторон определяется правом РФ. Эти условия не исключают предусмотренную законом ответственность, право на возмещение вреда, обращение в Роспотребнадзор или выбор суда в случаях, установленных законом."
+        ],
+        "paragraphs": [
+          "For security threats or rule violations, the organiser may proportionately restrict access during review. Use club contacts to request reconsideration or report a problem. Include the date, what happened and the outcome you seek, without passwords or codes.",
+          "Service interruptions are possible. Practice outcomes depend in part on participation. Russian law governs responsibility. These terms preserve statutory liability, the right to compensation, complaints to Rospotrebnadzor and any statutory choice of court."
         ]
       }
     ],
     "reviewIssues": [
-      "Legal operator details and private contact",
-      "Participation/minors, payments, cancellations and refunds",
-      "Fair suspension/dispute procedures and actual effective date"
+      "Retention and provider routes",
+      "RKN notification outstanding",
+      "Owner approval and effective date"
     ]
   },
   "cookies": {
@@ -401,112 +232,80 @@ export const legalDocuments: Record<LegalKind, LegalDocumentData> = {
     "effectiveDate": null,
     "sections": [
       {
-        "id": "technologies",
-        "title": "Different browser technologies",
-        "titleRu": "Разные технологии браузера",
-        "paragraphs": [
-          "A cookie is sent with matching network requests. Local storage remains in a browser’s site data, while session storage is scoped to a tab’s session; neither should simply be called a cookie.",
-          "The static application does not write first-party cookies in the audited source. This does not certify that hosting or third-party security services never use cookies in production."
-        ],
+        "id": "basics",
+        "titleRu": "Что остаётся в браузере",
+        "title": "What stays in your browser",
         "paragraphsRu": [
-          "Cookie передаётся с подходящими сетевыми запросами. Локальное хранилище остаётся в данных сайта в браузере, а сессионное связано с сеансом вкладки; их нельзя просто называть cookie.",
-          "Проверенный код статического приложения не записывает собственные cookie. Это не подтверждает полного отсутствия cookie у хостинга и сторонних служб безопасности на рабочем сайте."
+          "Cookie — небольшая запись, которую браузер может отправлять с запросами. Данные localStorage и sessionStorage читает код страницы. При проверке гостевых страниц и входа до отправки формы собственных cookie сайта не обнаружено. Для входа используется localStorage."
+        ],
+        "paragraphs": [
+          "A cookie is a small record the browser can send with requests. Page scripts read localStorage and sessionStorage. We observed no first-party cookies when browsing as a guest or opening login before submission. Sign-in uses localStorage."
         ]
       },
       {
         "id": "session",
-        "title": "Essential account access",
-        "titleRu": "Доступ к аккаунту",
-        "paragraphs": [
-          "Supabase Auth uses a local-storage key in the sb-…-auth-token family for the saved session; PKCE recovery/callback flows may also use a temporary verifier. Session refresh and expiry are managed by the SDK, so there is no universal storage lifetime asserted here.",
-          "Blocking access to browser storage can prevent persistent sign-in. Use Log out on shared devices; clearing site data can also remove the session and unfinished verification context."
-        ],
+        "titleRu": "Вход и безопасность",
+        "title": "Sign-in and security",
         "paragraphsRu": [
-          "Supabase Auth сохраняет сессию в локальном ключе семейства sb-…-auth-token; для PKCE-переходов может временно сохраняться код проверки. Обновление и срок сессии управляются SDK, поэтому здесь не устанавливается единый срок хранения.",
-          "Блокировка хранилища может мешать постоянному входу. На общих устройствах выходи из аккаунта; очистка данных сайта также удаляет сессию и незавершённые сведения подтверждения."
+          "В localStorage служба входа хранит сеанс, в том числе токены доступа и обновления. Он может обновляться и сохраняться после закрытия браузера. Выход удаляет локальный сеанс. При обмене кода входа может временно сохраняться проверочная строка PKCE до обмена или очистки данных.",
+          "В sessionStorage метка gsc:email-resend-after ограничивает повторную отправку письма на 60 секунд. После этого она не препятствует отправке, но сама запись может оставаться до закрытия вкладки или очистки, а при восстановлении вкладки — дольше."
+        ],
+        "paragraphs": [
+          "The authentication service stores the session, including access and refresh tokens, in localStorage. It can refresh and persist across browser restarts. Signing out clears the local session. A temporary PKCE verifier may remain until code exchange or storage removal.",
+          "The sessionStorage timestamp gsc:email-resend-after limits email resends for 60 seconds. It stops blocking after that but can remain until you close the tab or clear storage, possibly longer if you restore the tab."
         ]
       },
       {
         "id": "preferences",
-        "title": "Preferences and hints",
-        "titleRu": "Настройки и подсказки",
-        "paragraphs": [
-          "The keys gsc-theme and gsc-language remember theme and the translated-interface preference. Onboarding guidance also uses a local dismissal flag so a hint need not reappear repeatedly.",
-          "These preferences stay in that browser until changed or cleared; they are not an advertising profile. If storage is unavailable, durable preference saving may not work."
-        ],
+        "titleRu": "Язык, тема и подсказки",
+        "title": "Language, theme and tips",
         "paragraphsRu": [
-          "Ключи gsc-theme и gsc-language запоминают тему и язык переведённых разделов. Для подсказок первого входа также используется локальная отметка скрытия, чтобы не показывать их постоянно.",
-          "Настройки остаются в браузере до изменения или очистки; это не рекламный профиль. При недоступном хранилище постоянное сохранение настроек может не работать."
+          "В localStorage ключи gsc-language и gsc-theme запоминают выбранный язык и оформление. Отметка о просмотре подсказок связана с участником. У этих записей нет заданного срока: они остаются до изменения, очистки или удаления браузером."
+        ],
+        "paragraphs": [
+          "The localStorage keys gsc-language and gsc-theme remember your language and appearance choices. A member-specific flag remembers onboarding. These records have no fixed expiry and remain until changed, cleared or evicted by the browser."
         ]
       },
       {
-        "id": "questions",
-        "title": "Question practice and synchronization",
-        "titleRu": "Практика и синхронизация вопросов",
-        "paragraphs": [
-          "Local keys gsc_question_progress_v3, gsc_question_favorites_v1 and gsc_question_deck_state_v1 keep guest activity; an older gsc_seen_questions_v2 key may be read for compatibility. Per-account gsc_question_account_merge_v1:… and gsc_question_pending_v1:… keys track imports and pending changes.",
-          "The account synchronizes supported question data with Supabase. Wait for pending changes to finish before clearing local data; clearing the browser does not delete records already stored in the account."
-        ],
+        "id": "practice",
+        "titleRu": "Вопросы и синхронизация",
+        "title": "Questions and sync",
         "paragraphsRu": [
-          "Локальные ключи gsc_question_progress_v3, gsc_question_favorites_v1 и gsc_question_deck_state_v1 хранят гостевую практику; старый gsc_seen_questions_v2 может читаться для совместимости. Ключи аккаунта gsc_question_account_merge_v1:… и gsc_question_pending_v1:… отслеживают перенос и ожидающие изменения.",
-          "Доступные данные вопросов синхронизируются с Supabase. Перед очисткой дождись отправки изменений; очистка браузера не удаляет уже сохранённые записи аккаунта."
+          "Просмотренные вопросы, избранное и состояние колоды гостя остаются в localStorage без таймера. Сейчас синхронизация приостановлена, поэтому этот режим действует и после входа. После успешного переноса в аккаунт гостевые записи очищаются, а отметка о переносе остаётся. Несохранённые изменения могут ожидать синхронизации под идентификатором пользователя. После успешной отправки очередь очищается."
+        ],
+        "paragraphs": [
+          "Guest history, favourites and deck state stay in localStorage without a timer. Sync is currently paused, so local practice storage also applies after sign-in. Successful account import clears guest records and leaves a merge flag. Unsynced changes may be queued under your user ID until successfully sent."
         ]
       },
       {
-        "id": "security",
-        "title": "Security and resend cooldown",
-        "titleRu": "Защита и таймер писем",
-        "paragraphs": [
-          "Session storage uses gsc:email-resend-after for the resend cooldown. It is a local UI timer, not a replacement for server-side rate limiting.",
-          "Cloudflare Turnstile runs on authentication forms and processes technical anti-bot signals. A Cloudflare clearance cookie can depend on deployment/widget configuration; its presence, retention and lawful basis must be checked on the live site rather than inferred from this code."
-        ],
+        "id": "third-party",
+        "titleRu": "Проверка Cloudflare",
+        "title": "Cloudflare checks",
         "paragraphsRu": [
-          "Сессионное хранилище использует gsc:email-resend-after для таймера повторной отправки письма. Это локальный таймер интерфейса, а не замена серверному ограничению запросов.",
-          "Cloudflare Turnstile работает в формах входа и обрабатывает технические сигналы защиты от ботов. Наличие cookie допуска Cloudflare зависит от конфигурации; факт использования, срок и правовое основание нужно проверять на рабочем сайте, а не выводить из кода."
-        ]
-      },
-      {
-        "id": "tracking",
-        "title": "Analytics and external services",
-        "titleRu": "Аналитика и внешние сервисы",
-        "paragraphs": [
-          "The audited application contains no Google Analytics, Yandex Metrica, advertising pixel or marketing-cookie integration. The social destinations are ordinary outbound links, not embedded social feeds.",
-          "This source audit cannot verify the host’s logs or all provider-side settings. The owner must confirm those arrangements and reassess consent before adding any non-essential tracking; no pretend accept/reject banner is added here."
+          "При загрузке формы защиты Cloudflare Turnstile получает технические данные браузера. В зависимости от настроек возможны стороннее хранилище и cookie проверки, например cf_clearance при предварительной проверке. Для этого сайта выдача такой cookie и срок её действия не подтверждены. Блокировка может помешать входу."
         ],
-        "paragraphsRu": [
-          "В проверенном приложении нет интеграции Google Analytics, Яндекс Метрики, рекламного пикселя или маркетинговых cookie. Социальные сети открываются обычными ссылками, а не встроенными лентами.",
-          "Проверка кода не подтверждает настройки журналов хостинга и всех провайдеров. Владелец должен проверить их и заново оценить согласие перед добавлением необязательного отслеживания; формальный баннер без реального выбора здесь не добавляется."
+        "paragraphs": [
+          "Loading Cloudflare Turnstile sends browser signals to Cloudflare. Depending on configuration it may use third-party storage and a verification cookie such as cf_clearance with pre-clearance. Issuance and lifetime of that cookie are unconfirmed for this site. Blocking it may interfere with sign-in."
         ]
       },
       {
         "id": "controls",
-        "title": "Managing site data",
-        "titleRu": "Управление данными сайта",
-        "paragraphs": [
-          "Use your browser’s site-data settings for galstyansspeakingclub.ru to inspect or clear cookies and local/session storage. Browser controls differ; blocking cookies alone does not necessarily clear local storage.",
-          "Clearing site data can sign you out, reset preferences and remove guest history or pending synchronization. Request account-data deletion separately through the profile/organizer; do not send storage values or tokens to a public chat."
-        ],
+        "titleRu": "Как удалить данные",
+        "title": "How to clear data",
         "paragraphsRu": [
-          "В настройках данных сайта galstyansspeakingclub.ru можно посмотреть и очистить cookie и локальное/сессионное хранилище. Названия настроек зависят от браузера; блокировка cookie сама по себе не обязательно очищает локальное хранилище.",
-          "Очистка может завершить вход, сбросить настройки и удалить гостевую историю или ожидающую синхронизацию. Удаление данных аккаунта запрашивается отдельно через профиль или организатора; не отправляй содержимое хранилища и токены в открытый чат."
-        ]
-      },
-      {
-        "id": "review",
-        "title": "Review and effective date",
-        "titleRu": "Проверка и дата действия",
-        "paragraphs": [
-          "This is a proposed, source-based storage notice, not a statement that every production provider setting has been verified. The owner must review actual third-party behavior, lawful bases and any consent needs before approving an effective date."
+          "Если синхронизация включена, дождитесь её завершения. Выйдите из аккаунта. В настройках конфиденциальности браузера откройте данные сайтов, найдите адрес клуба и удалите cookie и хранилище сайта. При необходимости отдельно очистите данные стороннего сервиса. Только очистка кеша может оставить записи на месте.",
+          "Вы можете потерять настройки, гостевую историю и неотправленные изменения. Уже сохранённые на сервере данные останутся в аккаунте и могут снова загрузиться при входе. Для их удаления нужен отдельный запрос."
         ],
-        "paragraphsRu": [
-          "Это проект уведомления по результатам проверки кода, а не утверждение о проверке всех настроек рабочего сервиса. До назначения даты действия владелец должен проверить стороннюю обработку, правовые основания и необходимость согласий."
+        "paragraphs": [
+          "If sync is enabled, let it finish. Sign out. In your browser’s privacy settings open site data, find the club address and clear cookies and site storage. Clear the third-party service’s data separately if needed. Clearing only the cache may leave records intact.",
+          "You may lose preferences, guest history and unsent changes. Account data already saved on the server remains and may return when you sign in. Erasure requires a separate request."
         ]
       }
     ],
     "reviewIssues": [
-      "Live hosting/Turnstile cookies, logs and retention",
-      "Lawful bases and any required consent controls",
-      "Operator contact and actual effective date"
+      "Retention and provider routes",
+      "RKN notification outstanding",
+      "Owner approval and effective date"
     ]
   }
 };

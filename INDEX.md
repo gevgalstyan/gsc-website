@@ -101,3 +101,5 @@ Exact routes and page files: [route catalogue](КАРТА_ПРОЕКТА.md#rout
 Не выпускать новый CMS-клиент со старой БД, где проекции нет.
 Фактические права Tatnet SQL Editor, Auth, Storage и Realtime требуют staging-проверки;
 локальные PGlite/mocked browser тесты не подтверждают работоспособность платформы.
+
+[Tatnet legal review and publication blockers](docs/privacy/TATNET-LEGAL-HANDOFF.md) · [Form notices and draft photo consent](src/components/data-notice.tsx) · 14 December 2026

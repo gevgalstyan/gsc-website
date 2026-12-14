@@ -411,10 +411,10 @@ export const faqItems: readonly FaqItem[] = [
     "id": "delete",
     "category": "Member account",
     "question": "How do I delete my account?",
-    "answer": "Account settings contains a deletion-request section that opens Telegram. This sends you to the organizer for a verified request; it is not an instant delete button, and records are not removed merely by opening the link.",
+    "answer": "Use the request template in account settings and email support@galstyansspeakingclub.ru. Deletion requires review and identity verification. Opening the template deletes nothing.",
     "ru": {
       "question": "Как удалить аккаунт?",
-      "answer": "В настройках есть раздел запроса удаления с переходом в Telegram. Он помогает обратиться к организатору для проверки запроса: это не кнопка мгновенного удаления, и сам переход по ссылке ничего не удаляет."
+      "answer": "В настройках аккаунта подготовьте запрос и напишите на support@galstyansspeakingclub.ru. Для удаления потребуется проверка личности. Открытие шаблона ничего не удаляет."
     },
     "links": [
       {
@@ -530,10 +530,10 @@ export const faqItems: readonly FaqItem[] = [
     "id": "payment",
     "category": "Booking and payments",
     "question": "Can I pay online or at the meetup?",
-    "answer": "This website records payment status but does not provide a card checkout in the current implementation. Ask the organizer which payment methods and timing apply to your event, including whether payment on arrival is possible.",
+    "answer": "The meetup listing shows the price. Pay at the venue. The site records payment status but accepts no online payments or card details.",
     "ru": {
       "question": "Можно ли оплатить на сайте или при встрече?",
-      "answer": "Текущая версия сайта хранит статус оплаты, но не содержит формы оплаты банковской картой. Уточни у организатора способы и сроки оплаты выбранной встречи, в том числе возможность оплаты на месте."
+      "answer": "Цена указана в карточке встречи. Оплата на месте. Сайт фиксирует статус оплаты, не принимает онлайн-платежи и не собирает данные карт."
     },
     "links": [
       {
@@ -760,10 +760,10 @@ export const faqItems: readonly FaqItem[] = [
     "id": "requests",
     "category": "Privacy and security",
     "question": "How do I request access, correction or deletion of data?",
-    "answer": "Contact the organizer and describe your request without posting passwords or verification links. Ask for a private reply if using a public Telegram group; the club may need to verify account ownership before acting.",
+    "answer": "Email support@galstyansspeakingclub.ru. Keep passwords and verification links private. The club may need to verify account ownership.",
     "ru": {
       "question": "Как запросить доступ, исправление или удаление данных?",
-      "answer": "Напиши организатору и опиши запрос, не публикуя пароли и ссылки подтверждения. Если пишешь в открытой группе Telegram, попроси личный ответ; перед выполнением запроса может потребоваться проверка владения аккаунтом."
+      "answer": "Напишите на support@galstyansspeakingclub.ru без паролей и ссылок подтверждения. Может потребоваться проверка владения аккаунтом."
     },
     "links": [
       {

@@ -1,6 +1,8 @@
 "use client";
 
+import { isSiteMedia } from "@/lib/site-media";
 import { privacyProtectionEnabled } from "@/lib/privacy-protection";
+import { useDashboardLanguage } from "@/hooks/use-dashboard-language";
 import Image from "next/image";
 import Link from "next/link";
 import { Instagram, Send } from "lucide-react";
@@ -9,6 +11,7 @@ import { socialLinks } from "@/lib/site-data";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 
 export function Footer() {
+  const ru = useDashboardLanguage().language === "ru";
   const [socialsInteracted, setSocialsInteracted] = useState(false);
   const [settings, setSettings] = useState<Record<string, string>>({});
 
@@ -25,7 +28,7 @@ export function Footer() {
     return () => { active = false; };
   }, []);
 
-  const logo = settings["settings.logo"]?.startsWith("/") || settings["settings.logo"]?.startsWith("https://vmvsxxtaqtvaotrooafq.supabase.co/storage/v1/object/public/site-media/") ? settings["settings.logo"] : "/gsc-logo.jpg";
+  const logo = isSiteMedia(settings["settings.logo"]) ? settings["settings.logo"] : "/gsc-logo.jpg";
 
   return (
     <footer className="footer">
@@ -38,7 +41,7 @@ export function Footer() {
       </div>
       <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Galstyan’s Speaking Club</span>
-        <nav className="legal-links" aria-label="Footer navigation"><Link href="/about">About</Link><Link href="/meetups">Meetups</Link><Link href="/questions">Questions</Link><Link href="/how-it-works">How it works</Link><Link href="/community">Community</Link><Link href="/membership">Membership</Link><Link href="/faq">FAQ</Link><Link href="/contact">Contact</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/cookies">Cookies</Link></nav>
+        <nav className="legal-links" aria-label="Footer navigation"><Link href="/about">About</Link><Link href="/meetups">Meetups</Link><Link href="/questions">Questions</Link><Link href="/how-it-works">How it works</Link><Link href="/community">Community</Link><Link href="/membership">Membership</Link><Link href="/faq">FAQ</Link><Link href="/contact">Contact</Link><Link href="/privacy/">{ru ? "Конфиденциальность" : "Privacy"}</Link><Link href="/terms/">{ru ? "Условия" : "Terms"}</Link><Link href="/cookies/">{ru ? "Cookie и хранение" : "Cookies"}</Link><Link href="/privacy-requests/">{ru ? "Запрос о данных" : "Data requests"}</Link></nav>
         <div className={`social-links${socialsInteracted ? " interacted" : ""}`} aria-label="Social media">
           {socialLinks.map((social) => <a className={`social-${social.label.toLowerCase()}`} key={social.label} href={settings[`settings.${social.label.toLowerCase()}_url`] || social.href} target="_blank" rel="noreferrer" aria-label={`Follow GSC on ${social.label}`} onPointerDown={() => setSocialsInteracted(true)} onFocus={() => setSocialsInteracted(true)}>{social.label === "Telegram" ? <Send aria-hidden="true" /> : social.label === "Instagram" ? <Instagram aria-hidden="true" /> : <span aria-hidden="true">{social.label === "Threads" ? "@" : "VK"}</span>}</a>)}
         </div>

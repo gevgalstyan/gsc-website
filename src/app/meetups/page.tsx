@@ -1,3 +1,4 @@
+import { ContactText, SupportEmail } from "@/components/operator-details";
 /**
  * Public meetup listing and auth-aware booking entry point.
  * Stored instants are displayed in Europe/Moscow and availability comes from shared helpers.
@@ -28,7 +29,7 @@ export default async function MeetupsPage() {
         <div className="public-card-grid public-detail-grid">
           <article><Users /><h3>Small-group conversation</h3><p>Meetups are designed so that everyone has room to speak, listen, and meet someone new. The exact capacity comes from the published event.</p></article>
           <article><MessageCircle /><h3>English-first table</h3><p>The club’s stated language rule is English only: use prompts, ask follow-up questions, and keep the conversation moving.</p></article>
-          <article><Check /><h3>Simple booking flow</h3><p>Check the published date, time, place, capacity, price, and booking state. If a booking action is not available, Telegram is the current contact channel.</p></article>
+          <article><Check /><h3>Simple booking flow</h3><p>Check the published date, time, place, capacity, price, and booking state. <ContactText ru="Оплата на месте. Сайт не принимает платежи или данные карт. Вопросы о записи" en="Pay at the venue. The site takes no payments or card details. Booking questions" /> · <SupportEmail /></p></article>
           <article><MapPin /><h3>Local Sergiev Posad club</h3><p>The club is based in Sergiev Posad. The exact venue is only shown when it is part of a real published meetup record.</p></article>
         </div>
       </section>

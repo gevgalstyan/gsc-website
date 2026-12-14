@@ -23,6 +23,6 @@ export function validateRegistration(values: RegistrationFields) {
   if (!validEmail(values.email.trim())) errors.email = "Enter a valid email address.";
   if (values.password.length < 8) errors.password = "Use at least 8 characters.";
   if (values.password !== values.confirmation) errors.confirmation = "Passwords do not match.";
-  if (!values.agreement) errors.agreement = "Please agree to the Terms and Privacy Policy.";
+  if (!values.agreement) errors.agreement = "Please agree to the Terms of Service.";
   return errors;
 }
