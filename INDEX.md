@@ -103,3 +103,5 @@ Exact routes and page files: [route catalogue](КАРТА_ПРОЕКТА.md#rout
 локальные PGlite/mocked browser тесты не подтверждают работоспособность платформы.
 
 For the Tatnet release set NEXT_PUBLIC_LEGAL_EFFECTIVE_DATE to the Moscow publication date (YYYY-MM-DD) and preserve it on later builds. Run the initial publication check with node scripts/verify-tatnet-preview.mjs --release. Leave NEXT_PUBLIC_PHOTO_CONSENT_LEDGER disabled until the separate SQL review and rollout.
+
+[Form notices and draft photo consent](src/components/data-notice.tsx) · 14 December 2026
