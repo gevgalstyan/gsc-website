@@ -55,6 +55,10 @@ export function EmailAuthForm({ initialMode = "login", headingLevel = 1 }: { ini
   async function request(resend = false, form?: FormData) {
     if (lock.current || !configurationReady || (privacyProtectionEnabled && mode === "register")) return;
     setNotice(""); setErrors({});
+    if (mode === "register" && !TERMS_VERSION) {
+      setNotice("Registration is unavailable until the terms version is configured.");
+      return;
+    }
     const address = (form ? String(form.get("email") ?? "") : email).trim();
     setEmail(address);
     const password = String(form?.get("password") ?? "");
@@ -113,7 +117,7 @@ export function EmailAuthForm({ initialMode = "login", headingLevel = 1 }: { ini
         {mode === "register" && <AuthProfileFields errors={errors} />}
         <div className={styles.field}><label htmlFor="auth-email">Email address</label><input id="auth-email" name="email" type="email" autoComplete="email" required defaultValue={email} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "auth-email-error" : undefined} />{errors.email && <small id="auth-email-error" className={styles.error}>{errors.email}</small>}</div>
         {(mode === "register" || mode === "login") && <AuthPasswordInput name="password" label="Password" autoComplete={mode === "login" ? "current-password" : "new-password"} error={errors.password} />}
-        {mode === "register" && <><AuthPasswordInput name="confirmation" label="Confirm password" error={errors.confirmation} /><label className={styles.agreement}><input name="agreement" type="checkbox" required aria-invalid={Boolean(errors.agreement)} aria-describedby={errors.agreement ? "auth-agreement-error" : undefined} /><span>I agree to the <Link href="/terms/#current-policy" target="_blank" rel="noreferrer">Terms of Service</Link>.</span></label>{errors.agreement && <small id="auth-agreement-error" className={styles.error}>{errors.agreement}</small>}</>}
+        {mode === "register" && <><AuthPasswordInput name="confirmation" label="Confirm password" error={errors.confirmation} /><label className={styles.agreement}><input name="agreement" type="checkbox" required aria-invalid={Boolean(errors.agreement)} aria-describedby={errors.agreement ? "auth-agreement-error" : undefined} /><span>I agree to the <Link href="/terms/" target="_blank" rel="noreferrer">Terms of Service</Link>.</span></label>{errors.agreement && <small id="auth-agreement-error" className={styles.error}>{errors.agreement}</small>}</>}
       </fieldset>
       {configurationReady && <AuthCaptcha key={captchaRound} onToken={setToken} />}
       <button className={styles.primary} type="submit" disabled={busy || !configurationReady || !token}>{busy ? "Please wait…" : mode === "register" ? "Sign Up" : mode === "login" ? "Log In" : mode === "verify" ? "Send verification email" : "Send reset link"}</button>

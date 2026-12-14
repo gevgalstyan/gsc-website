@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useDashboardLanguage } from "@/hooks/use-dashboard-language";
 
 const notices = {
-  auth: ["Данные для входа обрабатывает Татнет. При открытии формы Cloudflare Turnstile получает IP-адрес и сведения о браузере. Для восстановления используется email.", "Tatnet handles sign-in data. Opening this form sends IP and browser signals to Cloudflare Turnstile. Recovery uses email."],
+  auth: ["Данные для входа обрабатывает Татнет. Для продолжения загрузите проверку Cloudflare Turnstile. При нажатии Cloudflare получит IP-адрес и сведения о браузере. Для восстановления используется email.", "Tatnet handles sign-in data. To continue, load the Cloudflare Turnstile check. Clicking sends your IP and browser signals to Cloudflare. Recovery uses email."],
   profile: ["Изменения сохраняются в профиле на Татнет. Не указывайте этническое происхождение.", "Changes are stored in your Tatnet profile. Do not enter ethnicity."],
   booking: ["Цена указана в карточке, оплата на месте. Сайт не принимает платежи или данные карт. Запись и отмена связывают аккаунт со встречей и её статусом.", "See the listing for the price and pay at the venue. No online payment or card details are taken. Booking and cancellation link your account to the meetup and booking status."],
   password: ["Новый пароль передаётся службе входа Татнет.", "Your new password goes to Tatnet authentication."],
@@ -27,7 +27,7 @@ export function PhotoConsent({ checked, onChange }: { checked: boolean; onChange
   const { language } = useDashboardLanguage();
   const ru = language === "ru";
   return <fieldset className="photo-consent" lang={language}>
-    <legend>{ru ? "Согласие на обработку фото · проект" : "Photo consent · draft"}</legend>
+    <legend>{ru ? "Согласие на обработку фото" : "Photo consent"}</legend>
     <p>{operatorName} · <SupportEmail /></p>
     <p>{ru ? "Разрешаю оператору клуба получить, сохранить на Татнет и показывать фото мне и администраторам для оформления профиля до замены, удаления или отзыва. Фото необязательно. Удалите его в профиле или отзовите согласие через обращение." : "I allow the club operator to collect and store my photo on Tatnet and show it to me and administrators for my profile until replacement, deletion or withdrawal. The photo is optional. Remove it in your profile or withdraw by request."}</p>
     <Link href="/privacy-requests/" target="_blank" rel="noreferrer">{ru ? "Подготовить обращение" : "Prepare a request"}</Link>

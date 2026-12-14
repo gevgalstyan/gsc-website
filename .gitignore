@@ -42,3 +42,6 @@ Thumbs.db
 .idea/
 .vscode/
 .vercel
+
+# Operator-only review and deployment notes
+/docs/privacy/TATNET-LEGAL-HANDOFF.md

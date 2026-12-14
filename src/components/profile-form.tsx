@@ -14,6 +14,9 @@ import { Camera, Trash2 } from "lucide-react";
 import { AvatarImageError, prepareAvatarImage, validateAvatarSource, loadAvatarImage } from "@/lib/avatar-image";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 
+// Enable only with the separately reviewed database extension.
+const recordConsent = process.env.NEXT_PUBLIC_PHOTO_CONSENT_LEDGER === "enabled";
+const consentVersion = "photo-draft-2026-12-15";
 const AVATAR_BUCKET = "profile-avatars";
 
 type Profile = {
@@ -106,6 +109,10 @@ export function ProfileForm({
       // Legacy object name is enforced by existing database constraints and RLS.
       // Storage serves the JPEG using its explicit MIME type, not this suffix.
       const path = `${userId}/avatar.webp`;
+      if (recordConsent) {
+        const { error } = await client.rpc("record_photo_consent", { p_version: consentVersion, p_granted: true });
+        if (error) throw error;
+      }
       const { error: uploadError } = await client.storage.from(AVATAR_BUCKET).upload(path, blob, {
         cacheControl: "0",
         contentType: blob.type,
@@ -159,6 +166,14 @@ export function ProfileForm({
       return;
     }
 
+    // A ledger outage must never prevent removal of a private photo.
+    let withdrawalFailed = false;
+    if (recordConsent) {
+      try {
+        const result = await client.rpc("record_photo_consent", { p_version: consentVersion, p_granted: false });
+        withdrawalFailed = Boolean(result.error);
+      } catch { withdrawalFailed = true; }
+    }
     const { error: deleteError } = await client.storage.from(AVATAR_BUCKET).remove([avatarPath]);
     if (deleteError) {
       setUploading(false);
@@ -173,7 +188,7 @@ export function ProfileForm({
     }
     setAvatarPath(null);
     replacePreview(initialProfile.avatar_url);
-    setNotice({ kind: "success", text: "Your uploaded photo has been removed." });
+    setNotice(withdrawalFailed ? { kind: "error", text: "Photo removed. Please contact support to confirm consent withdrawal." } : { kind: "success", text: "Your uploaded photo has been removed." });
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {

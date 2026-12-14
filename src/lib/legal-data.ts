@@ -1,15 +1,12 @@
-/** Proposed revisions remain explicitly unapproved. Never infer an effective date from a code edit. */
 export type LegalKind = "privacy" | "terms" | "cookies";
 export type LegalSection = { id: string; title: string; titleRu: string; paragraphs: string[]; paragraphsRu: string[] };
-export type LegalDocumentData = { title: string; titleRu: string; previousDate: string; previousDateRu: string; status: "review-draft"; effectiveDate: null; sections: LegalSection[]; reviewIssues: string[] };
+export type LegalDocumentData = { title: string; titleRu: string; previousDate: string; previousDateRu: string; sections: LegalSection[]; };
 export const legalDocuments: Record<LegalKind, LegalDocumentData> = {
   "privacy": {
     "title": "Privacy Policy",
     "titleRu": "Политика конфиденциальности",
     "previousDate": "October 29, 2026",
     "previousDateRu": "29 октября 2026 года",
-    "status": "review-draft",
-    "effectiveDate": null,
     "sections": [
       {
         "id": "operator",
@@ -17,11 +14,11 @@ export const legalDocuments: Record<LegalKind, LegalDocumentData> = {
         "title": "Who handles your data",
         "paragraphsRu": [
           "За обработку данных клуба отвечает Gevorg Galstyan Araikovich, самозанятый. Адрес для писем и электронная почта указаны в разделе контактов ниже. По вопросам аккаунта и персональных данных пишите напрямую. Не размещайте их в сообществе Telegram.",
-          "Для ответа на обращение и рассмотрения претензий оператор обрабатывает адрес отправителя, имя, дату, текст письма и приложенные вами файлы. Почтовый сервис Beget принимает, хранит и отправляет эту переписку. Предлагаемый срок хранения — до решения вопроса и завершения связанных споров, если закон не требует более длительного срока."
+          "Чтобы ответить на обращение или рассмотреть претензию, оператор обрабатывает имя, адрес отправителя, дату, текст и вложения. Для переписки используется почта Beget. Срок хранения зависит от времени рассмотрения обращения, разрешения связанных споров и обязательных требований закона."
         ],
         "paragraphs": [
           "Gevorg Galstyan Araikovich, self-employed, is the club’s data controller. The contact section below lists the postal and email addresses. Send account and privacy questions directly. Keep personal details out of the Telegram community.",
-          "To answer requests and handle complaints, the controller processes the sender’s email, name, date, message and any attachments you provide. Beget receives, stores and sends this correspondence. Proposed retention runs through resolution of the request and related disputes unless a longer statutory period applies."
+          "To respond to requests and complaints, the controller processes your name, sender address, date, message and attachments. Beget provides the support mailbox. Retention depends on the time needed to handle the request, resolve related disputes and meet statutory requirements."
         ]
       },
       {
@@ -30,11 +27,11 @@ export const legalDocuments: Record<LegalKind, LegalDocumentData> = {
         "title": "Visits and site security",
         "paragraphsRu": [
           "Открывая страницу, вы передаёте серверу IP-адрес, время, путь запроса и сведения о браузере. Они нужны для доставки страниц, поиска ошибок и защиты от злоупотреблений. Настройки и часть прогресса хранятся в браузере. Просматривать материалы можно без аккаунта.",
-          "При открытии формы входа браузер обращается к Cloudflare Turnstile ещё до отправки формы. Cloudflare получает IP-адрес и технические сигналы браузера для проверки на автоматические запросы. Результат проверки передаётся службе входа."
+          "Браузер обращается к Cloudflare Turnstile после нажатия кнопки загрузки проверки. Проверка нужна до отправки формы. Cloudflare получает IP-адрес и технические сигналы браузера для проверки на автоматические запросы. Результат проверки передаётся службе входа."
         ],
         "paragraphs": [
           "When you open a page, the server receives your IP address, request time, path and browser information to deliver pages, diagnose errors and prevent abuse. Your browser stores preferences and some practice progress. You can browse without an account.",
-          "Opening the login form contacts Cloudflare Turnstile before you submit anything. Cloudflare receives your IP address and browser signals to detect automated requests. The sign-in service receives the verification result."
+          "Choosing to load the security check contacts Cloudflare Turnstile. The check is required before submission. Cloudflare receives your IP address and browser signals to detect automated requests. The sign-in service receives the verification result."
         ]
       },
       {
@@ -43,12 +40,12 @@ export const legalDocuments: Record<LegalKind, LegalDocumentData> = {
         "title": "Account and email",
         "paragraphsRu": [
           "Регистрация приостановлена. Для входа и восстановления доступа служба авторизации обрабатывает email, пароль при входе, идентификатор аккаунта, данные сеанса и проверки. Для подтверждения адреса и сброса пароля почтовый сервис получает адрес, служебное письмо и ссылку. Не пересылайте такие ссылки.",
-          "В профиле могут быть имя, фамилия, отображаемое имя, уровень английского, имя в Telegram, отметка о знакомстве с сайтом, дата и версия принятых условий. Форма также предусматривает возраст на дату заполнения, страну в поле Nationality и выбор пола, включая отказ от ответа. Цель и необходимость этих трёх полей требуют проверки до возобновления сбора. Не указывайте этническое происхождение.",
+          "Профиль может содержать имя, фамилию, отображаемое имя, уровень английского, имя пользователя в Telegram, отметку о знакомстве с сайтом, дату и версию принятых условий. В ранее созданных записях могут также храниться возраст на дату заполнения, выбранная страна и ответ на вопрос о поле. Текущая форма редактирования профиля эти три поля не запрашивает.",
           "Фото необязательно. Браузер готовит обрезанный JPEG. Файл хранится отдельно от профиля, в котором записан путь к нему. Доступ предусмотрен для владельца и уполномоченных администраторов. Публичные изображения сайта хранятся отдельно."
         ],
         "paragraphs": [
           "Registration is paused. Authentication uses your email, password when signing in, account ID, session and verification data to provide or restore access. Email verification and password recovery involve a mail service receiving your address, the service message and a link. Keep these links private.",
-          "Profiles can include first, last and display names, English level, Telegram username, onboarding status and the date and version of accepted terms. The form also includes age when recorded, a country selection labelled Nationality and a gender choice including prefer not to say. The purpose and necessity of these three fields need review before collection resumes. Do not provide ethnicity.",
+          "Profiles may include first, last and display names, English level, Telegram username, onboarding status and the date and version of accepted terms. Older records may also contain age when recorded, country selection and a gender response. The current profile editor does not request these three fields.",
           "A photo is optional. Your browser prepares a cropped JPEG. The file is stored separately with a reference in the profile. Access is designed for the member and authorised administrators. Public site images use separate storage."
         ]
       },
@@ -58,13 +55,13 @@ export const legalDocuments: Record<LegalKind, LegalDocumentData> = {
         "title": "Meetups, practice and administration",
         "paragraphsRu": [
           "Для организации встреч и учёта поощрений клуб связывает аккаунт со встречей, статусом записи или отмены, посещением, отметкой об оплате, служебными заметками, начислением, сроком и использованием наград. Новые записи приостановлены. Для оповещений сохраняются сообщения и отметки о прочтении.",
-          "В режиме паузы история вопросов и избранное остаются в браузере даже после входа. Когда синхронизация доступна, для продолжения практики на разных устройствах могут синхронизироваться идентификаторы и даты просмотренных вопросов, избранное и положение в колоде. При входе гостевой прогресс может добавиться к аккаунту.",
+          "В режиме паузы история вопросов и избранное остаются в браузере даже после входа. Когда синхронизация доступна, для продолжения практики на разных устройствах могут синхронизироваться идентификаторы и даты просмотренных вопросов, избранное и положение в колоде. Для переноса гостевого прогресса в аккаунт нужно отдельно подтвердить импорт.",
           "У администраторов учитываются также роли, действия, время изменений, связанные записи, версии материалов и загрузки. Это позволяет разграничивать доступ, проверять изменения и разбирать обращения.",
           "Сайт показывает цену участия. Оплата проходит на месте встречи. Сайт не принимает онлайн-платежи и не собирает реквизиты банковских карт."
         ],
         "paragraphs": [
           "To manage places and rewards, the club links your account to a meetup, booking or cancellation, attendance, payment status, staff notes and reward issue, expiry and redemption. New bookings are paused. Notifications include messages and read status.",
-          "During the pause, question history and favourites stay in the browser even after sign-in. When sync is available, the site can sync question IDs and viewing dates, favourites and deck position. Signing in may merge guest progress into your account.",
+          "During the pause, question history and favourites stay in the browser even after sign-in. When sync is available, the site can sync question IDs and viewing dates, favourites and deck position. Importing guest progress into your account requires a separate action.",
           "Administrator records also include roles, actions, timestamps, affected records, content revisions and uploads to control access, review changes and investigate requests.",
           "The site displays the attendance price. Payment takes place at the venue. The site takes no online payments and collects no card details."
         ]
@@ -74,11 +71,11 @@ export const legalDocuments: Record<LegalKind, LegalDocumentData> = {
         "titleRu": "На каком основании и как",
         "title": "Legal grounds and operations",
         "paragraphsRu": [
-          "Проект оснований по ст. 6 закона № 152-ФЗ: для запрошенного обслуживания, записи и синхронизации — заключение по вашей инициативе или исполнение договора в необходимом объёме. Для ответов на законные требования и обязательного учёта — исполнение закона. Для безопасности и аудита — законные интересы при соблюдении ваших прав. Применимость оснований ещё проверяется.",
+          "Основание по статье 6 закона № 152-ФЗ зависит от цели. Для запрошенных услуг, записи на встречи и синхронизации обрабатываются данные, необходимые для заключения договора по вашей инициативе или его исполнения. Для выполнения обязанностей по учёту и ответов на предусмотренные законом запросы основанием служит закон. Для защиты аккаунтов и проверки действий администраторов учитываются законные интересы оператора при соблюдении ваших прав.",
           "Для необязательного фото предусмотрено отдельное согласие. Ознакомление с политикой и принятие условий его не заменяют. Данные собираются от вас, из браузера и от организатора, записываются, систематизируются, накапливаются, хранятся, уточняются, извлекаются, используются, передаются по назначению, блокируются и удаляются или уничтожаются автоматически и вручную."
         ],
         "paragraphs": [
-          "Proposed grounds under Article 6 of Federal Law 152-FZ are steps you request to enter a contract or performance as necessary for service, bookings and sync, legal duties for statutory requests and records, and legitimate interests for security and audits subject to your rights. Applicability remains under review.",
+          "The basis under Article 6 of Federal Law 152-FZ depends on the purpose. Requested services, bookings and sync involve data necessary to enter a contract at your request or perform it. Statutory records and responses to legally required requests rely on legal duties. Account protection and administrative audits serve the controller’s legitimate interests subject to your rights.",
           "Optional photos have a separate consent step. Reading the policy or accepting terms does not provide that consent. Data from you, your browser and the organiser is collected, recorded, organised, accumulated, stored, updated, retrieved, used, shared for its stated purpose, restricted and erased or destroyed by automated and manual means."
         ]
       },
@@ -87,14 +84,14 @@ export const legalDocuments: Record<LegalKind, LegalDocumentData> = {
         "titleRu": "Доступ и место обработки",
         "title": "Access and processing locations",
         "paragraphsRu": [
-          "В этой версии база аккаунтов и вход используют программное обеспечение Supabase на платформе «Татнет». Это отдельная инфраструктура от Supabase Cloud. В типовой конфигурации «Татнет» указывает Россию для PostgreSQL и авторизации, Казань для файлов проекта. Конфигурацию и договор именно этого проекта ещё нужно подтвердить.",
-          "Доступ в пределах задач могут получать уполномоченные представители клуба, поставщики инфраструктуры, доставки почты и защиты форм, а по законному требованию — компетентные органы. Для этой редакции ещё не установлены поставщики публичного хостинга и писем авторизации, страны обработки журналов и копий, доступ поддержки и маршруты передачи данных. При проверке браузера и доставке писем возможна обработка за рубежом.",
-          "До запуска необходимо проверить локализацию при сборе данных граждан РФ по ч. 5 ст. 18 закона № 152-ФЗ, а для трансграничных передач — основания, получателей и отдельное предварительное уведомление Роскомнадзора по ст. 12, когда оно требуется."
+          "Для входа и работы с аккаунтами эта версия сайта использует программное обеспечение Supabase на платформе «Татнет». В описании стандартной конфигурации «Татнет» указывает Россию для базы PostgreSQL и службы авторизации, Казань для файлов проекта. Эти сведения не определяют место хранения всех копий, журналов и почты.",
+          "В пределах своих задач доступ к данным могут получать уполномоченные представители клуба и поставщики хостинга, почты и защиты форм. Компетентным органам сведения предоставляются по законному требованию. Beget обслуживает почту поддержки. Адрес и содержание писем для входа и восстановления доступа обрабатывают службы доставки электронной почты.",
+          "При загрузке проверки Cloudflare и доставке писем возможна обработка данных за пределами России. Вы можете запросить у оператора сведения о получателях и трансграничной передаче. При переходе по внешним ссылкам, например в Telegram, действуют правила соответствующего сервиса."
         ],
         "paragraphs": [
-          "This version uses Supabase software on Tatnet for accounts and authentication. This infrastructure is separate from Supabase Cloud. Tatnet describes its standard PostgreSQL and authentication hosting as in Russia and project file storage in Kazan. The specific configuration and contract still need confirmation.",
-          "Authorised club representatives, infrastructure, mail and form security providers may receive data for their tasks, as may authorities on lawful request. Public hosting and authentication email providers, log and backup locations, support access and data routes remain unconfirmed for this version. Browser checks and email delivery may involve processing abroad.",
-          "Before launch, collection of Russian citizens’ data needs a localisation review under Article 18(5) of 152-FZ. Cross-border transfers require review of grounds, recipients and any separate prior notice to Roskomnadzor under Article 12."
+          "This version uses Supabase software hosted by Tatnet for authentication and accounts. Tatnet describes its standard PostgreSQL and authentication hosting as in Russia and project file storage in Kazan. This does not establish where every backup, log or email is stored.",
+          "Authorised club representatives, hosting, email and form security providers may receive data for their specific tasks. Authorities may receive information on lawful request. Beget hosts support correspondence. Email delivery services process the address and contents of sign-in and recovery messages.",
+          "Loading Cloudflare verification and delivering email may involve processing outside Russia. You can ask the controller for details of recipients and cross-border transfers. When you follow external links, including Telegram, the destination service’s policies apply."
         ]
       },
       {
@@ -102,11 +99,11 @@ export const legalDocuments: Record<LegalKind, LegalDocumentData> = {
         "titleRu": "Сроки и защита",
         "title": "Retention and safeguards",
         "paragraphsRu": [
-          "Предлагаемые сроки: профиль и прогресс — пока нужен аккаунт, фото — до замены, удаления или отзыва, записи о встречах и наградах — до расчётов, исполнения обязательств и разрешения споров. Записи о проверке безопасности — до завершения разбора инцидента, обязательные документы — на срок по закону. Периоды хранения почты, журналов и смены резервных копий ещё не подтверждены.",
+          "Срок хранения зависит от цели. Для профиля и прогресса это время использования аккаунта, для фото — до замены, удаления или отзыва согласия. Данные встреч и наград нужны до завершения расчётов, обязательств и связанных споров. Срок хранения записей о безопасности зависит от расследования инцидентов, а обязательных документов — от требований закона. Для уточнения сроков хранения переписки, технических журналов и резервных копий обратитесь к оператору.",
           "Применяются HTTPS, разграничение доступа по ролям и правила доступа к строкам базы. Для фото предусмотрены временные ссылки. Эти меры снижают риск, но не исключают его. На общем устройстве выйдите из аккаунта."
         ],
         "paragraphs": [
-          "Proposed limits are the account’s useful life for profile and progress, replacement, removal or withdrawal for photos, and settlement of obligations and disputes for meetup and reward records. Incident records are needed through investigation and statutory records for the legally required period. Mail and log retention and backup rotation remain unconfirmed.",
+          "Retention depends on purpose. Profiles and progress support the account while in use. Photos are kept until replacement, removal or withdrawal of consent. Meetup and reward records support settlement of obligations and related disputes. Security records depend on incident investigations and statutory documents follow legal retention periods. Contact the controller about retention of correspondence, technical logs and backups.",
           "Safeguards include HTTPS, role restrictions, database row access policies and temporary photo links. These reduce risk but cannot eliminate it. Sign out on shared devices."
         ]
       },
@@ -117,19 +114,14 @@ export const legalDocuments: Record<LegalKind, LegalDocumentData> = {
         "paragraphsRu": [
           "Можно запросить сведения об обработке и получателях, исправление, блокирование, прекращение обработки, отзыв согласия или удаление данных и аккаунта. Подготовьте текст по ссылке ниже и передайте его оператору лично по согласованному защищённому каналу. Для формального запроса укажите сведения по ст. 14 закона № 152-ФЗ, в том числе данные документа, подтверждение отношений с оператором и подпись. Не размещайте их в открытом доступе. Копирование текста не отправляет запрос.",
           "По ст. 14 ответ о доступе предоставляется в течение 10 рабочих дней, с мотивированным продлением до 5 рабочих дней. Подтверждённые неточности исправляются в течение 7 рабочих дней. После достижения цели или отзыва согласия при отсутствии другого основания данные подлежат уничтожению, как правило, в течение 30 дней по ст. 21.",
-          "Выход и деактивация не удаляют аккаунт. Запрос требует проверки записей входа, профиля, файлов и связанных данных. Обязательные записи сохраняются отдельно в необходимом объёме. Порядок блокировки копий и повторного удаления после восстановления нужно подтвердить. Обжаловать действия можно в Роскомнадзоре или суде."
+          "Выход и деактивация не удаляют аккаунт. Запрос об удалении требует проверки данных входа, профиля, файлов и связанных записей. Данные, необходимые по закону, могут сохраняться в обязательном объёме. Удаление из рабочей базы не означает одновременного удаления из резервных копий. Вы вправе обратиться в Роскомнадзор или в суд."
         ],
         "paragraphs": [
           "You can request details of processing and recipients, correction, restriction, cessation, withdrawal of consent or deletion of data and your account. Use the template below and deliver it privately to the controller via an agreed secure channel. For a formal request include the details required by Article 14 of 152-FZ, including identity document details, evidence of your relationship with the controller and a signature. Keep these private. Copying a template does not send it.",
           "Under Article 14, access information is due within 10 working days, with a reasoned extension of up to 5 working days. Confirmed inaccuracies must be corrected within 7 working days. Once the purpose is met or consent withdrawn, where no other basis remains, destruction is generally due within 30 days under Article 21.",
-          "Signing out or deactivating does not erase an account. Deletion requires reviewing authentication records, profile, files and linked data. Legally required records must be limited to what is necessary. Backup restrictions and reapplying erasures after restoration need confirmation. You can complain to Roskomnadzor or go to court."
+          "Signing out or deactivating an account does not erase it. A deletion request requires review of authentication records, profile, files and linked data. Records required by law may be retained to the necessary extent. Removing a record from active storage does not necessarily remove backup copies at the same time. You may complain to Roskomnadzor or go to court."
         ]
       }
-    ],
-    "reviewIssues": [
-      "Retention and provider routes",
-      "RKN notification outstanding",
-      "Owner approval and effective date"
     ]
   },
   "terms": {
@@ -137,8 +129,6 @@ export const legalDocuments: Record<LegalKind, LegalDocumentData> = {
     "titleRu": "Условия использования",
     "previousDate": "September 2026",
     "previousDateRu": "Сентябрь 2026 года",
-    "status": "review-draft",
-    "effectiveDate": null,
     "sections": [
       {
         "id": "service",
@@ -216,11 +206,6 @@ export const legalDocuments: Record<LegalKind, LegalDocumentData> = {
           "Service interruptions are possible. Practice outcomes depend in part on participation. Russian law governs responsibility. These terms preserve statutory liability, the right to compensation, complaints to Rospotrebnadzor and any statutory choice of court."
         ]
       }
-    ],
-    "reviewIssues": [
-      "Retention and provider routes",
-      "RKN notification outstanding",
-      "Owner approval and effective date"
     ]
   },
   "cookies": {
@@ -228,8 +213,6 @@ export const legalDocuments: Record<LegalKind, LegalDocumentData> = {
     "titleRu": "Cookie и хранилище браузера",
     "previousDate": "July 2026",
     "previousDateRu": "Июль 2026 года",
-    "status": "review-draft",
-    "effectiveDate": null,
     "sections": [
       {
         "id": "basics",
@@ -271,10 +254,10 @@ export const legalDocuments: Record<LegalKind, LegalDocumentData> = {
         "titleRu": "Вопросы и синхронизация",
         "title": "Questions and sync",
         "paragraphsRu": [
-          "Просмотренные вопросы, избранное и состояние колоды гостя остаются в localStorage без таймера. Сейчас синхронизация приостановлена, поэтому этот режим действует и после входа. После успешного переноса в аккаунт гостевые записи очищаются, а отметка о переносе остаётся. Несохранённые изменения могут ожидать синхронизации под идентификатором пользователя. После успешной отправки очередь очищается."
+          "Просмотренные вопросы, избранное и состояние колоды гостя остаются в localStorage без таймера. Сейчас синхронизация приостановлена, поэтому этот режим действует и после входа. После успешного переноса в аккаунт гостевые записи очищаются. Несохранённые изменения могут ожидать синхронизации под идентификатором пользователя. После успешной отправки очередь очищается."
         ],
         "paragraphs": [
-          "Guest history, favourites and deck state stay in localStorage without a timer. Sync is currently paused, so local practice storage also applies after sign-in. Successful account import clears guest records and leaves a merge flag. Unsynced changes may be queued under your user ID until successfully sent."
+          "Guest history, favourites and deck state stay in localStorage without a timer. Sync is currently paused, so local practice storage also applies after sign-in. Successful account import clears guest records. Unsynced changes may be queued under your user ID until successfully sent."
         ]
       },
       {
@@ -282,10 +265,10 @@ export const legalDocuments: Record<LegalKind, LegalDocumentData> = {
         "titleRu": "Проверка Cloudflare",
         "title": "Cloudflare checks",
         "paragraphsRu": [
-          "При загрузке формы защиты Cloudflare Turnstile получает технические данные браузера. В зависимости от настроек возможны стороннее хранилище и cookie проверки, например cf_clearance при предварительной проверке. Для этого сайта выдача такой cookie и срок её действия не подтверждены. Блокировка может помешать входу."
+          "После нажатия кнопки загрузки проверки Cloudflare Turnstile получает технические данные браузера. В зависимости от настроек сервис может использовать стороннее хранилище и cookie, например cf_clearance при предварительной проверке. Наличие и срок действия cookie можно проверить в браузере. Блокировка проверки может помешать входу."
         ],
         "paragraphs": [
-          "Loading Cloudflare Turnstile sends browser signals to Cloudflare. Depending on configuration it may use third-party storage and a verification cookie such as cf_clearance with pre-clearance. Issuance and lifetime of that cookie are unconfirmed for this site. Blocking it may interfere with sign-in."
+          "When you choose to load the check, Cloudflare Turnstile receives browser signals. Depending on configuration it may use third-party storage and cookies such as cf_clearance with pre-clearance. Check your browser for any cookies and their expiry. Blocking the check can prevent sign-in."
         ]
       },
       {
@@ -301,11 +284,6 @@ export const legalDocuments: Record<LegalKind, LegalDocumentData> = {
           "You may lose preferences, guest history and unsent changes. Account data already saved on the server remains and may return when you sign in. Erasure requires a separate request."
         ]
       }
-    ],
-    "reviewIssues": [
-      "Retention and provider routes",
-      "RKN notification outstanding",
-      "Owner approval and effective date"
     ]
   }
 };
