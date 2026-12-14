@@ -6,6 +6,8 @@
  * Risk: HIGH. Keep form serialization aligned with database constraints and Moscow time helpers.
  */
 
+import { DataNotice } from "@/components/data-notice";
+import { isAvailableReward } from "@/lib/loyalty-progress";
 import Image from "next/image";
 import Link from "next/link";
 import { FormEvent, useEffect, useMemo, useState } from "react";
@@ -14,22 +16,21 @@ import { Activity, Award, BookOpen, CalendarDays, Check, ChevronRight, Clipboard
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import { instantToMeetupWallTime, MEETUP_TIME_ZONE, meetupWallTimeToIso } from "@/lib/meetup-time";
 import { NotificationBell } from "@/components/notification-bell";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { ContentEditor, type ContentRevision, type EditableContent, type EditableFaq, type MediaAsset } from "@/components/content-editor";
 
 type DirectoryRow = { user_id: string; email: string | null; email_verified: boolean; joined_at: string; last_sign_in_at: string | null };
-type ProfileRow = { id: string; display_name: string | null; avatar_path: string | null; avatar_url: string | null; telegram_username: string | null; english_level: string | null; created_at: string };
+type ProfileRow = { id: string; display_name: string | null; avatar_path: string | null; avatar_url: string | null; telegram_username: string | null; english_level: string | null; created_at: string; first_name?: string | null; surname?: string | null; age?: number | null; nationality?: string | null; gender?: string | null };
 type RoleRow = { user_id: string; role: string; updated_at: string };
 type MeetupRow = { id: string; title: string; description: string; starts_at: string; ends_at: string; timezone: string; location_name: string; address: string | null; capacity: number; price_minor: number; currency: string; status: string; is_public: boolean; booking_opens_at: string | null; booking_closes_at: string | null; confirmed_booking_count: number; category?: string; image_url?: string | null };
 type BookingRow = { id: string; meetup_id: string; user_id: string; status: string; booked_at: string; cancelled_at?: string | null };
 type AttendanceRow = { id: string; meetup_id: string; user_id: string; booking_id: string | null; status: string; is_paid: boolean; payment_status: string; paid_amount_minor: number | null; paid_currency: string | null; recorded_at: string };
-type RewardRow = { id: string; user_id: string; status: string; earned_at: string; reward_sequence: number };
+type RewardRow = { id: string; user_id: string; status: string; earned_at: string; expires_at?: string | null; reward_sequence: number };
 type SpecialRow = { id: string; user_id: string; name: string; reason: string; description: string | null; status: string; issued_at: string; expires_at: string | null };
 type QuestionRow = { user_id: string; question_id: string };
 type AuditRow = { id: string; actor_user_id: string | null; action: string; target_table: string; target_id: string | null; created_at: string };
 type ManagedQuestion = { id: string; prompt: string; translation: string | null; category: string; difficulty: string; is_published: boolean };
-type NotificationRow = { id: string; title: string; body: string; read_at: string | null; created_at: string };
-type AdminData = { currentUserId: string; directory: DirectoryRow[]; profiles: ProfileRow[]; roles: RoleRow[]; meetups: MeetupRow[]; bookings: BookingRow[]; attendance: AttendanceRow[]; loyalty: RewardRow[]; special: SpecialRow[]; progress: QuestionRow[]; favorites: QuestionRow[]; audit: AuditRow[]; signedAvatars: Record<string, string>; managedQuestions: ManagedQuestion[]; content: EditableContent[]; notifications: NotificationRow[]; faq: EditableFaq[]; revisions: ContentRevision[]; media: MediaAsset[] };
+type NotificationRow = { id: string; kind: string; title: string; body: string; meetup_id: string | null; booking_id: string | null; target_url: string | null; read_at: string | null; created_at: string };
+export type AdminData = { currentUserId: string; directory: DirectoryRow[]; profiles: ProfileRow[]; roles: RoleRow[]; meetups: MeetupRow[]; bookings: BookingRow[]; attendance: AttendanceRow[]; loyalty: RewardRow[]; special: SpecialRow[]; progress: QuestionRow[]; favorites: QuestionRow[]; audit: AuditRow[]; signedAvatars: Record<string, string>; managedQuestions: ManagedQuestion[]; content: EditableContent[]; notifications: NotificationRow[]; faq: EditableFaq[]; revisions: ContentRevision[]; media: MediaAsset[] };
 
 // ======================================================
 // ADMIN MEETUP MANAGEMENT — FORM SERIALIZATION
@@ -68,9 +69,10 @@ function formatAdminMeetupTime(value: string) {
 // ======================================================
 // ADMIN DASHBOARD
 // ======================================================
-export function AdminDashboard({ initial }: { initial: AdminData }) {
+export function AdminDashboard({ initial, onRefresh }: { initial: AdminData; onRefresh: () => void }) {
   const router = useRouter();
   const [tab, setTab] = useState("overview");
+  const [selectedMember, setSelectedMember] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
@@ -86,6 +88,7 @@ export function AdminDashboard({ initial }: { initial: AdminData }) {
   const [questionCategory, setQuestionCategory] = useState("all");
   const [questionLevel, setQuestionLevel] = useState("all");
   const [meetupForm, setMeetupForm] = useState(emptyMeetup);
+  const [announcement, setAnnouncement] = useState({ title: "", body: "", target: "" });
   const [now] = useState(() => Date.now());
 
   useEffect(() => {
@@ -96,7 +99,7 @@ export function AdminDashboard({ initial }: { initial: AdminData }) {
         client.from("meetups").select("*").order("starts_at", { ascending: false }),
         client.from("meetup_bookings").select("id,meetup_id,user_id,status,booked_at,cancelled_at").order("booked_at", { ascending: false }),
         client.from("attendance").select("id,meetup_id,user_id,booking_id,status,is_paid,payment_status,paid_amount_minor,paid_currency,recorded_at").order("recorded_at", { ascending: false }),
-        client.from("notifications").select("id,title,body,read_at,created_at").eq("user_id", initial.currentUserId).order("created_at", { ascending: false }).limit(20),
+        client.from("notifications").select("id,kind,title,body,meetup_id,booking_id,target_url,read_at,created_at").eq("user_id", initial.currentUserId).order("created_at", { ascending: false }).limit(20),
       ]);
       if (meetupResult.data) setMeetups(meetupResult.data);
       if (bookingResult.data) setBookings(bookingResult.data);
@@ -112,7 +115,7 @@ export function AdminDashboard({ initial }: { initial: AdminData }) {
     profile: initial.profiles.find((row) => row.id === auth.user_id),
     role: roles.find((row) => row.user_id === auth.user_id)?.role ?? "member",
     visits: attendance.filter((row) => row.user_id === auth.user_id && row.status === "attended").length,
-    paid: attendance.filter((row) => row.user_id === auth.user_id && row.status === "attended" && row.is_paid).length,
+    paid: attendance.filter((row) => row.user_id === auth.user_id && row.status === "attended" && row.payment_status === "paid").length,
     questions: initial.progress.filter((row) => row.user_id === auth.user_id).length,
     favorites: initial.favorites.filter((row) => row.user_id === auth.user_id).length,
   })), [attendance, initial.directory, initial.favorites, initial.profiles, initial.progress, roles]);
@@ -124,6 +127,18 @@ export function AdminDashboard({ initial }: { initial: AdminData }) {
   const currentName = currentProfile?.display_name || "GSC admin";
 
   function message(text: string) { setNotice(text); window.setTimeout(() => setNotice(""), 4000); }
+  async function signOut() { await getSupabaseBrowserClient()?.auth.signOut(); window.location.replace("/"); }
+
+  async function publishAnnouncement(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!announcement.title.trim() || !announcement.body.trim()) return message("Add an announcement title and message.");
+    setBusy(true);
+    const { error } = await getSupabaseBrowserClient()!.rpc("admin_publish_announcement", { p_title: announcement.title.trim(), p_body: announcement.body.trim(), p_target_url: announcement.target.trim() || null });
+    setBusy(false);
+    if (error) return message("The announcement could not be sent. Use an internal link or leave it blank.");
+    setAnnouncement({ title: "", body: "", target: "" });
+    message("Announcement sent to current members.");
+  }
 
   // Converts every datetime-local field from Moscow wall time before persistence.
   async function saveMeetup(event: FormEvent<HTMLFormElement>) {
@@ -176,8 +191,8 @@ export function AdminDashboard({ initial }: { initial: AdminData }) {
   // ======================================================
   async function recordAttendance(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setBusy(true); const data = new FormData(event.currentTarget); const client = getSupabaseBrowserClient();
-    const paid = data.get("is_paid") === "on";
     const paymentStatus = String(data.get("payment_status") || "unpaid");
+    const paid = paymentStatus === "paid";
     const payload = { meetup_id: String(data.get("meetup_id")), user_id: String(data.get("user_id")), booking_id: String(data.get("booking_id") || "") || null, status: String(data.get("status")), payment_status: paymentStatus, is_paid: paid, paid_amount_minor: paymentStatus === "paid" ? Math.round(Number(data.get("amount") || 0) * 100) : null, paid_currency: paymentStatus === "paid" ? String(data.get("currency") || "RUB").toUpperCase() : null };
     const { data: row, error } = await client!.from("attendance").upsert(payload, { onConflict: "meetup_id,user_id" }).select().single();
     setBusy(false); if (error) return message("Attendance could not be recorded.");
@@ -185,10 +200,10 @@ export function AdminDashboard({ initial }: { initial: AdminData }) {
   }
 
   async function bulkCheckIn(meetupId: string) {
-    const booked = bookings.filter((row) => row.meetup_id === meetupId && row.status === "confirmed");
-    if (!booked.length || !window.confirm(`Mark ${booked.length} confirmed members as attended? Payment remains unrecorded.`)) return;
+    const booked = bookings.filter((row) => row.meetup_id === meetupId && row.status === "confirmed" && !attendance.some((record) => record.meetup_id === meetupId && record.user_id === row.user_id));
+    if (!booked.length || !window.confirm(`Mark ${booked.length} members without attendance records as attended? Existing attendance and payments will be preserved.`)) return;
     setBusy(true); const client = getSupabaseBrowserClient();
-    const { data, error } = await client!.from("attendance").upsert(booked.map((row) => ({ meetup_id: meetupId, user_id: row.user_id, booking_id: row.id, status: "attended", payment_status: "unpaid", is_paid: false })), { onConflict: "meetup_id,user_id" }).select();
+    const { data, error } = await client!.from("attendance").upsert(booked.map((row) => ({ meetup_id: meetupId, user_id: row.user_id, booking_id: row.id, status: "attended", payment_status: "unpaid", is_paid: false })), { onConflict: "meetup_id,user_id", ignoreDuplicates: true }).select();
     setBusy(false); if (error) return message("Bulk check-in could not be completed.");
     setAttendance((rows) => [...(data ?? []), ...rows.filter((row) => !data?.some((item: { id: string }) => item.id === row.id))]); router.refresh(); message("Bulk check-in completed.");
   }
@@ -197,11 +212,11 @@ export function AdminDashboard({ initial }: { initial: AdminData }) {
   // LOYALTY / SPECIAL REWARDS
   // ======================================================
   async function issueSpecial(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault(); setBusy(true); const data = new FormData(event.currentTarget); const client = getSupabaseBrowserClient();
+    event.preventDefault(); const form = event.currentTarget; setBusy(true); const data = new FormData(form); const client = getSupabaseBrowserClient();
     const payload = { user_id: String(data.get("user_id")), name: String(data.get("name")).trim(), reason: String(data.get("reason")).trim(), description: String(data.get("description")).trim() || null, status: "available", expires_at: data.get("expires_at") ? new Date(String(data.get("expires_at"))).toISOString() : null };
     const { data: row, error } = await client!.from("special_rewards").insert(payload).select().single();
     setBusy(false); if (error) return message("Special reward could not be issued.");
-    setSpecial((rows) => [row, ...rows]); event.currentTarget.reset(); message("Special reward issued.");
+    setSpecial((rows) => [row, ...rows]); form.reset(); message("Special reward issued.");
   }
 
   // ======================================================
@@ -219,8 +234,8 @@ export function AdminDashboard({ initial }: { initial: AdminData }) {
   // QUESTIONS — ADMIN LIBRARY
   // ======================================================
   async function saveManagedQuestion(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault(); setBusy(true);
-    const data = new FormData(event.currentTarget);
+    event.preventDefault(); const form = event.currentTarget; setBusy(true);
+    const data = new FormData(form);
     const payload = { prompt: String(data.get("prompt") ?? "").trim(), translation: String(data.get("translation") ?? "").trim() || null, category: String(data.get("category") ?? "Conversation").trim(), difficulty: String(data.get("difficulty") ?? "Intermediate"), is_published: true };
     const query = editingQuestion
       ? getSupabaseBrowserClient()!.from("managed_questions").update(payload).eq("id", editingQuestion.id).select("id,prompt,translation,category,difficulty,is_published").single()
@@ -229,7 +244,7 @@ export function AdminDashboard({ initial }: { initial: AdminData }) {
     setBusy(false);
     if (error || !row) return message("Question could not be saved. Please check the fields and try again.");
     setManagedQuestions((rows) => editingQuestion ? rows.map((item) => item.id === row.id ? row : item) : [row, ...rows]);
-    setEditingQuestion(null); event.currentTarget.reset(); message(editingQuestion ? "Question saved successfully." : "Question added to the managed library.");
+    setEditingQuestion(null); form.reset(); message(editingQuestion ? "Question saved successfully." : "Question added to the managed library.");
   }
 
   async function deleteManagedQuestion(id: string) {
@@ -253,11 +268,12 @@ export function AdminDashboard({ initial }: { initial: AdminData }) {
   const navGroups = [["Dashboard", [["overview",LayoutDashboard,"Overview"]]], ["Members", [["members",Users,"Members"],["attendance",ClipboardCheck,"Attendance"],["rewards",Award,"Rewards"]]], ["Events", [["meetups",CalendarDays,"Meetups"]]], ["Content", [["questions",BookOpen,"Questions"],["content",Pencil,"Content Editor"],["media",ImageIcon,"Media"]]], ["System", [["settings",Settings,"Site Settings"],["audit",Activity,"Audit History"]]]] as const;
   return <main className="admin-shell">
     <aside className="admin-sidebar"><Link className="admin-logo" href="/">GSC <small>Control center</small></Link><nav aria-label="Admin sections">{navGroups.map(([group, items]) => <div className="admin-nav-group" key={group}><p>{group}</p>{items.map(([id,Icon,label]) => <button key={id} className={tab === id ? "active" : ""} aria-current={tab === id ? "page" : undefined} onClick={() => setTab(id)}><Icon size={18} />{label}</button>)}</div>)}</nav><Link className="admin-member-link" href="/account">Member dashboard <ChevronRight /></Link></aside>
-    <section className="admin-main"><header className="admin-header"><div><p className="dashboard-kicker">Protected workspace</p><h1>{tab === "overview" ? "Club overview" : tab.charAt(0).toUpperCase() + tab.slice(1)}</h1></div><div className="admin-header-actions"><ThemeToggle compact /><NotificationBell key={notifications.map((item) => `${item.id}:${item.read_at ?? ""}`).join("|")} initialNotifications={notifications} /><button type="button" onClick={() => router.refresh()} disabled={busy}>Refresh data</button><span><ShieldCheck />Admin verified</span><details className="dashboard-account-menu admin-account-menu"><summary aria-label="Open account menu">{currentAvatar ? <Image src={currentAvatar} alt="" width={34} height={34} unoptimized /> : <i>{currentName.charAt(0).toUpperCase()}</i>}</summary><div><strong>{currentName}</strong><Link href="/account">My account</Link><Link href="/account#settings">Profile</Link><Link href="/meetups">Meetups</Link><form action="/auth/signout" method="post"><button type="submit">Log out</button></form></div></details></div></header>{notice && <div className="admin-notice" role="status">{notice}</div>}
+    <section className="admin-main"><DataNotice kind="admin" /><header className="admin-header"><div><p className="dashboard-kicker">Protected workspace</p><h1>{tab === "overview" ? "Club overview" : tab.charAt(0).toUpperCase() + tab.slice(1)}</h1></div><div className="admin-header-actions"><NotificationBell key={notifications.map((item) => `${item.id}:${item.read_at ?? ""}`).join("|")} initialNotifications={notifications} /><button type="button" onClick={onRefresh} disabled={busy}>Refresh data</button><span><ShieldCheck />Admin verified</span><details className="dashboard-account-menu admin-account-menu"><summary aria-label="Open account menu">{currentAvatar ? <Image src={currentAvatar} alt="" width={34} height={34} unoptimized /> : <i>{currentName.charAt(0).toUpperCase()}</i>}</summary><div><strong>{currentName}</strong><Link href="/account">My account</Link><Link href="/account#settings">Profile</Link><Link href="/meetups">Meetups</Link><button type="button" onClick={() => void signOut()}>Log out</button></div></details></div></header>{notice && <div className="admin-notice" role="status">{notice}</div>}
 
-      {tab === "overview" && <><div className="admin-stat-grid"><article><Users /><strong>{members.length}</strong><span>Total members</span></article><article><CalendarDays /><strong>{upcoming.length}</strong><span>Upcoming meetups</span></article><article><TicketCheck /><strong>{bookings.filter((row) => row.status === "confirmed").length}</strong><span>Current bookings</span></article><article><ClipboardCheck /><strong>{attendance.filter((row) => new Date(row.recorded_at).getMonth() === new Date().getMonth()).length}</strong><span>Attendance this month</span></article><article><Star /><strong>{attendance.filter((row) => row.status === "attended" && row.is_paid).length}</strong><span>Paid visits</span></article><article><Award /><strong>{closeToReward}</strong><span>Close to reward</span></article><article><Sparkles /><strong>{initial.loyalty.filter((row) => row.status === "available").length + special.filter((row) => row.status === "available").length}</strong><span>Unredeemed rewards</span></article><article><Activity /><strong>{initial.progress.length}</strong><span>Questions explored</span></article></div><section className="admin-overview-actions"><div><p className="dashboard-kicker">Quick actions</p><button onClick={() => { setMeetupForm(emptyMeetup); setTab("meetups"); }}><Plus />Create meetup</button><button onClick={() => setTab("attendance")}><ClipboardCheck />Mark attendance</button><button onClick={() => setTab("questions")}><BookOpen />Add question</button></div><div><p className="dashboard-kicker">Needs attention</p><strong>{attendance.filter((row) => row.status === "attended" && !row.is_paid).length} unpaid attended visit{attendance.filter((row) => row.status === "attended" && !row.is_paid).length === 1 ? "" : "s"}</strong><span>{upcoming.length ? `${upcoming.length} published meetup${upcoming.length === 1 ? "" : "s"} coming up` : "No upcoming published meetups"}</span></div></section><section className="admin-panel"><div className="admin-panel-heading"><div><p className="dashboard-kicker">Live picture</p><h2>Recent members</h2></div><button onClick={() => setTab("members")}>View all</button></div><MemberCards members={members.slice(0, 5)} avatars={initial.signedAvatars} onRole={changeRole} busy={busy} /></section></>}
+      {tab === "overview" && <><div className="admin-stat-grid"><article><Users /><strong>{members.length}</strong><span>Total members</span></article><article><CalendarDays /><strong>{upcoming.length}</strong><span>Upcoming meetups</span></article><article><TicketCheck /><strong>{bookings.filter((row) => row.status === "confirmed").length}</strong><span>Current bookings</span></article><article><ClipboardCheck /><strong>{attendance.filter((row) => row.status === "attended" && new Date(row.recorded_at).getMonth() === new Date(now).getMonth() && new Date(row.recorded_at).getFullYear() === new Date(now).getFullYear()).length}</strong><span>Attendance this month</span></article><article><Star /><strong>{attendance.filter((row) => row.status === "attended" && row.payment_status === "paid").length}</strong><span>Paid visits</span></article><article><Award /><strong>{closeToReward}</strong><span>Close to reward</span></article><article><Sparkles /><strong>{initial.loyalty.filter(row => isAvailableReward(row)).length + special.filter((row) => row.status === "available").length}</strong><span>Unredeemed rewards</span></article><article><Activity /><strong>{initial.progress.length}</strong><span>Questions explored</span></article></div><section className="admin-overview-actions"><div><p className="dashboard-kicker">Quick actions</p><button onClick={() => { setMeetupForm(emptyMeetup); setTab("meetups"); }}><Plus />Create meetup</button><button onClick={() => setTab("attendance")}><ClipboardCheck />Mark attendance</button><button onClick={() => setTab("questions")}><BookOpen />Add question</button></div><div><p className="dashboard-kicker">Needs attention</p><strong>{attendance.filter((row) => row.status === "attended" && !row.is_paid).length} unpaid attended visit{attendance.filter((row) => row.status === "attended" && !row.is_paid).length === 1 ? "" : "s"}</strong><span>{upcoming.length ? `${upcoming.length} published meetup${upcoming.length === 1 ? "" : "s"} coming up` : "No upcoming published meetups"}</span></div></section><section className="admin-panel"><div className="admin-panel-heading"><div><p className="dashboard-kicker">Member announcement</p><h2>Send a useful club update</h2></div></div><form className="admin-form" onSubmit={publishAnnouncement}><label>Title<input value={announcement.title} maxLength={160} onChange={(event) => setAnnouncement((current) => ({ ...current, title: event.target.value }))} placeholder="Saturday meetup moved" required /></label><label>Message<textarea value={announcement.body} maxLength={1000} onChange={(event) => setAnnouncement((current) => ({ ...current, body: event.target.value }))} placeholder="We’re meeting at 19:00 instead of 18:00." required /></label><label>Optional internal link<input value={announcement.target} onChange={(event) => setAnnouncement((current) => ({ ...current, target: event.target.value }))} placeholder="/meetups/" /></label><button className="button button-primary" disabled={busy} type="submit">{busy ? "Sending…" : "Send to members"}</button></form></section><section className="admin-panel"><div className="admin-panel-heading"><div><p className="dashboard-kicker">Live picture</p><h2>Recent members</h2></div><button onClick={() => setTab("members")}>View all</button></div><MemberCards members={members.slice(0, 5)} avatars={initial.signedAvatars} onDetails={setSelectedMember} onRole={changeRole} busy={busy} /></section></>}
 
-      {tab === "members" && <section className="admin-panel"><div className="admin-panel-heading"><div><p className="dashboard-kicker">Member management</p><h2>{filteredMembers.length} members</h2></div><label className="admin-search"><Search /><span className="sr-only">Search members</span><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Name, email or Telegram" /></label></div><MemberCards members={filteredMembers} avatars={initial.signedAvatars} onRole={changeRole} busy={busy} /></section>}
+      {selectedMember && <section className="admin-panel" aria-label="Member details"><button type="button" onClick={() => setSelectedMember(null)}>Close member details</button>{members.filter((member) => member.user_id === selectedMember).map((member) => <div key={member.user_id}><h2>{member.profile?.display_name || member.email}</h2><dl><dt>Account ID</dt><dd>{member.user_id}</dd><dt>Name</dt><dd>{[member.profile?.first_name, member.profile?.surname].filter(Boolean).join(" ") || "Not provided"}</dd><dt>Age snapshot</dt><dd>{member.profile?.age ?? "Not provided"}</dd><dt>Nationality</dt><dd>{member.profile?.nationality || "Not provided"}</dd><dt>Gender</dt><dd>{member.profile?.gender || "Not provided"}</dd><dt>English level</dt><dd>{member.profile?.english_level || "Not provided"}</dd><dt>Email verified</dt><dd>{member.email_verified ? "Yes" : "No"}</dd><dt>Last sign-in</dt><dd>{member.last_sign_in_at ? new Date(member.last_sign_in_at).toLocaleString() : "Never"}</dd><dt>Loyalty progress</dt><dd>{member.paid % 6} of 6 paid visits · {initial.loyalty.filter((row) => row.user_id === member.user_id && isAvailableReward(row)).length} available rewards</dd></dl><h3>Bookings and attendance</h3>{bookings.filter((row) => row.user_id === member.user_id).map((booking) => <p key={booking.id}>{meetups.find((row) => row.id === booking.meetup_id)?.title || "Meetup"} · Booking: {booking.status}</p>)}{attendance.filter((row) => row.user_id === member.user_id).map((record) => <p key={record.id}>{meetups.find((row) => row.id === record.meetup_id)?.title || "Meetup"} · {record.status} · {record.payment_status}</p>)}</div>)}</section>}
+      {tab === "members" && <section className="admin-panel"><div className="admin-panel-heading"><div><p className="dashboard-kicker">Member management</p><h2>{filteredMembers.length} members</h2></div><label className="admin-search"><Search /><span className="sr-only">Search members</span><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Name, email or Telegram" /></label></div><MemberCards members={filteredMembers} avatars={initial.signedAvatars} onDetails={setSelectedMember} onRole={changeRole} busy={busy} /></section>}
 
       {tab === "meetups" && <div className="admin-two-column"><section className="admin-panel"><div className="admin-panel-heading"><div><p className="dashboard-kicker">Schedule</p><h2>Manage meetups</h2></div></div><div className="admin-meetup-list">{meetups.map((meetup) => <article key={meetup.id}><div><span className={`admin-status ${meetup.status}`}>{meetup.status}</span><h3>{meetup.title}</h3><p>{formatAdminMeetupTime(meetup.starts_at)} · {meetup.location_name}</p><small>{meetup.confirmed_booking_count}/{meetup.capacity} confirmed · {meetup.category ?? "Conversation"} · {meetup.price_minor / 100} {meetup.currency}</small><details><summary>Participants ({bookings.filter((booking) => booking.meetup_id === meetup.id && booking.status === "confirmed").length})</summary><ParticipantList meetup={meetup} bookings={bookings} attendance={attendance} members={members} avatars={initial.signedAvatars} onSubmit={recordAttendance} busy={busy} /></details></div><div><button aria-label={`Edit ${meetup.title}`} onClick={() => setMeetupForm(meetupToForm(meetup))}><Pencil /></button><button aria-label={`Duplicate ${meetup.title}`} onClick={() => duplicateMeetup(meetup)}><Copy /></button><button aria-label={`Delete ${meetup.title}`} onClick={() => deleteMeetup(meetup.id)} disabled={busy}><Trash2 /></button>{meetup.status === "draft" && <button onClick={() => setMeetupStatus(meetup.id,"published")}>Publish</button>}{meetup.status === "published" && <><button onClick={() => setMeetupStatus(meetup.id,"completed")}>Complete</button><button onClick={() => setMeetupStatus(meetup.id,"cancelled")}>Cancel</button></>}</div></article>)}</div></section><MeetupForm value={meetupForm} setValue={setMeetupForm} onSubmit={saveMeetup} busy={busy} /></div>}
 
@@ -278,8 +294,8 @@ export function AdminDashboard({ initial }: { initial: AdminData }) {
 }
 
 type MemberSummary = DirectoryRow & { profile?: ProfileRow; role: string; visits: number; paid: number; questions: number; favorites: number };
-function MemberCards({ members, avatars, onRole, busy }: { members: MemberSummary[]; avatars: Record<string,string>; onRole: (id:string,role:string)=>void; busy:boolean }) {
-  return <div className="admin-member-list">{members.map((member) => { const avatar = avatars[member.user_id] ?? member.profile?.avatar_url; return <article key={member.user_id}>{avatar ? <Image src={avatar} alt="" width={52} height={52} unoptimized /> : <span className="member-mini-avatar">{member.profile?.display_name?.[0]?.toUpperCase() ?? "G"}</span>}<div className="member-primary"><strong>{member.profile?.display_name || "Unnamed member"}</strong><p>{member.email}{member.email_verified && <ShieldCheck />}</p><small>{member.profile?.telegram_username ? `@${member.profile.telegram_username}` : "No Telegram username"}</small></div><div className="member-metrics"><span><b>{member.visits}</b> visits</span><span><b>{member.paid}</b> paid</span><span><b>{member.questions}</b> questions</span><span><b>{member.favorites}</b> favorites</span></div><div className="member-role"><span className={`admin-status ${member.role}`}>{member.role}</span><button onClick={() => onRole(member.user_id, member.role === "admin" ? "member" : "admin")} disabled={busy}>{member.role === "admin" ? "Make member" : "Make admin"}</button><Link href={`/admin/members/${member.user_id}`}>Details <ChevronRight /></Link></div></article>; })}</div>;
+function MemberCards({ members, avatars, onRole, onDetails, busy }: { members: MemberSummary[]; avatars: Record<string,string>; onRole: (id:string,role:string)=>void; onDetails: (id:string)=>void; busy:boolean }) {
+  return <div className="admin-member-list">{members.map((member) => { const avatar = avatars[member.user_id] ?? member.profile?.avatar_url; return <article key={member.user_id}>{avatar ? <Image src={avatar} alt="" width={52} height={52} unoptimized /> : <span className="member-mini-avatar">{member.profile?.display_name?.[0]?.toUpperCase() ?? "G"}</span>}<div className="member-primary"><strong>{member.profile?.display_name || "Unnamed member"}</strong><p>{member.email}{member.email_verified && <ShieldCheck />}</p><small>{member.profile?.telegram_username ? `@${member.profile.telegram_username}` : "No Telegram username"}</small></div><div className="member-metrics"><span><b>{member.visits}</b> visits</span><span><b>{member.paid}</b> paid</span><span><b>{member.questions}</b> questions</span><span><b>{member.favorites}</b> favorites</span></div><div className="member-role"><span className={`admin-status ${member.role}`}>{member.role}</span><button onClick={() => onRole(member.user_id, member.role === "admin" ? "member" : "admin")} disabled={busy}>{member.role === "admin" ? "Make member" : "Make admin"}</button><button type="button" onClick={() => onDetails(member.user_id)}>Details</button></div></article>; })}</div>;
 }
 
 function ParticipantList({ meetup, bookings, attendance, members, avatars, onSubmit, busy }: { meetup: MeetupRow; bookings: BookingRow[]; attendance: AttendanceRow[]; members: MemberSummary[]; avatars: Record<string, string>; onSubmit: (event: FormEvent<HTMLFormElement>) => void; busy: boolean }) {

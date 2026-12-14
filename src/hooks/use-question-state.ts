@@ -7,9 +7,10 @@
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { AuthChangeEvent, Session, User } from "@supabase/supabase-js";
+import type { AuthChangeEvent, Session } from "@supabase/supabase-js";
 import { questions, type CategoryFilter, type DifficultyFilter } from "@/lib/questions";
 import type { InitialQuestionSyncState, QuestionDeckSyncState } from "@/lib/question-sync";
+import { privacyProtectionEnabled } from "@/lib/privacy-protection";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 
 const progressKey = "gsc_question_progress_v3";
@@ -18,6 +19,7 @@ const favoritesKey = "gsc_question_favorites_v1";
 const deckStateKey = "gsc_question_deck_state_v1";
 const mergeKeyPrefix = "gsc_question_account_merge_v1:";
 const pendingKeyPrefix = "gsc_question_pending_v1:";
+const cloudPollIntervalMs = 7_500;
 const validQuestionIds = new Set(questions.map((question) => question.id));
 const emptyQuestionIds: string[] = [];
 
@@ -38,6 +40,10 @@ type PendingQuestionWrites = {
 };
 
 const emptyPending: PendingQuestionWrites = { progress: {}, favorites: {}, deckState: null };
+const debugSync = process.env.NODE_ENV === "development";
+function logSync(event: string, detail?: unknown) {
+  if (debugSync) console.debug("[gsc:question-sync]", event, typeof detail === "string" ? detail : "request-failed");
+}
 
 function nowIso() {
   return new Date().toISOString();
@@ -167,6 +173,8 @@ export function useQuestionState(extraQuestionIds: string[] = emptyQuestionIds, 
   const loadSequence = useRef(0);
   const accountIdRef = useRef<string | null>(initialState?.userId ?? null);
   const retryAttempt = useRef(0);
+  const loadingUserRef = useRef<string | null>(null);
+  const cloudRefreshRef = useRef<Promise<void> | null>(null);
   const validIds = useMemo(() => new Set([...validQuestionIds, ...extraQuestionIds]), [extraQuestionIds]);
 
   const queuePendingWrite = useCallback((userId: string, updater: (pending: PendingQuestionWrites) => PendingQuestionWrites) => {
@@ -175,7 +183,7 @@ export function useQuestionState(extraQuestionIds: string[] = emptyQuestionIds, 
   }, []);
 
   const loadAccountState = useCallback(async (userId: string) => {
-    const client = getSupabaseBrowserClient();
+    const client = privacyProtectionEnabled ? null : getSupabaseBrowserClient();
     if (!client) throw new Error("Account sync is unavailable.");
     const sequence = ++loadSequence.current;
     const [progressResult, favoritesResult, deckStateResult] = await Promise.all([
@@ -183,7 +191,10 @@ export function useQuestionState(extraQuestionIds: string[] = emptyQuestionIds, 
       client.from("question_favorites").select("question_id,is_favorite,favorite_updated_at").eq("user_id", userId).eq("is_favorite", true),
       client.from("question_deck_state").select("current_question_id,category_filter,difficulty_filter,favorites_only,updated_at").eq("user_id", userId).maybeSingle(),
     ]);
-    if (progressResult.error || favoritesResult.error || deckStateResult.error) throw new Error("Couldn’t synchronize question progress.");
+    if (progressResult.error || favoritesResult.error || deckStateResult.error) {
+      logSync("cloud-read-failed", { progress: progressResult.error, favorites: favoritesResult.error, deck: deckStateResult.error });
+      throw new Error("Couldn’t synchronize question progress.");
+    }
     if (sequence !== loadSequence.current || accountIdRef.current !== userId) return;
     setSeen(sanitizeIds((progressResult.data as QuestionProgressRow[]).map((row) => row.question_id), validIds));
     setFavorites(sanitizeIds((favoritesResult.data as QuestionFavoriteRow[]).map((row) => row.question_id), validIds));
@@ -194,7 +205,7 @@ export function useQuestionState(extraQuestionIds: string[] = emptyQuestionIds, 
 
   const flushPendingWrites = useCallback(async (userId: string) => {
     const pending = readPending(userId);
-    const client = getSupabaseBrowserClient();
+    const client = privacyProtectionEnabled ? null : getSupabaseBrowserClient();
     if (!client) throw new Error("Account sync is unavailable.");
     const progressRows = Object.entries(pending.progress)
       .filter(([questionId]) => validIds.has(questionId))
@@ -226,13 +237,31 @@ export function useQuestionState(extraQuestionIds: string[] = emptyQuestionIds, 
     }
     savePending(userId, remaining);
     setPendingRevision((value) => value + 1);
-    if (failures.length) throw new Error("Question changes are saved on this device and will retry automatically.");
+    if (failures.length) { logSync("queue-flush-failed", failures); throw new Error("Question changes are saved on this device and will retry automatically."); }
     retryAttempt.current = 0;
   }, [validIds]);
 
+  // REST is the canonical transport. This guard is shared by polling, browser
+  // lifecycle events, queue retries, and optional Realtime invalidations so a
+  // slow connection cannot create overlapping reads or stale UI writes.
+  const refreshCloudState = useCallback((userId: string) => {
+    if (cloudRefreshRef.current) return cloudRefreshRef.current;
+    const request = (async () => {
+      await flushPendingWrites(userId);
+      await loadAccountState(userId);
+    })();
+    cloudRefreshRef.current = request;
+    void request.then(() => {
+      if (cloudRefreshRef.current === request) cloudRefreshRef.current = null;
+    }, () => {
+      if (cloudRefreshRef.current === request) cloudRefreshRef.current = null;
+    });
+    return request;
+  }, [flushPendingWrites, loadAccountState]);
+
   const mergeGuestState = useCallback(async (userId: string) => {
     try { if (localStorage.getItem(`${mergeKeyPrefix}${userId}`) === "complete") return; } catch { /* Continue idempotently. */ }
-    const client = getSupabaseBrowserClient();
+    const client = privacyProtectionEnabled ? null : getSupabaseBrowserClient();
     if (!client) throw new Error("Account sync is unavailable.");
     const guestSeen = readGuestImportProgress(validIds);
     const guestFavorites = readGuestFavorites(validIds);
@@ -266,7 +295,7 @@ export function useQuestionState(extraQuestionIds: string[] = emptyQuestionIds, 
   }, [validIds]);
 
   useEffect(() => {
-    const client = getSupabaseBrowserClient();
+    const client = privacyProtectionEnabled ? null : getSupabaseBrowserClient();
     let active = true;
     const invalidatePendingLoads = () => { loadSequence.current += 1; };
 
@@ -287,6 +316,10 @@ export function useQuestionState(extraQuestionIds: string[] = emptyQuestionIds, 
     }
 
     async function loadUser(userId: string) {
+      // getSession and INITIAL_SESSION can both arrive during static hydration.
+      // One ordered load prevents a late duplicate from showing stale local state.
+      if (loadingUserRef.current === userId) return;
+      loadingUserRef.current = userId;
       const sameUser = accountIdRef.current === userId;
       const sequence = ++loadSequence.current;
       accountIdRef.current = userId;
@@ -299,6 +332,9 @@ export function useQuestionState(extraQuestionIds: string[] = emptyQuestionIds, 
       }
       setSyncError("");
       try {
+        // Cloud is authoritative for signed-in UI. Never render guest storage
+        // into this account before it has been read.
+        await loadAccountState(userId);
         await mergeGuestState(userId);
         await flushPendingWrites(userId);
         if (active && sequence === loadSequence.current) await loadAccountState(userId);
@@ -306,6 +342,8 @@ export function useQuestionState(extraQuestionIds: string[] = emptyQuestionIds, 
         if (!active || accountIdRef.current !== userId) return;
         setSyncError(error instanceof Error ? error.message : "Couldn’t synchronize question progress.");
         setReady(sameUser);
+      } finally {
+        if (loadingUserRef.current === userId) loadingUserRef.current = null;
       }
     }
 
@@ -314,15 +352,17 @@ export function useQuestionState(extraQuestionIds: string[] = emptyQuestionIds, 
       return;
     }
 
-    client.auth.getUser().then(({ data }: { data: { user: User | null } }) => {
+    client.auth.getSession().then(({ data }: { data: { session: Session | null } }) => {
       if (!active) return;
-      if (data.user) void loadUser(data.user.id); else loadGuest();
+      // The browser session is available synchronously from Supabase storage;
+      // getUser is still used by queries/RLS but must not delay state selection.
+      if (data.session?.user.email_confirmed_at) void loadUser(data.session.user.id); else loadGuest();
     }).catch(() => {
       if (active) loadGuest();
     });
     const { data: authListener } = client.auth.onAuthStateChange((_event: AuthChangeEvent, session: Session | null) => {
       if (!active) return;
-      if (session?.user) void loadUser(session.user.id); else loadGuest();
+      if (session?.user.email_confirmed_at) void loadUser(session.user.id); else loadGuest();
     });
     return () => {
       active = false;
@@ -332,51 +372,55 @@ export function useQuestionState(extraQuestionIds: string[] = emptyQuestionIds, 
   }, [flushPendingWrites, loadAccountState, mergeGuestState, validIds]);
 
   useEffect(() => {
-    const client = getSupabaseBrowserClient();
+    const client = privacyProtectionEnabled ? null : getSupabaseBrowserClient();
     if (!client || !accountId) return;
     let active = true;
     let channel: ReturnType<typeof client.channel> | null = null;
     const refresh = () => {
       if (!active) return;
-      void flushPendingWrites(accountId)
-        .then(() => loadAccountState(accountId))
+      void refreshCloudState(accountId)
         .catch(() => setSyncError("Question sync is retrying. Your latest actions are kept on this device."));
     };
     const onVisibility = () => { if (document.visibilityState === "visible") refresh(); };
     window.addEventListener("focus", refresh);
     window.addEventListener("online", refresh);
     document.addEventListener("visibilitychange", onVisibility);
+    const poll = window.setInterval(() => {
+      if (document.visibilityState === "visible" && navigator.onLine) refresh();
+    }, cloudPollIntervalMs);
     void client.auth.getSession().then(async ({ data }: { data: { session: Session | null } }) => {
-      if (!active || !data.session) return;
+      if (!active || !data.session?.user.email_confirmed_at) return;
       await client.realtime.setAuth(data.session.access_token);
       if (!active) return;
       channel = client.channel(`question-state:${accountId}`, { config: { private: true } })
         .on("broadcast", { event: "question_state_changed" }, refresh)
         .subscribe((status: string) => {
-          if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") setSyncError("Live sync is reconnecting. Your progress will refresh automatically.");
+          // Realtime is only an early invalidation hint. REST polling remains
+          // fully authoritative when WebSockets are unavailable.
+          if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") logSync("realtime-unavailable", status);
         });
     }).catch(() => {
-      if (active) setSyncError("Live sync is temporarily unavailable. Your progress will refresh automatically.");
+      if (active) logSync("realtime-setup-failed");
     });
     return () => {
       active = false;
       window.removeEventListener("focus", refresh);
       window.removeEventListener("online", refresh);
       document.removeEventListener("visibilitychange", onVisibility);
+      window.clearInterval(poll);
       if (channel) void client.removeChannel(channel);
     };
-  }, [accountId, flushPendingWrites, loadAccountState]);
+  }, [accountId, refreshCloudState]);
 
   // A real offline queue must recover without waiting for a manual focus event.
   // Backoff is capped to avoid noisy retries on a weak mobile connection.
   useEffect(() => {
-    if (!accountId) return;
+    if (privacyProtectionEnabled || !accountId) return;
     const pending = readPending(accountId);
     if (!Object.keys(pending.progress).length && !Object.keys(pending.favorites).length && !pending.deckState) return;
     const delay = Math.min(30_000, 2_000 * 2 ** retryAttempt.current);
     const timer = window.setTimeout(() => {
-      void flushPendingWrites(accountId)
-        .then(() => loadAccountState(accountId))
+      void refreshCloudState(accountId)
         .catch(() => {
           retryAttempt.current += 1;
           setSyncError("Changes saved on this device. Syncing when the connection returns.");
@@ -384,7 +428,7 @@ export function useQuestionState(extraQuestionIds: string[] = emptyQuestionIds, 
         });
     }, delay);
     return () => window.clearTimeout(timer);
-  }, [accountId, flushPendingWrites, loadAccountState, pendingRevision]);
+  }, [accountId, pendingRevision, refreshCloudState]);
 
   useEffect(() => {
     if (accountId) return;
@@ -404,11 +448,11 @@ export function useQuestionState(extraQuestionIds: string[] = emptyQuestionIds, 
     const alreadySeen = seen.includes(questionId);
     if (!alreadySeen) setSeen([...seen, questionId]);
     setSyncError("");
-    if (!accountId) {
+    if (privacyProtectionEnabled || !accountId) {
       if (!alreadySeen) saveGuestProgress([...seen, questionId]);
       return true;
     }
-    const client = getSupabaseBrowserClient();
+    const client = privacyProtectionEnabled ? null : getSupabaseBrowserClient();
     const { error } = await client!.from("question_progress").upsert({ question_id: questionId, last_viewed_at: timestamp }, { onConflict: "user_id,question_id" });
     if (!error) return true;
     queuePendingWrite(accountId, (pending) => ({ ...pending, progress: { ...pending.progress, [questionId]: timestamp } }));
@@ -422,7 +466,7 @@ export function useQuestionState(extraQuestionIds: string[] = emptyQuestionIds, 
     const updated = favorite ? sanitizeIds([...favorites, questionId], validIds) : favorites.filter((id) => id !== questionId);
     setFavorites(updated);
     setSyncError("");
-    if (!accountId) { saveGuestFavorites(updated); return true; }
+    if (privacyProtectionEnabled || !accountId) { saveGuestFavorites(updated); return true; }
     const client = getSupabaseBrowserClient()!;
     const { error } = await client.from("question_favorites").upsert({
       question_id: questionId,
@@ -446,7 +490,7 @@ export function useQuestionState(extraQuestionIds: string[] = emptyQuestionIds, 
     };
     setDeckState(updated);
     setSyncError("");
-    if (!accountId) { saveGuestDeckState(updated); return true; }
+    if (privacyProtectionEnabled || !accountId) { saveGuestDeckState(updated); return true; }
     const client = getSupabaseBrowserClient()!;
     const { error } = await client.from("question_deck_state").upsert({
       current_question_id: updated.currentQuestionId,
@@ -469,7 +513,7 @@ export function useQuestionState(extraQuestionIds: string[] = emptyQuestionIds, 
     const updated = seen.filter((id) => !remove.has(id));
     setSeen(updated);
     setSyncError("");
-    if (!accountId) { saveGuestProgress(updated); return true; }
+    if (privacyProtectionEnabled || !accountId) { saveGuestProgress(updated); return true; }
     const client = getSupabaseBrowserClient()!;
     for (let index = 0; index < ids.length; index += 200) {
       const { error } = await client.from("question_progress").delete().eq("user_id", accountId).in("question_id", ids.slice(index, index + 200));
@@ -483,10 +527,9 @@ export function useQuestionState(extraQuestionIds: string[] = emptyQuestionIds, 
   }, [accountId, seen, validIds]);
 
   const refreshState = useCallback(async () => {
-    if (!accountId) return;
-    await flushPendingWrites(accountId);
-    await loadAccountState(accountId);
-  }, [accountId, flushPendingWrites, loadAccountState]);
+    if (privacyProtectionEnabled || !accountId) return;
+    await refreshCloudState(accountId);
+  }, [accountId, refreshCloudState]);
 
   return { seen, favorites, deckState, ready, syncError, markExplored, setFavorite, saveDeckState, resetProgress, refreshState };
 }

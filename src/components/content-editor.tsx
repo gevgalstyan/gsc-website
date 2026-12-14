@@ -6,6 +6,7 @@
  * Risk: HIGH. Publishing changes production copy and metadata immediately.
  */
 
+import { isSiteMedia } from "@/lib/site-media";
 import Image from "next/image";
 import { ChangeEvent, useMemo, useState } from "react";
 import { ArrowDown, ArrowUp, Check, Eye, History, ImagePlus, Monitor, Plus, RotateCcw, Save, Send, Smartphone, Trash2, Upload } from "lucide-react";
@@ -77,7 +78,7 @@ function validLink(value: string) {
 }
 
 function validImage(value: string) {
-  return !value || (value.startsWith("/") && !value.startsWith("//")) || value.startsWith("https://vmvsxxtaqtvaotrooafq.supabase.co/storage/v1/object/public/site-media/");
+  return !value || isSiteMedia(value);
 }
 
 function friendlyBytes(value: number) {
@@ -196,7 +197,8 @@ export function ContentEditor({
     setBusy(true);
     const client = getSupabaseBrowserClient();
     const { error: publishError } = await client!.rpc("publish_site_page", { p_page_slug: page });
-    if (!publishError) await fetch("/api/admin/revalidate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ page }) }).catch(() => undefined);
+    // Static hosting has no revalidation endpoint. Local editor state is the
+    // immediate source of truth; public clients refetch published rows.
     setBusy(false);
     if (publishError) return setError(publishError.message);
     const publishedAt = new Date().toISOString();
