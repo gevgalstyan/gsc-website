@@ -17,7 +17,6 @@ const progressKey = "gsc_question_progress_v3";
 const legacyProgressKey = "gsc_seen_questions_v2";
 const favoritesKey = "gsc_question_favorites_v1";
 const deckStateKey = "gsc_question_deck_state_v1";
-const mergeKeyPrefix = "gsc_question_account_merge_v1:";
 const pendingKeyPrefix = "gsc_question_pending_v1:";
 const cloudPollIntervalMs = 7_500;
 const validQuestionIds = new Set(questions.map((question) => question.id));
@@ -127,13 +126,12 @@ function saveGuestDeckState(deckState: QuestionDeckSyncState) {
   try { localStorage.setItem(deckStateKey, JSON.stringify(deckState)); } catch { /* Keep in memory. */ }
 }
 
-function clearImportedGuestState(userId: string) {
+function clearImportedGuestState() {
   try {
     localStorage.removeItem(progressKey);
     localStorage.removeItem(legacyProgressKey);
     localStorage.removeItem(favoritesKey);
     localStorage.removeItem(deckStateKey);
-    localStorage.setItem(`${mergeKeyPrefix}${userId}`, "complete");
   } catch { /* A later idempotent merge is safe if storage is unavailable. */ }
 }
 
@@ -168,6 +166,8 @@ export function useQuestionState(extraQuestionIds: string[] = emptyQuestionIds, 
   const [deckState, setDeckState] = useState<QuestionDeckSyncState | null>(initialState?.deckState ?? null);
   const [accountId, setAccountId] = useState<string | null>(initialState?.userId ?? null);
   const [ready, setReady] = useState(Boolean(initialState));
+  const [importFor, setImportFor] = useState<string | null>(null);
+  const [importing, setImporting] = useState(false);
   const [syncError, setSyncError] = useState("");
   const [pendingRevision, setPendingRevision] = useState(0);
   const loadSequence = useRef(0);
@@ -260,7 +260,7 @@ export function useQuestionState(extraQuestionIds: string[] = emptyQuestionIds, 
   }, [flushPendingWrites, loadAccountState]);
 
   const mergeGuestState = useCallback(async (userId: string) => {
-    try { if (localStorage.getItem(`${mergeKeyPrefix}${userId}`) === "complete") return; } catch { /* Continue idempotently. */ }
+    if (accountIdRef.current !== userId) return;
     const client = privacyProtectionEnabled ? null : getSupabaseBrowserClient();
     if (!client) throw new Error("Account sync is unavailable.");
     const guestSeen = readGuestImportProgress(validIds);
@@ -272,6 +272,7 @@ export function useQuestionState(extraQuestionIds: string[] = emptyQuestionIds, 
       client.from("question_deck_state").select("updated_at").eq("user_id", userId).maybeSingle(),
     ]);
     if (progressResult.error || favoritesResult.error || deckStateResult.error) throw new Error("Couldn’t import this device’s question history.");
+    if (accountIdRef.current !== userId) return;
     const serverSeen = new Set((progressResult.data as QuestionProgressRow[]).map((row) => row.question_id));
     const serverFavoriteRows = new Set((favoritesResult.data as QuestionFavoriteRow[]).map((row) => row.question_id));
     const timestamp = nowIso();
@@ -291,7 +292,7 @@ export function useQuestionState(extraQuestionIds: string[] = emptyQuestionIds, 
     }
     const results = await Promise.all(writes);
     if (results.some((result) => result.error)) throw new Error("Couldn’t import this device’s question history.");
-    clearImportedGuestState(userId);
+    if (accountIdRef.current === userId) clearImportedGuestState();
   }, [validIds]);
 
   useEffect(() => {
@@ -335,7 +336,10 @@ export function useQuestionState(extraQuestionIds: string[] = emptyQuestionIds, 
         // Cloud is authoritative for signed-in UI. Never render guest storage
         // into this account before it has been read.
         await loadAccountState(userId);
-        await mergeGuestState(userId);
+        if (!active || accountIdRef.current !== userId) return;
+        const hasGuestData = readGuestImportProgress(validIds).length > 0 ||
+          readGuestFavorites(validIds).length > 0 || Boolean(readGuestDeckState(validIds));
+        setImportFor(hasGuestData ? userId : null);
         await flushPendingWrites(userId);
         if (active && sequence === loadSequence.current) await loadAccountState(userId);
       } catch (error) {
@@ -369,7 +373,7 @@ export function useQuestionState(extraQuestionIds: string[] = emptyQuestionIds, 
       invalidatePendingLoads();
       authListener.subscription.unsubscribe();
     };
-  }, [flushPendingWrites, loadAccountState, mergeGuestState, validIds]);
+  }, [flushPendingWrites, loadAccountState, validIds]);
 
   useEffect(() => {
     const client = privacyProtectionEnabled ? null : getSupabaseBrowserClient();
@@ -531,5 +535,19 @@ export function useQuestionState(extraQuestionIds: string[] = emptyQuestionIds, 
     await refreshCloudState(accountId);
   }, [accountId, refreshCloudState]);
 
-  return { seen, favorites, deckState, ready, syncError, markExplored, setFavorite, saveDeckState, resetProgress, refreshState };
+  async function importGuest() {
+    if (!accountId || accountId !== importFor || importing || privacyProtectionEnabled) return;
+    setImporting(true);
+    try {
+      await mergeGuestState(accountId);
+      if (accountIdRef.current !== accountId) return;
+      setImportFor(null);
+      await refreshCloudState(accountId);
+    } catch {
+      setSyncError("Could not finish importing this device’s practice. Please retry.");
+    } finally { setImporting(false); }
+  }
+
+  const showImport = Boolean(ready && accountId && importFor === accountId && !privacyProtectionEnabled);
+  return { showImport, importing, importGuest, seen, favorites, deckState, ready, syncError, markExplored, setFavorite, saveDeckState, resetProgress, refreshState };
 }

@@ -12,9 +12,10 @@ test("every authored FAQ has a stable unique ID and complete Russian counterpart
  for(const category of faqCategories)assert.ok(faqItems.some(item=>item.category===category));
  for(const item of faqItems){assert.match(item.id,/^[a-z0-9-]+$/);assert.match(item.ru.question,/[А-Яа-яЁё]/);assert.match(item.ru.answer,/[А-Яа-яЁё]/);for(const link of item.links??[])assert.ok(link.labelRu&&link.href.startsWith('/'));}
 });
-test("legal drafts pair every paragraph and cannot silently acquire an effective date",()=>{
+test("legal pages pair translations and preserve historical dates",()=>{
  for(const document of Object.values(legalDocuments)){
-  assert.equal(document.status,"review-draft");assert.equal(document.effectiveDate,null);assert.ok(document.reviewIssues.length);
+  assert.ok(document.previousDate && document.previousDateRu);
+  assert.doesNotMatch(JSON.stringify(document.sections),/review draft|proposed grounds|before launch|до запуска необходимо|проект оснований/i);
   assert.equal(new Set(document.sections.map(section=>section.id)).size,document.sections.length);
   for(const section of document.sections){assert.equal(section.paragraphs.length,section.paragraphsRu.length);assert.match(section.titleRu,/[А-Яа-яЁё]/);for(const paragraph of section.paragraphsRu)assert.match(paragraph,/[А-Яа-яЁё]/);}
  }

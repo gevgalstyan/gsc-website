@@ -1,4 +1,5 @@
 "use client";
+import { useDashboardLanguage } from "@/hooks/use-dashboard-language";
 import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
 import styles from "./email-auth.module.css";
@@ -7,6 +8,8 @@ declare global { interface Window { turnstile?: Turnstile } }
 export const CAPTCHA_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim();
 export const AUTH_UNAVAILABLE_MESSAGE = "Registration and sign-in are temporarily unavailable. No request or verification email has been sent. Please contact the club for help.";
 export function AuthCaptcha({ onToken }: { onToken: (token: string) => void }) {
+  const ru = useDashboardLanguage().language === "ru";
+  const [requested, setRequested] = useState(false);
   const element = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
   const [compact, setCompact] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width: 380px)").matches);
@@ -36,5 +39,8 @@ export function AuthCaptcha({ onToken }: { onToken: (token: string) => void }) {
     return () => { cancelled = true; if (widget) window.turnstile?.remove(widget); };
   }, [ready, onToken, compact]);
   if (!CAPTCHA_SITE_KEY) return <p className={styles.notice} role="status">{AUTH_UNAVAILABLE_MESSAGE}</p>;
+  if (!requested) return <button type="button" className={styles.textButton} data-load-captcha onClick={() => setRequested(true)}>
+    {ru ? "Загрузить проверку Cloudflare" : "Load Cloudflare security check"}
+  </button>;
   return <div className={styles.captcha}><Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="afterInteractive" onReady={() => setReady(true)} onError={() => { onToken(""); setError("The security check could not load. Please reload and try again."); }} /><div ref={element} />{error && <p className={styles.error} role="alert">{error}</p>}</div>;
 }

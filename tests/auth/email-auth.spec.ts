@@ -6,7 +6,7 @@ const backend = "https://gsc-auth-test.supabase.co";
 const user = { id: "22222222-2222-2222-2222-222222222222", aud: "authenticated", role: "authenticated", email: "member@example.invalid", email_confirmed_at: "2026-10-29T00:00:00Z", created_at: "2026-10-29T00:00:00Z", app_metadata: { provider: "email", providers: ["email"] }, user_metadata: {} };
 const jwt = `${Buffer.from(JSON.stringify({ alg: "HS256", typ: "JWT" })).toString("base64url")}.${Buffer.from(JSON.stringify({ sub: user.id, exp: Math.floor(Date.now()/1000)+3600, aud: "authenticated", role: "authenticated" })).toString("base64url")}.test-signature`;
 const session = { access_token: jwt, refresh_token: "test-refresh-not-real", token_type: "bearer", expires_in: 3600, user };
-async function captcha(page: Page) { await page.getByRole("button", { name: "Complete test CAPTCHA", exact: true }).click(); }
+async function captcha(page: Page) { await page.locator("[data-load-captcha]").click(); await page.getByRole("button", { name: "Complete test CAPTCHA", exact: true }).click(); }
 async function registration(page: Page) {
   await page.getByLabel("First name", { exact: true }).fill("Ani");
   await page.getByLabel("Surname", { exact: true }).fill("Test");
@@ -143,7 +143,7 @@ test("all static exports load with browser hydration and local assets", async ({
 });
 test("a broken CAPTCHA widget fails closed with a friendly message", async ({ page }) => {
   await page.route("https://challenges.cloudflare.com/turnstile/v0/api.js**", (route) => route.fulfill({ contentType: "application/javascript", body: "window.turnstile={render:()=>{throw new Error('test widget failure')},remove:()=>{}};" }));
-  await page.goto("/signup/"); await expect(page.getByText("The security check could not start. Please reload and try again later.")).toBeVisible();
+  await page.goto("/signup/"); await page.locator("[data-load-captcha]").click(); await expect(page.getByText("The security check could not start. Please reload and try again later.")).toBeVisible();
   await expect(page.getByRole("button", { name: "Sign Up", exact: true })).toBeDisabled();
 });
 test("auto-confirmed signup never falsely promises a verification email", async ({ page }) => {
@@ -477,6 +477,9 @@ test("photo upload uses supported JPEG and the existing private object key, then
  });
  const png=Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Wl6Fx0AAAAASUVORK5CYII=","base64");
  await page.getByLabel("Choose a profile photo",{exact:true}).setInputFiles({name:"photo.png",mimeType:"image/png",buffer:png});
+ await expect(page.locator(".photo-consent input")).not.toBeChecked();
+ await expect(page.getByRole("button",{name:"Save photo",exact:true})).toBeDisabled();
+ await page.locator(".photo-consent input").check();
  await page.getByRole("button",{name:"Save photo",exact:true}).click();
  await expect(page.getByText("Your profile photo has been updated.",{exact:true})).toBeVisible();expect(uploads).toBe(1);expect(savedPath).toBe(`${user.id}/avatar.webp`);
  await page.reload();await expect(page.getByRole("img",{name:"Your profile photo",exact:true})).toHaveAttribute("src",/mock-avatar/);
@@ -487,7 +490,54 @@ test("private Storage denial shows a readable error and never claims a photo was
  await page.route(`${backend}/rest/v1/profiles**`,async route=>{if(route.request().method()==="PATCH")profileWrites++;await route.fulfill({json:memberProfile});});
  const png=Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Wl6Fx0AAAAASUVORK5CYII=","base64");
  await page.getByLabel("Choose a profile photo",{exact:true}).setInputFiles({name:"photo.png",mimeType:"image/png",buffer:png});
+ await expect(page.locator(".photo-consent input")).not.toBeChecked();
+ await expect(page.getByRole("button",{name:"Save photo",exact:true})).toBeDisabled();
+ await page.locator(".photo-consent input").check();
  await page.getByRole("button",{name:"Save photo",exact:true}).click();
  await expect(page.getByText(/Photo access was denied/)).toBeVisible();
  await expect(page.getByText("Your profile photo has been updated.",{exact:true})).toHaveCount(0);expect(profileWrites).toBe(0);
+});
+
+test("Cloudflare waits for a deliberate action and login stays locked until verification", async ({page}) => {
+  let requested = 0;
+  page.on("request", r => { if (new URL(r.url()).hostname === "challenges.cloudflare.com") requested++; });
+  await page.goto("/login/");
+  await expect(page.locator("[data-load-captcha]")).toBeVisible();
+  expect(requested).toBe(0);
+  const submit = page.getByRole("button",{name:"Log In",exact:true});
+  await expect(submit).toBeDisabled();
+  await page.locator("[data-load-captcha]").click();
+  await expect(page.getByText("Complete test CAPTCHA")).toBeVisible();
+  expect(requested).toBe(1);
+  await expect(submit).toBeDisabled();
+  await page.getByText("Complete test CAPTCHA").click();
+  await expect(submit).toBeEnabled();
+});
+
+test("shared device history waits for import and profile updates preserve omitted attributes", async ({page}) => {
+  await memberLogin(page);
+  const form = page.locator('section[aria-label="Personal details"] form');
+  await expect(form.locator('[name=age],[name=gender],[name=nationality]')).toHaveCount(0);
+  let fields: string[] = [];
+  await page.route(backend + "/rest/v1/profiles**", route => {
+    if(route.request().method()==="PATCH") fields=Object.keys(route.request().postDataJSON()).sort();
+    return route.fulfill({json:memberProfile});
+  });
+  await form.locator('[name=first_name]').fill("Example");
+  await form.locator('[name=surname]').fill("Member");
+  await form.getByRole("button").click();
+  await expect.poll(()=>fields).toEqual(["first_name","surname"]);
+  await page.evaluate(()=>localStorage.setItem("gsc_question_progress_v3",JSON.stringify({version:3,seen:["Ice Breakers-0"]})));
+  let imported = false;
+  await page.route(backend + "/rest/v1/question_progress**",route=>{
+    if(route.request().method()==="POST" && route.request().postData()?.includes("Ice Breakers-0")) imported=true;
+    return route.fulfill({json:[]});
+  });
+  await page.goto("/questions/");
+  const button = page.getByRole("button",{name:"Import into my account"});
+  await expect(button.first()).toBeVisible();
+  expect(imported).toBe(false);
+  await button.first().click();
+  await expect.poll(()=>imported).toBe(true);
+  await expect.poll(()=>page.evaluate(()=>localStorage.getItem("gsc_question_progress_v3"))).toBeNull();
 });

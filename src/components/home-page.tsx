@@ -6,6 +6,7 @@
  * It coordinates auth-aware CTAs, featured meetups, and the conversation deck.
  */
 
+import { isSiteMedia } from "@/lib/site-media";
 import { privacyProtectionEnabled } from "@/lib/privacy-protection";
 import Image from "next/image";
 import Link from "next/link";
@@ -72,7 +73,7 @@ export function HomePage({ initialAuthOpen = false, viewer, meetups = [], conten
     if (!client) { setPublicDataState("error"); return; }
     Promise.all([
       fetchUpcomingPublishedMeetups(client, browserViewer.userId),
-      client.from("site_content").select("key,value,published_value").eq("is_public", true).eq("published_is_enabled", true),
+      client.from("site_content_public").select("key,value,published_value").eq("is_public", true).eq("published_is_enabled", true),
     ])
       .then(([meetups, contentRows]) => {
         if (contentRows.error) throw new Error("Public content request failed");
@@ -113,7 +114,7 @@ export function HomePage({ initialAuthOpen = false, viewer, meetups = [], conten
           <div className="hero-visual">
             <div className="hero-glow" />
             <div className="orbit orbit-one" /><div className="orbit orbit-two" />
-            <Image src={publicContent["settings.logo"]?.startsWith("https://vmvsxxtaqtvaotrooafq.supabase.co/storage/v1/object/public/site-media/") || publicContent["settings.logo"]?.startsWith("/") ? publicContent["settings.logo"] : "/gsc-logo.jpg"} alt="Galstyan’s Speaking Club logo" width={1254} height={1254} priority sizes="(max-width: 800px) 82vw, 46vw" />
+            <Image src={isSiteMedia(publicContent["settings.logo"]) ? publicContent["settings.logo"] : "/gsc-logo.jpg"} alt="Galstyan’s Speaking Club logo" width={1254} height={1254} priority sizes="(max-width: 800px) 82vw, 46vw" />
             <div className="floating-card card-location"><MapPin /><span><small>We meet in</small>Sergiev Posad</span></div>
             <div className="floating-card card-price"><MessageCircle /><span><small>At the table</small>English first</span></div>
           </div>
