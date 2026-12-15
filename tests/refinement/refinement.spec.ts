@@ -65,11 +65,11 @@ test("responsive help, policies and target cards at every requested width",async
   }
  }
 });
-test("legal revisions are bilingual drafts with preserved dates and archived acceptance text",async({page})=>{
+test("legal revisions are bilingual with preserved dates and archived acceptance text",async({page})=>{
  await mock(page);for(const path of ["/privacy/","/terms/","/cookies/"]){
-  await page.goto(path);await expect(page.getByText("Review draft — not yet effective",{exact:true})).toBeVisible();
-  await expect(page.locator("#current-policy article")).toBeVisible();const count=await page.locator(".legal-document>section").count();
-  await page.getByRole("button",{name:"Switch help and policies to Russian"}).click();await expect(page.getByText("Проект для проверки — ещё не вступил в силу",{exact:true})).toBeVisible();expect(await page.locator(".legal-document>section").count()).toBe(count);
+  await page.goto(path);await expect(page.locator(".legal-review-notice")).toHaveCount(0);await expect(page.locator("main")).not.toContainText("Review draft");await expect(page.locator("#current-policy article")).toBeHidden();
+  await page.locator("#current-policy summary").click();await expect(page.locator("#current-policy article")).toBeVisible();const count=await page.locator(".legal-document>section").count();
+  await page.getByRole("button",{name:"Switch help and policies to Russian"}).click();await expect(page.locator("main")).toHaveAttribute("lang","ru");await expect(page.locator("main")).not.toContainText("Проект для проверки");expect(await page.locator(".legal-document>section").count()).toBe(count);
   expect(await page.locator(".legal-document").innerText()).not.toMatch(/\b(Who runs|Registration information|Browser storage)\b/);
   await page.getByRole("button",{name:"Переключить справку и документы на английский"}).click();
  }

@@ -5,6 +5,7 @@
  * Persistence is delegated to useQuestionState so the visual deck stays account-agnostic.
  */
 
+import { useDashboardLanguage } from "@/hooks/use-dashboard-language";
 import { ArrowLeft, Copy, Heart, Languages, RotateCcw, Shuffle, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -46,7 +47,8 @@ export function QuestionDeck({
   const [showTranslation, setShowTranslation] = useState(false);
   const allQuestions = useMemo(() => [...questions, ...additionalQuestions], [additionalQuestions]);
   const additionalIds = useMemo(() => additionalQuestions.map((item) => item.id), [additionalQuestions]);
-  const { seen, favorites, deckState, ready, syncError, markExplored, setFavorite, saveDeckState, resetProgress } = useQuestionState(additionalIds, initialSyncState);
+  const ru = useDashboardLanguage().language === "ru";
+  const { showImport, importing, importGuest, seen, favorites, deckState, ready, syncError, markExplored, setFavorite, saveDeckState, resetProgress } = useQuestionState(additionalIds, initialSyncState);
 
   const pool = useMemo(
     () => allQuestions.filter((item) =>
@@ -270,6 +272,10 @@ export function QuestionDeck({
             <button className="reset-pool" onClick={reset} disabled={!ready || seenHere === 0}><RotateCcw aria-hidden="true" />Reset explored</button>
           </div>
           <small>{seenHere} explored <i>•</i> {Math.max(0, remaining)} remaining</small>
+          {showImport && <div className="data-notice" lang={ru ? "ru" : "en"}>
+            <p>{ru ? "Переносите историю, избранное и настройки колоды только со своего устройства. После переноса гостевые записи будут удалены из браузера." : "Only import your own history, favourites and deck settings. Successful import removes the guest copy from this browser."}</p>
+            <button type="button" className="button button-outline-dark" disabled={importing} onClick={importGuest}>{ru ? "Перенести в мой аккаунт" : "Import into my account"}</button>
+          </div>}
           <span className="question-feedback" role="status" aria-live="polite">{syncError || feedback}</span>
         </div>
       </div>

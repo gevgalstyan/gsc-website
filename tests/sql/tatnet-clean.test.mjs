@@ -139,3 +139,25 @@ test('anonymous public catalogs exclude drafts and private meetups without priva
  await reject(db.exec('select app_private.is_admin()'));
  }finally{await db.close();}
 });
+
+test('review-only photo ledger scopes writes, preserves deletion and rejects forged evidence',async()=>{
+ const db=await fixture();
+ try{
+  await db.exec(await readFile('supabase/tatnet/photo-consent.review.sql','utf8'));
+  await user(db,member,'one@example.invalid');await user(db,other,'two@example.invalid');await user(db,pending,'pending@example.invalid',false);
+  const grant="select public.record_photo_consent('photo-draft-2026-12-15',true)";
+  const insert="insert into storage.objects(bucket_id,name,owner) values('profile-avatars',$1,$2)";
+  await as(db,pending);await reject(db.exec(grant));
+  await as(db,member);
+  await reject(db.query(insert,[member+'/avatar.webp',member]));
+  await reject(db.exec('select * from app_private.photo_consent_events'));
+  await assert.rejects(db.exec("select public.record_photo_consent('wrong',true)"),{code:'22023'});
+  await db.exec(grant);
+  await db.query(insert,[member+'/avatar.webp',member]);
+  await as(db,other);await reject(db.query(insert,[other+'/avatar.webp',other]));
+  await as(db,member);await db.exec("select public.record_photo_consent('photo-draft-2026-12-15',false)");
+  assert.equal((await db.query('update storage.objects set name=name returning id')).rows.length,0);
+  assert.equal((await db.query('delete from storage.objects returning id')).rows.length,1);
+  await owner(db);assert.deepEqual((await db.query('select granted from app_private.photo_consent_events order by event_id')).rows.map(r=>r.granted),[true,false]);
+ } finally {await db.close()}
+});

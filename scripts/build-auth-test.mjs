@@ -4,7 +4,7 @@ const fixture = process.env.GSC_AUTH_TEST_FIXTURE;
 if (fixture && !["missing-captcha", "missing-supabase"].includes(fixture)) throw new Error("Unknown Auth test fixture.");
 const result = spawnSync("npm", ["run", "build"], { stdio: "inherit", env: {
   ...process.env,
-  GSC_AUTH_BUILD_MODE: "test",
+  NEXT_PUBLIC_LEGAL_EFFECTIVE_DATE: "2026-10-29", GSC_AUTH_BUILD_MODE: "test",
   NEXT_PUBLIC_PRIVACY_PROTECTION_MODE: process.env.GSC_PRIVACY_TEST === "enabled" ? "enabled" : "disabled",
   NEXT_PUBLIC_SUPABASE_URL: fixture === "missing-supabase" ? "" : "https://gsc-auth-test.supabase.co",
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: fixture === "missing-supabase" ? "" : "sb_publishable_browser-test-only",

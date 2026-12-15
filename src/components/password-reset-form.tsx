@@ -1,4 +1,5 @@
 "use client";
+import { DataNotice } from "@/components/data-notice";
 import Link from "next/link";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
@@ -42,5 +43,5 @@ export function PasswordResetForm() {
     } catch { setStatus("We couldn’t update your password. The link may have expired; request a new reset email and try again."); }
     finally { lock.current = false; setBusy(false); }
   }
-  return <>{ready && !done && <form className={styles.form} onSubmit={submit} noValidate aria-busy={busy}><fieldset disabled={busy}><AuthPasswordInput name="password" label="New password" error={errors.password} /><AuthPasswordInput name="confirmation" label="Confirm password" error={errors.confirmation} /></fieldset><button className={styles.primary} disabled={busy}>{busy ? "Updating…" : "Update password"}</button></form>}{status && <p className={done ? styles.success : styles.notice} role="status">{status}</p>}<Link className={styles.textButton} href={done ? "/login/" : "/forgot-password/"}>{done ? "Log In" : "Request a new reset link"}</Link></>;
+  return <>{ready && !done && <form className={styles.form} onSubmit={submit} noValidate aria-busy={busy}><DataNotice kind="password" /><fieldset disabled={busy}><AuthPasswordInput name="password" label="New password" error={errors.password} /><AuthPasswordInput name="confirmation" label="Confirm password" error={errors.confirmation} /></fieldset><button className={styles.primary} disabled={busy}>{busy ? "Updating…" : "Update password"}</button></form>}{status && <p className={done ? styles.success : styles.notice} role="status">{status}</p>}<Link className={styles.textButton} href={done ? "/login/" : "/forgot-password/"}>{done ? "Log In" : "Request a new reset link"}</Link></>;
 }

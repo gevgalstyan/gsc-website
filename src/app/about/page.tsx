@@ -1,3 +1,4 @@
+import { isSiteMedia } from "@/lib/site-media";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, MapPin, MessageCircle, Users } from "lucide-react";
@@ -18,7 +19,7 @@ export default async function AboutPage() {
   const hostLocation = content["about.host.location"] || "I’m from Yerevan, Armenia 🇦🇲 and currently live in Sergiev Posad.";
   const hostBio = (content["about.host.bio"] || "My name is Gevorg Galstyan, and I’m the host of Galstyan’s Speaking Club.\n\nI’ve been studying English for years, and I genuinely love the people, conversations, confidence, and atmosphere that come with using a language together.\n\nThat’s why I created Galstyan’s Speaking Club: a welcoming place in Sergiev Posad to practise spoken English and build community through real conversation.\n\nCome join us, practise English with real people, meet new friends, and don’t worry about your level.\n\nYou don’t need perfect English to start.\n\nEven my English is not native-level, and I still make mistakes. But I understand native speakers well and can express myself confidently.\n\nPractice makes perfect.").split(/\n\n+/);
   const requestedPhoto = content["about.host.photo"] || "/gevorg-galstyan-host.jpg";
-  const hostPhoto = requestedPhoto.startsWith("/") || requestedPhoto.startsWith("https://vmvsxxtaqtvaotrooafq.supabase.co/storage/v1/object/public/site-media/") ? requestedPhoto : "/gevorg-galstyan-host.jpg";
+  const hostPhoto = isSiteMedia(requestedPhoto) ? requestedPhoto : "/gevorg-galstyan-host.jpg";
   return (
     <>
     <PublicPageShell
