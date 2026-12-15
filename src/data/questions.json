@@ -805,502 +805,802 @@
     {
       "id": "Travel-0",
       "text": "If you could live in any country for one year, where would you go?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Если бы вы могли прожить год в любой стране, какую бы вы выбрали?"
+      }
     },
     {
       "id": "Travel-1",
       "text": "What city surprised you the most?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какой город удивил вас больше всего?"
+      }
     },
     {
       "id": "Travel-2",
       "text": "Beach, mountains, or city trip?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Отдых на пляже, в горах или поездка в город?"
+      }
     },
     {
       "id": "Travel-3",
       "text": "What is your dream travel route?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какой маршрут путешествия вы давно мечтаете пройти?"
+      }
     },
     {
       "id": "Travel-4",
       "text": "What is the best food you have tried while traveling?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какое блюдо из тех, что вы пробовали в поездках, понравилось вам больше всего?"
+      }
     },
     {
       "id": "Travel-5",
       "text": "Would you rather travel alone or with friends?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Вы бы предпочли путешествовать в одиночку или с друзьями?"
+      }
     },
     {
       "id": "Travel-6",
       "text": "What country feels mysterious to you?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какая страна кажется вам загадочной?"
+      }
     },
     {
       "id": "Travel-7",
       "text": "What is one place in Russia you want to visit?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какое место в России вы хотели бы посетить?"
+      }
     },
     {
       "id": "Travel-8",
       "text": "What is your best travel memory?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какое воспоминание о путешествии вам особенно дорого?"
+      }
     },
     {
       "id": "Travel-9",
       "text": "What travel mistake taught you something?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какая ошибка в поездке чему-то вас научила?"
+      }
     },
     {
       "id": "Travel-10",
       "text": "What country would you visit again?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "В какую страну вы хотели бы вернуться?"
+      }
     },
     {
       "id": "Travel-11",
       "text": "Do you prefer hotels, apartments, or camping?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что вы предпочитаете в поездках: отели, апартаменты или кемпинг?"
+      }
     },
     {
       "id": "Travel-12",
       "text": "What is the longest trip you have ever taken?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какой была самая долгая поездка в вашей жизни?"
+      }
     },
     {
       "id": "Travel-13",
       "text": "What is the most beautiful place you have seen?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какое самое красивое место вы видели?"
+      }
     },
     {
       "id": "Travel-14",
       "text": "What city would you like to explore at night?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "В каком городе вам хотелось бы погулять ночью?"
+      }
     },
     {
       "id": "Travel-15",
       "text": "What travel item is always in your bag?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какая вещь всегда лежит у вас в дорожной сумке?"
+      }
     },
     {
       "id": "Travel-16",
       "text": "Would you rather travel by plane, train, or car?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Вы бы предпочли путешествовать на самолёте, поезде или машине?"
+      }
     },
     {
       "id": "Travel-17",
       "text": "What is your favorite airport or train station experience?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какое впечатление от аэропорта или вокзала запомнилось вам больше всего?"
+      }
     },
     {
       "id": "Travel-18",
       "text": "What is one country you know almost nothing about but want to visit?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "О какой стране вы почти ничего не знаете, но хотели бы её посетить?"
+      }
     },
     {
       "id": "Travel-19",
       "text": "Do you plan trips carefully or improvise?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Вы тщательно планируете поездки или предпочитаете импровизировать?"
+      }
     },
     {
       "id": "Travel-20",
       "text": "What is your perfect weekend trip?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой была бы ваша идеальная поездка на выходные?"
+      }
     },
     {
       "id": "Travel-21",
       "text": "What place feels overrated to you?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какое место кажется вам переоценённым?"
+      }
     },
     {
       "id": "Travel-22",
       "text": "What place feels underrated to you?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какое место кажется вам недооценённым?"
+      }
     },
     {
       "id": "Travel-23",
       "text": "What is the scariest travel experience you had?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какой случай в поездке испугал вас сильнее всего?"
+      }
     },
     {
       "id": "Travel-24",
       "text": "Would you rather travel to the past or the future?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Вы бы предпочли отправиться в прошлое или в будущее?"
+      }
     },
     {
       "id": "Travel-25",
       "text": "What local tradition from another country do you like?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какая традиция другой страны вам нравится?"
+      }
     },
     {
       "id": "Travel-26",
       "text": "What is the best souvenir you have bought?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой сувенир, купленный в поездке, вам нравится больше всего?"
+      }
     },
     {
       "id": "Travel-27",
       "text": "What language would help you travel more easily?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какой язык помог бы вам путешествовать легче?"
+      }
     },
     {
       "id": "Travel-28",
       "text": "What is your favorite type of landscape?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой тип пейзажа вам нравится больше всего?"
+      }
     },
     {
       "id": "Travel-29",
       "text": "Where would you go if you had a free ticket tomorrow?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Куда бы вы отправились, если бы завтра у вас оказался бесплатный билет?"
+      }
     },
     {
       "id": "Travel-30",
       "text": "What do you like to do on the first day of a trip?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Чем вы любите заниматься в первый день поездки?"
+      }
     },
     {
       "id": "Travel-31",
       "text": "Which place near your home is good for a day trip?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какое место рядом с вашим домом подходит для поездки на один день?"
+      }
     },
     {
       "id": "Travel-32",
       "text": "What do you usually pack first?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что вы обычно кладёте в багаж в первую очередь?"
+      }
     },
     {
       "id": "Travel-33",
       "text": "How do you pass the time on a long journey?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Чем вы обычно занимаетесь в долгой дороге?"
+      }
     },
     {
       "id": "Travel-34",
       "text": "Which season do you prefer for traveling, and why?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "В какое время года вы предпочитаете путешествовать и почему?"
+      }
     },
     {
       "id": "Travel-35",
       "text": "Tell us about a journey that did not go according to plan.",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Расскажите о поездке, в которой всё пошло не по плану."
+      }
     },
     {
       "id": "Travel-36",
       "text": "How do you choose between famous sights and local neighborhoods?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как вы выбираете между известными достопримечательностями и местными районами?"
+      }
     },
     {
       "id": "Travel-37",
       "text": "What makes a travel companion easy to spend time with?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "С каким попутчиком легко проводить время?"
+      }
     },
     {
       "id": "Travel-38",
       "text": "Which destination would suit a slow, month-long visit?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какое место подошло бы для размеренной поездки на месяц?"
+      }
     },
     {
       "id": "Travel-39",
       "text": "How can visitors support local businesses while traveling?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как путешественники могут поддерживать местный бизнес?"
+      }
     },
     {
       "id": "Travel-40",
       "text": "What part of travel planning do you enjoy or avoid?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какая часть планирования поездки вам нравится, а какую вы стараетесь избегать?"
+      }
     },
     {
       "id": "Travel-41",
       "text": "Describe a place that looked different from its photographs.",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Расскажите о месте, которое вживую выглядело не так, как на фотографиях."
+      }
     },
     {
       "id": "Travel-42",
       "text": "What have you learned by observing everyday life in another place?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Чему вас научило наблюдение за повседневной жизнью в другом месте?"
+      }
     },
     {
       "id": "Travel-43",
       "text": "How can tourism preserve a place while also changing it?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как туризм может помогать сохранять место и одновременно менять его?"
+      }
     },
     {
       "id": "Travel-44",
       "text": "When does searching for an authentic experience become unrealistic?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Когда стремление к аутентичным впечатлениям становится нереалистичным?"
+      }
     },
     {
       "id": "Travel-45",
       "text": "How might frequent travel shape a person’s sense of home?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как частые путешествия могут повлиять на ощущение дома?"
+      }
     },
     {
       "id": "Travel-46",
       "text": "What responsibilities do travelers have toward communities they visit?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "За что путешественники отвечают перед местными сообществами?"
+      }
     },
     {
       "id": "Travel-47",
       "text": "How does speaking the local language change the experience of a place?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как владение местным языком меняет впечатление от места?"
+      }
     },
     {
       "id": "Travel-48",
       "text": "Which is more valuable in travel: comfort, discovery, or connection?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Что для вас важнее в путешествии: комфорт, новые открытия или чувство связи с людьми и местом?"
+      }
     },
     {
       "id": "Travel-49",
       "text": "How would you design a trip that challenges your usual way of seeing the world?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как бы вы спланировали поездку, которая помогла бы по-новому взглянуть на привычный мир?"
+      }
     },
     {
       "id": "Travel-50",
       "text": "What do you enjoy seeing from a train window?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что вам нравится разглядывать в окне поезда?"
+      }
     },
     {
       "id": "Travel-51",
       "text": "How do you choose comfortable clothes for a trip?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как вы выбираете удобную одежду для поездки?"
+      }
     },
     {
       "id": "Travel-52",
       "text": "Which place would be good for a short spring holiday?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какое место подойдёт для короткого весеннего отпуска?"
+      }
     },
     {
       "id": "Travel-53",
       "text": "What travel photo do you like taking most?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какие фотографии в поездках вам больше всего нравится делать?"
+      }
     },
     {
       "id": "Travel-54",
       "text": "How do you find a place to eat in a new city?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как вы находите, где поесть в незнакомом городе?"
+      }
     },
     {
       "id": "Travel-55",
       "text": "Which journey would you happily repeat?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какую поездку вы с удовольствием повторили бы?"
+      }
     },
     {
       "id": "Travel-56",
       "text": "What makes a hotel room comfortable for you?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что делает номер в отеле удобным для вас?"
+      }
     },
     {
       "id": "Travel-57",
       "text": "How do you prepare for different weather on a trip?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как вы готовитесь к разной погоде в поездке?"
+      }
     },
     {
       "id": "Travel-58",
       "text": "Which place would you visit for its food?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какое место вы хотели бы посетить ради местной кухни?"
+      }
     },
     {
       "id": "Travel-59",
       "text": "What do you enjoy buying at a local market?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что вам нравится покупать на местных рынках?"
+      }
     },
     {
       "id": "Travel-60",
       "text": "How do you stay organized while traveling?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как вы поддерживаете порядок в поездке?"
+      }
     },
     {
       "id": "Travel-61",
       "text": "Which view would make you stop and take a picture?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой вид заставил бы вас остановиться и сделать фотографию?"
+      }
     },
     {
       "id": "Travel-62",
       "text": "What is a good activity for a rainy travel day?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Чем хорошо заняться в дождливый день в поездке?"
+      }
     },
     {
       "id": "Travel-63",
       "text": "How do you choose a seat on a plane or train?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как вы выбираете место в самолёте или поезде?"
+      }
     },
     {
       "id": "Travel-64",
       "text": "Which nearby destination deserves a weekend visit?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какое место неподалёку заслуживает поездки на выходные?"
+      }
     },
     {
       "id": "Travel-65",
       "text": "Describe a trip that taught you to be more flexible.",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Расскажите о поездке, которая научила вас быть гибче."
+      }
     },
     {
       "id": "Travel-66",
       "text": "How do you decide which recommendations from locals to follow?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как вы решаете, к каким советам местных жителей прислушаться?"
+      }
     },
     {
       "id": "Travel-67",
       "text": "What makes a destination enjoyable outside its busiest season?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что делает поездку приятной, если приехать не в разгар сезона?"
+      }
     },
     {
       "id": "Travel-68",
       "text": "Tell us about a place whose atmosphere was hard to photograph.",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Расскажите о месте, атмосферу которого трудно передать на фотографии."
+      }
     },
     {
       "id": "Travel-69",
       "text": "How can traveling slowly change what you notice?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как неспешные путешествия меняют то, что вы замечаете?"
+      }
     },
     {
       "id": "Travel-70",
       "text": "What is the best way to recover from a tiring journey?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как лучше всего восстановиться после утомительной дороги?"
+      }
     },
     {
       "id": "Travel-71",
       "text": "How do different transport choices shape the story of a trip?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как выбор транспорта влияет на то, каким запомнится путешествие?"
+      }
     },
     {
       "id": "Travel-72",
       "text": "Which travel experience helped you understand daily life elsewhere?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какое путешествие помогло вам понять повседневную жизнь в другом месте?"
+      }
     },
     {
       "id": "Travel-73",
       "text": "What makes a guided tour genuinely engaging?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что делает экскурсию по-настоящему увлекательной?"
+      }
     },
     {
       "id": "Travel-74",
       "text": "How would you plan a trip for people with different interests?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как спланировать поездку для людей с разными интересами?"
+      }
     },
     {
       "id": "Travel-75",
       "text": "Tell us about a useful conversation you had while away from home.",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Расскажите о полезном разговоре, который состоялся вдали от дома."
+      }
     },
     {
       "id": "Travel-76",
       "text": "What details make a travel journal worth keeping?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какие детали стоит записывать в дорожный дневник, чтобы к нему хотелось возвращаться?"
+      }
     },
     {
       "id": "Travel-77",
       "text": "How can a familiar destination still feel new?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как знакомое место может открыться вам с новой стороны?"
+      }
     },
     {
       "id": "Travel-78",
       "text": "What helps you feel confident when plans suddenly change abroad?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что помогает вам сохранять уверенность, когда планы внезапно меняются за границей?"
+      }
     },
     {
       "id": "Travel-79",
       "text": "Which kind of accommodation creates the strongest memories?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какой тип жилья оставляет самые яркие воспоминания?"
+      }
     },
     {
       "id": "Travel-80",
       "text": "How do you balance seeing more places with enjoying each one?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как совместить желание увидеть больше мест с возможностью насладиться каждым?"
+      }
     },
     {
       "id": "Travel-81",
       "text": "What makes returning home an important part of travel?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Почему возвращение домой — важная часть путешествия?"
+      }
     },
     {
       "id": "Travel-82",
       "text": "How would you introduce your region to a thoughtful traveler?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как бы вы познакомили вдумчивого путешественника со своим регионом?"
+      }
     },
     {
       "id": "Travel-83",
       "text": "Which travel habit have you changed through experience?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какую привычку в путешествиях вы изменили с опытом?"
+      }
     },
     {
       "id": "Travel-84",
       "text": "What can people learn from getting temporarily lost?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Чему можно научиться, если ненадолго заблудиться?"
+      }
     },
     {
       "id": "Travel-85",
       "text": "How does travel privilege shape the stories people tell about the world?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как привилегии путешественника влияют на истории, которые люди рассказывают о мире?"
+      }
     },
     {
       "id": "Travel-86",
       "text": "When can tourism strengthen rather than dilute local identity?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Когда туризм может укреплять местную идентичность, а не размывать её?"
+      }
     },
     {
       "id": "Travel-87",
       "text": "What does it mean to encounter a place on its own terms?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Что значит воспринимать место таким, какое оно есть, а не навязывать ему свои ожидания?"
+      }
     },
     {
       "id": "Travel-88",
       "text": "How might travel challenge assumptions without automatically removing them?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как путешествия могут ставить под сомнение наши представления, не обязательно избавляя от них?"
+      }
     },
     {
       "id": "Travel-89",
       "text": "Should fragile destinations limit visitor numbers even when tourism supports livelihoods?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Стоит ли ограничивать число посетителей в уязвимых местах, даже если туризм даёт местным жителям средства к существованию?"
+      }
     },
     {
       "id": "Travel-90",
       "text": "How do borders influence the way people imagine neighboring cultures?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как границы влияют на наши представления о культурах соседних народов?"
+      }
     },
     {
       "id": "Travel-91",
       "text": "What is the ethical difference between documenting a place and consuming it as content?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "В чём этическая разница между тем, чтобы запечатлеть место, и тем, чтобы использовать его как контент?"
+      }
     },
     {
       "id": "Travel-92",
       "text": "How can travelers avoid treating local people as part of the scenery?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как путешественникам не воспринимать местных жителей как часть пейзажа?"
+      }
     },
     {
       "id": "Travel-93",
       "text": "When does a search for comfort prevent meaningful discovery?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Когда стремление к комфорту мешает по-настоящему открыть для себя новое?"
+      }
     },
     {
       "id": "Travel-94",
       "text": "How does temporary mobility differ from truly living between cultures?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Чем временные перемещения отличаются от жизни между культурами?"
+      }
     },
     {
       "id": "Travel-95",
       "text": "What responsibilities come with sharing an unfamiliar place online?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какая ответственность возникает, когда мы публикуем в интернете материалы о незнакомом нам месте?"
+      }
     },
     {
       "id": "Travel-96",
       "text": "Can virtual travel create understanding, or mainly curiosity?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Могут ли виртуальные путешествия помочь понять другие места и культуры или они лишь пробуждают любопытство?"
+      }
     },
     {
       "id": "Travel-97",
       "text": "How should historic sites present uncomfortable parts of their past?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как историческим местам следует рассказывать о непростых страницах своего прошлого?"
+      }
     },
     {
       "id": "Travel-98",
       "text": "What makes a journey transformative rather than simply memorable?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Что делает путешествие меняющим человека, а не просто запоминающимся?"
+      }
     },
     {
       "id": "Travel-99",
       "text": "How might easier global travel change the value people place on distance?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как упрощение путешествий по миру может изменить наше отношение к расстоянию?"
+      }
     }
   ],
   "Funny": [
