@@ -1608,11 +1608,13 @@
       "id": "Funny-0",
       "text": "What is the funniest misunderstanding you have ever had?",
       "difficulty": "advanced"
+      "ru": "Какое самое смешное недопонимание случалось в вашей жизни?"
     },
     {
       "id": "Funny-1",
       "text": "If animals could talk, which animal would be the rudest?",
       "difficulty": "intermediate"
+      
     },
     {
       "id": "Funny-2",
