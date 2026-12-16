@@ -28,10 +28,15 @@ for (const file of await readdir(dir,{recursive:true})) {
 if (!foundOrigin || !foundKey) throw Error("Configured Tatnet connection missing from browser bundle.");
 console.log("Export matches the configured Tatnet project and public key. Privacy pause enabled.");
 
-if (process.argv.includes("--release")) {
+const releaseCheck = process.argv.includes("--release");
+const initialLegalPublicationCheck = process.argv.includes("--initial-legal-publication");
+if (releaseCheck || initialLegalPublicationCheck) {
   const date = process.env.NEXT_PUBLIC_LEGAL_EFFECTIVE_DATE;
-  const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Moscow" }).format(new Date());
-  if (!date || date !== today) throw Error("Set the initial publication date to the actual Moscow release day.");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date ?? "")) throw Error("Set NEXT_PUBLIC_LEGAL_EFFECTIVE_DATE to the legal edition's publication date (YYYY-MM-DD).");
+  if (initialLegalPublicationCheck) {
+    const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Moscow" }).format(new Date());
+    if (date !== today) throw Error("For the first publication of a new legal edition, set its effective date to the actual Moscow release day.");
+  }
   for (const route of ["privacy", "terms", "cookies"]) {
     const html = await readFile(join("out", route, "index.html"), "utf8");
     if (!html.includes('dateTime="' + date + '"') && !html.includes('datetime="' + date + '"')) {
@@ -39,5 +44,7 @@ if (process.argv.includes("--release")) {
     }
     if (/review draft|not yet effective|проект для проверки|proposed revision/i.test(html)) throw Error("Unpublished wording in " + route);
   }
-  console.log("Legal publication date and wording checked in all three exports.");
+  console.log(initialLegalPublicationCheck
+    ? "Initial legal publication date and wording checked in all three exports."
+    : "Existing legal publication date and wording checked in all three exports; no requirement to change it to today's date.");
 }
