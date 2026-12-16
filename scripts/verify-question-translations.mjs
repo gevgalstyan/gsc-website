@@ -37,6 +37,7 @@ try {
       const next = page.locator(".next-question");
       await next.waitFor({ state: "visible", timeout: 30000 });
       await next.waitFor({ state: "visible" });
+      await page.evaluate(() => document.fonts.ready.then(() => true));
       await page.evaluate((index) => { Math.random = () => (index + 0.1) / 2000; }, selectedIndex);
       await next.click();
       const categoryLabel = page.locator(".question-card-top span");
@@ -50,8 +51,17 @@ try {
       const translate = page.locator(".translate-question");
       await translate.waitFor({ state: "visible" });
       const assertAlignment = async () => {
-        const buttonBox = await translate.boundingBox();
-        const badgeBox = await page.locator(".level-badge").boundingBox();
+        const { buttonBox, badgeBox } = await page.evaluate(() => {
+          const button = document.querySelector(".translate-question");
+          const badge = document.querySelector(".level-badge");
+          if (!button || !badge) return { buttonBox: null, badgeBox: null };
+          const buttonRect = button.getBoundingClientRect();
+          const badgeRect = badge.getBoundingClientRect();
+          return {
+            buttonBox: { x: buttonRect.x, y: buttonRect.y, width: buttonRect.width, height: buttonRect.height },
+            badgeBox: { x: badgeRect.x, y: badgeRect.y, width: badgeRect.width, height: badgeRect.height },
+          };
+        });
         if (!buttonBox || !badgeBox) throw new Error(category + " translation control or difficulty badge has no layout box.");
         const verticalOffset = Math.abs((buttonBox.y + buttonBox.height / 2) - (badgeBox.y + badgeBox.height / 2));
         const horizontalGap = buttonBox.x - (badgeBox.x + badgeBox.width);
