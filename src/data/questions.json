@@ -1607,2510 +1607,4010 @@
     {
       "id": "Funny-0",
       "text": "What is the funniest misunderstanding you have ever had?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какое самое смешное недоразумение случалось в вашей жизни?"
+      }
     },
     {
       "id": "Funny-1",
       "text": "If animals could talk, which animal would be the rudest?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Если бы животные умели разговаривать, кто из них был бы самым грубым?"
+      }
     },
     {
       "id": "Funny-2",
       "text": "What is the most useless superpower you can imagine?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какую самую бесполезную сверхспособность вы можете представить?"
+      }
     },
     {
       "id": "Funny-3",
       "text": "What is your most embarrassing small mistake?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какую небольшую, но ужасно неловкую ошибку вы совершали?"
+      }
     },
     {
       "id": "Funny-4",
       "text": "If your life had a soundtrack, what song would play today?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какая песня играла бы сегодня, если бы у вашей жизни был саундтрек?"
+      }
     },
     {
       "id": "Funny-5",
       "text": "What food do you secretly judge people for liking?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какая еда заставляет вас тайком осуждать тех, кто её любит?"
+      }
     },
     {
       "id": "Funny-6",
       "text": "What is something silly you believed as a child?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Во что нелепое вы верили в детстве?"
+      }
     },
     {
       "id": "Funny-7",
       "text": "If you had to rename yourself, what name would you choose?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какое имя вы бы выбрали, если бы пришлось назвать себя заново?"
+      }
     },
     {
       "id": "Funny-8",
       "text": "What would you do if you became invisible for one hour?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что бы вы сделали, если бы на час стали невидимкой?"
+      }
     },
     {
       "id": "Funny-9",
       "text": "What is a harmless lie people often tell?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какую безобидную ложь люди часто говорят?"
+      }
     },
     {
       "id": "Funny-10",
       "text": "What is the worst advice you have ever heard?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какой самый плохой совет вам доводилось слышать?"
+      }
     },
     {
       "id": "Funny-11",
       "text": "What is the weirdest thing in your room?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какая самая странная вещь есть у вас в комнате?"
+      }
     },
     {
       "id": "Funny-12",
       "text": "What is a funny habit you have?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какая у вас есть забавная привычка?"
+      }
     },
     {
       "id": "Funny-13",
       "text": "What is the strangest compliment you have received?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какой самый необычный комплимент вам делали?"
+      }
     },
     {
       "id": "Funny-14",
       "text": "What would your pet say about you?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что бы ваш питомец рассказал о вас?"
+      }
     },
     {
       "id": "Funny-15",
       "text": "What is the funniest thing you have seen online recently?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что самое смешное вы недавно видели в интернете?"
+      }
     },
     {
       "id": "Funny-16",
       "text": "What is your most irrational fear?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какой ваш страх самый иррациональный?"
+      }
     },
     {
       "id": "Funny-17",
       "text": "What job would be terrible if people had to sing all day?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "На какой работе было бы особенно ужасно, если бы весь день пришлось петь?"
+      }
     },
     {
       "id": "Funny-18",
       "text": "What would you do if you woke up as a cat?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что бы вы сделали, если бы проснулись кошкой?"
+      }
     },
     {
       "id": "Funny-19",
       "text": "What is the funniest excuse for being late?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какое самое смешное оправдание опоздания вы слышали?"
+      }
     },
     {
       "id": "Funny-20",
       "text": "What is the weirdest food combination you like?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какое странное сочетание продуктов вам нравится?"
+      }
     },
     {
       "id": "Funny-21",
       "text": "If your phone could talk, what would it complain about?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "На что жаловался бы ваш телефон, если бы заговорил?"
+      }
     },
     {
       "id": "Funny-22",
       "text": "What is something adults do that is actually childish?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Что делают взрослые, хотя это на самом деле по-детски?"
+      }
     },
     {
       "id": "Funny-23",
       "text": "What is the worst name for a restaurant?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какое самое неудачное название можно дать ресторану?"
+      }
     },
     {
       "id": "Funny-24",
       "text": "What is the funniest thing a child has said to you?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что самое смешное говорил вам ребёнок?"
+      }
     },
     {
       "id": "Funny-25",
       "text": "What is one thing you are bad at but still enjoy?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "В чём вы не очень хороши, но всё равно получаете удовольствие?"
+      }
     },
     {
       "id": "Funny-26",
       "text": "What is the most dramatic reaction to a small problem?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какая самая драматичная реакция бывает на мелкую неприятность?"
+      }
     },
     {
       "id": "Funny-27",
       "text": "If you opened a useless business, what would it sell?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что продавал бы ваш совершенно бесполезный бизнес?"
+      }
     },
     {
       "id": "Funny-28",
       "text": "What is the funniest way to introduce yourself?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как можно представить себя самым смешным образом?"
+      }
     },
     {
       "id": "Funny-29",
       "text": "What is a normal thing that feels illegal?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какое обычное дело почему-то кажется незаконным?"
+      }
     },
     {
       "id": "Funny-30",
       "text": "What would be a terrible name for a cat?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какое ужасное имя можно дать кошке?"
+      }
     },
     {
       "id": "Funny-31",
       "text": "Which vegetable would make the best detective, and why?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой овощ стал бы лучшим детективом и почему?"
+      }
     },
     {
       "id": "Funny-32",
       "text": "What is the silliest sound you can describe?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой нелепый звук вы можете описать?"
+      }
     },
     {
       "id": "Funny-33",
       "text": "If socks had personalities, what would yours be like?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Каким характером обладали бы ваши носки, будь у них личность?"
+      }
     },
     {
       "id": "Funny-34",
       "text": "What everyday object would be funniest if it were enormous?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой обычный предмет было бы смешнее всего сделать гигантским?"
+      }
     },
     {
       "id": "Funny-35",
       "text": "Invent a polite excuse for leaving the world’s most boring party.",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Придумайте вежливую причину уйти с самой скучной вечеринки в мире."
+      }
     },
     {
       "id": "Funny-36",
       "text": "What would happen if everyone had to wear a hat that showed their mood?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что бы случилось, если бы каждый носил шляпу, показывающую его настроение?"
+      }
     },
     {
       "id": "Funny-37",
       "text": "Describe the worst possible theme for a luxury hotel.",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Опишите самую неудачную тему для роскошного отеля."
+      }
     },
     {
       "id": "Funny-38",
       "text": "If your week were a comedy series, what would this episode be called?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как называлась бы серия о вашей неделе, если бы она была комедийным сериалом?"
+      }
     },
     {
       "id": "Funny-39",
       "text": "What harmless competition could you unexpectedly become world champion in?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "В каком безобидном состязании вы неожиданно могли бы стать чемпионом мира?"
+      }
     },
     {
       "id": "Funny-40",
       "text": "How would you explain coffee to an alien who had never felt tired?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как бы вы объяснили кофе инопланетянину, который никогда не уставал?"
+      }
     },
     {
       "id": "Funny-41",
       "text": "Which historical figure would be most confused by a group chat?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Кто из исторических деятелей сильнее всего растерялся бы в общем чате?"
+      }
     },
     {
       "id": "Funny-42",
       "text": "Create a new holiday that celebrates something completely ordinary.",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Придумайте праздник в честь чего-нибудь совершенно обыденного."
+      }
     },
     {
       "id": "Funny-43",
       "text": "What social rule would become absurd if everyone followed it too literally?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какое правило этикета стало бы нелепым, если бы все следовали ему буквально?"
+      }
     },
     {
       "id": "Funny-44",
       "text": "How would society change if people laughed whenever they tried to lie?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как изменилось бы общество, если бы люди смеялись каждый раз, когда пытаются соврать?"
+      }
     },
     {
       "id": "Funny-45",
       "text": "Design an advertisement for a product that nobody could possibly need.",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Придумайте рекламу товара, который никому не может понадобиться."
+      }
     },
     {
       "id": "Funny-46",
       "text": "What serious profession would produce the funniest reality television show?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Из какой серьёзной профессии получилось бы самое смешное реалити-шоу?"
+      }
     },
     {
       "id": "Funny-47",
       "text": "If embarrassment were a currency, how would you become wealthy?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Если бы неловкость была валютой, как бы вы разбогатели?"
+      }
     },
     {
       "id": "Funny-48",
       "text": "What minor inconvenience could inspire an unnecessarily dramatic epic film?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какая мелкая неприятность могла бы стать поводом для неоправданно эпичного фильма?"
+      }
     },
     {
       "id": "Funny-49",
       "text": "Which modern habit would look most ridiculous to someone from five hundred years ago?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какая современная привычка показалась бы смешнее всего человеку, жившему пятьсот лет назад?"
+      }
     },
     {
       "id": "Funny-50",
       "text": "What would be the worst flavor for ice cream?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой вкус мороженого был бы самым ужасным?"
+      }
     },
     {
       "id": "Funny-51",
       "text": "Which animal would make a terrible roommate?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какое животное стало бы ужасным соседом по квартире?"
+      }
     },
     {
       "id": "Funny-52",
       "text": "What would you name a very slow racing car?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как бы вы назвали очень медленную гоночную машину?"
+      }
     },
     {
       "id": "Funny-53",
       "text": "Which household object deserves a holiday?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой домашний предмет заслуживает собственного праздника?"
+      }
     },
     {
       "id": "Funny-54",
       "text": "What is the funniest hat you can imagine?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какую самую смешную шляпу вы можете представить?"
+      }
     },
     {
       "id": "Funny-55",
       "text": "How would a penguin spend a summer vacation?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как пингвин провёл бы летний отпуск?"
+      }
     },
     {
       "id": "Funny-56",
       "text": "What would be an unusual prize for winning a race?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой необычный приз можно вручить победителю гонки?"
+      }
     },
     {
       "id": "Funny-57",
       "text": "Which food would be hardest to eat politely?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какую еду труднее всего есть, сохраняя хорошие манеры?"
+      }
     },
     {
       "id": "Funny-58",
       "text": "What job should never be done on roller skates?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какую работу ни в коем случае нельзя выполнять на роликовых коньках?"
+      }
     },
     {
       "id": "Funny-59",
       "text": "How would you decorate a room for a giant?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как бы вы украсили комнату для великана?"
+      }
     },
     {
       "id": "Funny-60",
       "text": "What would your alarm clock say if it were honest?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что сказал бы будильник, если бы был честным?"
+      }
     },
     {
       "id": "Funny-61",
       "text": "Which animal would give the worst directions?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какое животное хуже всех объясняло бы дорогу?"
+      }
     },
     {
       "id": "Funny-62",
       "text": "What is a ridiculous thing to carry in a tiny bag?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что нелепого можно носить в крошечной сумке?"
+      }
     },
     {
       "id": "Funny-63",
       "text": "How would you make Monday feel more dramatic?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как сделать понедельник более драматичным?"
+      }
     },
     {
       "id": "Funny-64",
       "text": "What would be a funny password for a secret club?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой пароль подошёл бы для тайного клуба?"
+      }
     },
     {
       "id": "Funny-65",
       "text": "Invent a tourist attraction that nobody expected to become popular.",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Придумайте туристическую достопримечательность, которая неожиданно стала популярной."
+      }
     },
     {
       "id": "Funny-66",
       "text": "Describe a restaurant where every rule makes eating more difficult.",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Опишите ресторан, где каждое правило мешает нормально поесть."
+      }
     },
     {
       "id": "Funny-67",
       "text": "What would your shoes reveal in an interview about you?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что рассказала бы о вас ваша обувь на собеседовании?"
+      }
     },
     {
       "id": "Funny-68",
       "text": "Create a new sport using office supplies.",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Придумайте новый вид спорта с использованием офисных принадлежностей."
+      }
     },
     {
       "id": "Funny-69",
       "text": "How would an alien misunderstand a supermarket?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как инопланетянин мог бы неправильно понять устройство супермаркета?"
+      }
     },
     {
       "id": "Funny-70",
       "text": "Tell us the plot of a comedy about a missing houseplant.",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Перескажите сюжет комедии о пропавшем комнатном растении."
+      }
     },
     {
       "id": "Funny-71",
       "text": "Which everyday task needs an unnecessarily exciting soundtrack?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какой повседневной задаче не помешал бы неоправданно захватывающий саундтрек?"
+      }
     },
     {
       "id": "Funny-72",
       "text": "Design a warning label for a completely harmless object.",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Придумайте предупреждающую надпись для совершенно безобидного предмета."
+      }
     },
     {
       "id": "Funny-73",
       "text": "What would happen at a school for people learning to be lazy?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что происходило бы в школе для тех, кто учится лениться?"
+      }
     },
     {
       "id": "Funny-74",
       "text": "Invent a polite way to end an endless voice message.",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как вежливо закончить бесконечное голосовое сообщение?"
+      }
     },
     {
       "id": "Funny-75",
       "text": "How would cats advertise themselves to potential owners?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как кошки рекламировали бы себя будущим хозяевам?"
+      }
     },
     {
       "id": "Funny-76",
       "text": "Create a weather forecast for people’s moods.",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Составьте прогноз погоды для человеческого настроения."
+      }
     },
     {
       "id": "Funny-77",
       "text": "What would be the least useful feature in a smart refrigerator?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какая функция умного холодильника была бы наименее полезной?"
+      }
     },
     {
       "id": "Funny-78",
       "text": "Describe a competition judged by the world’s most confused referee.",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Опишите соревнование, судья которого совершенно ничего не понимает."
+      }
     },
     {
       "id": "Funny-79",
       "text": "What excuse might a time traveler give for missing a meeting?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какое оправдание придумал бы путешественник во времени, опоздав на встречу?"
+      }
     },
     {
       "id": "Funny-80",
       "text": "Invent a luxury service for people who dislike convenience.",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Придумайте услугу класса люкс для людей, которым не нравится удобство."
+      }
     },
     {
       "id": "Funny-81",
       "text": "Which fairy-tale character would struggle most with online banking?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какой сказочный герой хуже всех справлялся бы с интернет-банком?"
+      }
     },
     {
       "id": "Funny-82",
       "text": "How would you explain a queue to someone who thinks it is a dance?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как объяснить очередь человеку, который считает, что это танец?"
+      }
     },
     {
       "id": "Funny-83",
       "text": "Create a restaurant menu using only foods that make noise.",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Составьте меню ресторана только из продуктов, которые издают звуки."
+      }
     },
     {
       "id": "Funny-84",
       "text": "What minor mistake could become a ten-part documentary series?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какая мелкая ошибка могла бы стать темой документального сериала из десяти серий?"
+      }
     },
     {
       "id": "Funny-85",
       "text": "How would society operate if everyone’s inner monologue appeared as subtitles?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как было бы устроено общество, если бы мысли людей показывались субтитрами?"
+      }
     },
     {
       "id": "Funny-86",
       "text": "What respectable tradition would look absurd if invented today?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какая почтенная традиция выглядела бы нелепо, если бы её придумали сегодня?"
+      }
     },
     {
       "id": "Funny-87",
       "text": "Design a bureaucracy for approving spontaneous decisions.",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Придумайте бюрократическую систему для согласования спонтанных решений."
+      }
     },
     {
       "id": "Funny-88",
       "text": "How would history change if important speeches had to rhyme?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как изменилась бы история, если бы важные речи пришлось произносить в рифму?"
+      }
     },
     {
       "id": "Funny-89",
       "text": "What modern convenience would create the funniest ancient myth?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какое современное удобство породило бы самую смешную древнюю легенду?"
+      }
     },
     {
       "id": "Funny-90",
       "text": "Invent a philosophy based entirely on avoiding small talk.",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Придумайте философию, целиком основанную на том, чтобы избегать светских бесед."
+      }
     },
     {
       "id": "Funny-91",
       "text": "How might a country function if its leaders were chosen by cooking contest?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как бы функционировала страна, если бы её руководителей выбирали по кулинарному конкурсу?"
+      }
     },
     {
       "id": "Funny-92",
       "text": "What would be the unintended consequences of making awkward silence illegal?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "К чему привёл бы запрет на неловкое молчание?"
+      }
     },
     {
       "id": "Funny-93",
       "text": "Create a serious debate about the correct way to fold a sandwich.",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Устройте серьёзный спор о том, как правильно складывать сэндвич."
+      }
     },
     {
       "id": "Funny-94",
       "text": "How would people behave if confidence produced visible smoke?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как вели бы себя люди, если бы уверенность проявлялась в виде видимого дыма?"
+      }
     },
     {
       "id": "Funny-95",
       "text": "What industry would collapse if everyone suddenly became completely patient?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какая отрасль рухнула бы, если бы все вдруг стали безгранично терпеливыми?"
+      }
     },
     {
       "id": "Funny-96",
       "text": "Invent a museum devoted to things people almost remembered.",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Придумайте музей, посвящённый вещам, которые люди чуть было не вспомнили."
+      }
     },
     {
       "id": "Funny-97",
       "text": "What would a detective investigate in a world where nothing goes missing?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Что расследовал бы детектив в мире, где ничего не теряется?"
+      }
     },
     {
       "id": "Funny-98",
       "text": "How could a harmless typo accidentally create a new social movement?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как безобидная опечатка могла бы случайно породить новое общественное движение?"
+      }
     },
     {
       "id": "Funny-99",
       "text": "Which human contradiction would be hardest to explain in an alien textbook?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какое противоречие в человеческом поведении труднее всего объяснить в учебнике для инопланетян?"
+      }
     }
   ],
   "Deep": [
     {
       "id": "Deep-0",
       "text": "What does success mean to you?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что для вас значит успех?"
+      }
     },
     {
       "id": "Deep-1",
       "text": "What advice would you give your younger self?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой совет вы дали бы себе в юности?"
+      }
     },
     {
       "id": "Deep-2",
       "text": "What are you currently trying to improve in yourself?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что в себе вы сейчас стараетесь улучшить?"
+      }
     },
     {
       "id": "Deep-3",
       "text": "What makes a person truly interesting?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Что делает человека по-настоящему интересным?"
+      }
     },
     {
       "id": "Deep-4",
       "text": "What is a fear you want to overcome?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какой страх вы хотели бы преодолеть?"
+      }
     },
     {
       "id": "Deep-5",
       "text": "What kind of life do you want in ten years?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какой жизнью вы хотели бы жить через десять лет?"
+      }
     },
     {
       "id": "Deep-6",
       "text": "What is something money cannot buy?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Чего нельзя купить за деньги?"
+      }
     },
     {
       "id": "Deep-7",
       "text": "What is one decision that changed your life?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какое решение изменило вашу жизнь?"
+      }
     },
     {
       "id": "Deep-8",
       "text": "What do you want people to remember about you?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Что бы вы хотели, чтобы люди помнили о вас?"
+      }
     },
     {
       "id": "Deep-9",
       "text": "What does freedom mean to you?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Что для вас значит свобода?"
+      }
     },
     {
       "id": "Deep-10",
       "text": "What is one lesson life taught you recently?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какой урок жизнь преподнесла вам недавно?"
+      }
     },
     {
       "id": "Deep-11",
       "text": "What makes you feel alive?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что помогает вам почувствовать себя по-настоящему живым?"
+      }
     },
     {
       "id": "Deep-12",
       "text": "What kind of people inspire you?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какие люди вас вдохновляют?"
+      }
     },
     {
       "id": "Deep-13",
       "text": "What is something you are still healing from?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "От какого переживания вы всё ещё приходите в себя?"
+      }
     },
     {
       "id": "Deep-14",
       "text": "What does a peaceful life look like to you?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как выглядит спокойная жизнь в вашем представлении?"
+      }
     },
     {
       "id": "Deep-15",
       "text": "What is one thing you wish people understood better?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что, по-вашему, людям стоило бы лучше понимать?"
+      }
     },
     {
       "id": "Deep-16",
       "text": "What is the difference between being busy and being productive?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Чем занятость отличается от продуктивности?"
+      }
     },
     {
       "id": "Deep-17",
       "text": "What is one belief you changed your mind about?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какое своё убеждение вы со временем пересмотрели?"
+      }
     },
     {
       "id": "Deep-18",
       "text": "What is something you need to forgive yourself for?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "За что вам нужно себя простить?"
+      }
     },
     {
       "id": "Deep-19",
       "text": "What makes a friendship strong?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что делает дружбу крепкой?"
+      }
     },
     {
       "id": "Deep-20",
       "text": "What does loyalty mean to you?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что для вас значит верность?"
+      }
     },
     {
       "id": "Deep-21",
       "text": "What is one thing you would never sell for money?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что вы ни за какие деньги не согласились бы продать?"
+      }
     },
     {
       "id": "Deep-22",
       "text": "What does happiness mean to you?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что для вас значит счастье?"
+      }
     },
     {
       "id": "Deep-23",
       "text": "What is something you are grateful for today?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "За что вы благодарны сегодня?"
+      }
     },
     {
       "id": "Deep-24",
       "text": "What is the hardest truth to accept?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какую правду труднее всего принять?"
+      }
     },
     {
       "id": "Deep-25",
       "text": "What kind of legacy do you want to leave?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какое наследие вы хотели бы оставить?"
+      }
     },
     {
       "id": "Deep-26",
       "text": "What is a moment that made you stronger?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какой момент сделал вас сильнее?"
+      }
     },
     {
       "id": "Deep-27",
       "text": "What do you think people worry about too much?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "О чём, по-вашему, люди слишком много беспокоятся?"
+      }
     },
     {
       "id": "Deep-28",
       "text": "What is something simple that feels meaningful?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какая простая вещь кажется вам по-настоящему значимой?"
+      }
     },
     {
       "id": "Deep-29",
       "text": "What is one question you ask yourself often?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой вопрос вы часто задаёте себе?"
+      }
     },
     {
       "id": "Deep-30",
       "text": "What helps you feel calm after a busy day?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что помогает вам успокоиться после насыщенного дня?"
+      }
     },
     {
       "id": "Deep-31",
       "text": "Which personal value is important to you?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какая личная ценность особенно важна для вас?"
+      }
     },
     {
       "id": "Deep-32",
       "text": "What kind of support do people need when learning something new?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какая поддержка нужна людям, когда они учатся чему-то новому?"
+      }
     },
     {
       "id": "Deep-33",
       "text": "When do you feel most like yourself?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Когда вы больше всего чувствуете себя собой?"
+      }
     },
     {
       "id": "Deep-34",
       "text": "What small choice has improved your daily life?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой небольшой выбор сделал вашу повседневную жизнь лучше?"
+      }
     },
     {
       "id": "Deep-35",
       "text": "How can people stay hopeful without ignoring real problems?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как сохранять надежду, не закрывая глаза на реальные проблемы?"
+      }
     },
     {
       "id": "Deep-36",
       "text": "What does it mean to use your time well?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что значит с пользой распоряжаться своим временем?"
+      }
     },
     {
       "id": "Deep-37",
       "text": "When has changing your opinion helped you grow?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как смена мнения помогла вам вырасти?"
+      }
     },
     {
       "id": "Deep-38",
       "text": "How do you recognize that a goal is truly your own?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как понять, что цель действительно ваша, а не навязанная кем-то?"
+      }
     },
     {
       "id": "Deep-39",
       "text": "What makes an apology feel sincere?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что делает извинение искренним?"
+      }
     },
     {
       "id": "Deep-40",
       "text": "Which matters more in a difficult moment: honesty or kindness?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что важнее в трудный момент: честность или доброта?"
+      }
     },
     {
       "id": "Deep-41",
       "text": "How can people protect their peace without avoiding responsibility?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как защитить своё спокойствие, не уходя от ответственности?"
+      }
     },
     {
       "id": "Deep-42",
       "text": "What have you learned from spending time with people unlike yourself?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Чему вас научило общение с людьми, которые на вас не похожи?"
+      }
     },
     {
       "id": "Deep-43",
       "text": "Can a meaningful life also be an ordinary one? Explain your view.",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Может ли обычная жизнь быть наполненной смыслом? Объясните свою точку зрения."
+      }
     },
     {
       "id": "Deep-44",
       "text": "How much of identity is chosen, and how much is shaped by circumstance?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Насколько мы выбираем свою личность и насколько её формируют обстоятельства?"
+      }
     },
     {
       "id": "Deep-45",
       "text": "When can accepting uncertainty be more useful than seeking an answer?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "В каких ситуациях принять неопределённость полезнее, чем искать ответ?"
+      }
     },
     {
       "id": "Deep-46",
       "text": "What is the difference between changing yourself and becoming more fully yourself?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Чем работа над собой отличается от того, чтобы стать в большей мере собой?"
+      }
     },
     {
       "id": "Deep-47",
       "text": "How should we balance gratitude for the present with ambition for the future?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как совместить благодарность за настоящее со стремлением к будущему?"
+      }
     },
     {
       "id": "Deep-48",
       "text": "Can people understand one another deeply without sharing similar experiences?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Могут ли люди глубоко понимать друг друга, если их опыт различается?"
+      }
     },
     {
       "id": "Deep-49",
       "text": "What makes a principle worth keeping when it becomes inconvenient?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какой принцип стоит сохранять, даже когда следовать ему неудобно?"
+      }
     },
     {
       "id": "Deep-50",
       "text": "What helps you feel hopeful?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что помогает вам не терять надежду?"
+      }
     },
     {
       "id": "Deep-51",
       "text": "Which promise is important to keep?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какое обещание важно сдержать?"
+      }
     },
     {
       "id": "Deep-52",
       "text": "What does a good day mean to you?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что для вас значит хороший день?"
+      }
     },
     {
       "id": "Deep-53",
       "text": "How do you show respect to others?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как вы проявляете уважение к другим?"
+      }
     },
     {
       "id": "Deep-54",
       "text": "What helps you make a difficult choice?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что помогает принять трудное решение?"
+      }
     },
     {
       "id": "Deep-55",
       "text": "Which small kindness do you remember?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какую небольшую доброту вы запомнили?"
+      }
     },
     {
       "id": "Deep-56",
       "text": "When do you feel proud of your effort?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Когда вы особенно гордитесь своими усилиями?"
+      }
     },
     {
       "id": "Deep-57",
       "text": "What makes a place feel safe and welcoming?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что помогает месту казаться безопасным и гостеприимным?"
+      }
     },
     {
       "id": "Deep-58",
       "text": "How do you know someone understands you?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как понять, что другой человек вас действительно понял?"
+      }
     },
     {
       "id": "Deep-59",
       "text": "What helps people become more patient?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что помогает людям становиться терпеливее?"
+      }
     },
     {
       "id": "Deep-60",
       "text": "Which value guides your everyday decisions?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какая ценность направляет ваши повседневные решения?"
+      }
     },
     {
       "id": "Deep-61",
       "text": "What does being brave look like in daily life?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как выглядит смелость в повседневной жизни?"
+      }
     },
     {
       "id": "Deep-62",
       "text": "How can people make each other feel seen?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как люди могут дать друг другу почувствовать, что их замечают и ценят?"
+      }
     },
     {
       "id": "Deep-63",
       "text": "What helps you accept a small mistake?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что помогает вам простить себе небольшую ошибку?"
+      }
     },
     {
       "id": "Deep-64",
       "text": "When is asking for help a strong choice?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Когда попросить о помощи — это сильный поступок?"
+      }
     },
     {
       "id": "Deep-65",
       "text": "How does a person learn what truly matters to them?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как человек понимает, что для него действительно важно?"
+      }
     },
     {
       "id": "Deep-66",
       "text": "What makes responsibility feel meaningful rather than heavy?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что помогает воспринимать ответственность как осмысленную, а не тягостную?"
+      }
     },
     {
       "id": "Deep-67",
       "text": "When can disappointment reveal a better direction?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Когда разочарование может указать на лучший путь?"
+      }
     },
     {
       "id": "Deep-68",
       "text": "How do people rebuild confidence after an ordinary setback?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как восстановить уверенность после обычной неудачи?"
+      }
     },
     {
       "id": "Deep-69",
       "text": "What helps someone remain kind during disagreement?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что помогает оставаться добрым во время разногласий?"
+      }
     },
     {
       "id": "Deep-70",
       "text": "How can people recognize progress that is difficult to measure?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как замечать прогресс, который трудно измерить?"
+      }
     },
     {
       "id": "Deep-71",
       "text": "What does it mean to be present for another person?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что значит быть рядом с другим человеком?"
+      }
     },
     {
       "id": "Deep-72",
       "text": "How do expectations change the way we experience success?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как ожидания влияют на то, как мы переживаем успех?"
+      }
     },
     {
       "id": "Deep-73",
       "text": "When is compromise a sign of wisdom rather than weakness?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Когда компромисс говорит о мудрости, а не о слабости?"
+      }
     },
     {
       "id": "Deep-74",
       "text": "What helps people make peace with an imperfect decision?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что помогает смириться с несовершенным решением?"
+      }
     },
     {
       "id": "Deep-75",
       "text": "How can solitude differ from loneliness?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Чем одиночество отличается от уединения?"
+      }
     },
     {
       "id": "Deep-76",
       "text": "What makes a difficult conversation worth having?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какой трудный разговор всё же стоит начать?"
+      }
     },
     {
       "id": "Deep-77",
       "text": "How do people stay open-minded without losing their principles?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как сохранять открытость к чужим взглядам и не отказываться от своих принципов?"
+      }
     },
     {
       "id": "Deep-78",
       "text": "What can uncertainty teach that certainty cannot?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Чему может научить неопределённость, чему не научит уверенность?"
+      }
     },
     {
       "id": "Deep-79",
       "text": "How does gratitude change when life becomes busy?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как меняется благодарность, когда жизнь становится напряжённее?"
+      }
     },
     {
       "id": "Deep-80",
       "text": "When does protecting your energy become avoiding a challenge?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Когда забота о своих силах превращается в избегание трудностей?"
+      }
     },
     {
       "id": "Deep-81",
       "text": "What makes a person trustworthy over time?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что делает человека надёжным в долгосрочной перспективе?"
+      }
     },
     {
       "id": "Deep-82",
       "text": "How can people grow without rejecting who they used to be?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как расти, не отвергая того, кем вы были раньше?"
+      }
     },
     {
       "id": "Deep-83",
       "text": "What does emotional courage look like in ordinary situations?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как выглядит эмоциональная смелость в обычных ситуациях?"
+      }
     },
     {
       "id": "Deep-84",
       "text": "How do shared experiences create meaning between people?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как совместные события создают особую связь между людьми?"
+      }
     },
     {
       "id": "Deep-85",
       "text": "Can people act freely while being shaped by circumstances they did not choose?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Могут ли люди действовать свободно, если на них влияют обстоятельства, которые они не выбирали?"
+      }
     },
     {
       "id": "Deep-86",
       "text": "What makes an obligation morally meaningful rather than merely expected?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Что делает обязанность нравственно значимой, а не просто ожидаемой от нас?"
+      }
     },
     {
       "id": "Deep-87",
       "text": "How should we judge decisions whose consequences could not have been predicted?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как оценивать решения, последствия которых нельзя было предвидеть?"
+      }
     },
     {
       "id": "Deep-88",
       "text": "Can acceptance and resistance be valuable responses to the same reality?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Могут ли принятие и сопротивление быть ценными реакциями на одну и ту же реальность?"
+      }
     },
     {
       "id": "Deep-89",
       "text": "What is the relationship between self-knowledge and self-deception?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как связаны самопознание и самообман?"
+      }
     },
     {
       "id": "Deep-90",
       "text": "How does memory reshape the identity it appears to preserve?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как память меняет личность, которую, кажется, должна сохранять?"
+      }
     },
     {
       "id": "Deep-91",
       "text": "When does loyalty to a principle become rigidity?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Когда верность принципу превращается в негибкость?"
+      }
     },
     {
       "id": "Deep-92",
       "text": "Can meaning be discovered, or must it always be created?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Можно ли обнаружить смысл жизни или его всегда нужно создавать самому?"
+      }
     },
     {
       "id": "Deep-93",
       "text": "How should people balance truth with the limits of what another person can receive?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как сочетать правду с пониманием того, что другой человек способен принять?"
+      }
     },
     {
       "id": "Deep-94",
       "text": "What do we owe to versions of ourselves we have outgrown?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Что мы должны тем версиям себя, которыми уже переросли?"
+      }
     },
     {
       "id": "Deep-95",
       "text": "Can a person be authentic while behaving differently in different relationships?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Может ли человек оставаться искренним, если по-разному ведёт себя в разных отношениях?"
+      }
     },
     {
       "id": "Deep-96",
       "text": "How does privilege affect the ability to view life as a series of choices?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как привилегированное положение влияет на способность видеть жизнь как череду выборов?"
+      }
     },
     {
       "id": "Deep-97",
       "text": "What makes hope rational when outcomes remain uncertain?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Что делает надежду разумной, если исход всё ещё неизвестен?"
+      }
     },
     {
       "id": "Deep-98",
       "text": "When can letting go require more courage than continuing?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Когда отпустить ситуацию требует больше смелости, чем продолжать бороться?"
+      }
     },
     {
       "id": "Deep-99",
       "text": "How does the desire to be understood shape the stories people tell about themselves?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как желание быть понятым влияет на истории, которые люди рассказывают о себе?"
+      }
     }
   ],
   "Career": [
     {
       "id": "Career-0",
       "text": "What would your dream job look like?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как выглядела бы работа вашей мечты?"
+      }
     },
     {
       "id": "Career-1",
       "text": "What skill would help you earn more money?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какой навык помог бы вам зарабатывать больше?"
+      }
     },
     {
       "id": "Career-2",
       "text": "Would you rather work for yourself or for a company?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Вы бы предпочли работать на себя или в компании?"
+      }
     },
     {
       "id": "Career-3",
       "text": "What is one business idea you find interesting?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какая бизнес-идея кажется вам интересной?"
+      }
     },
     {
       "id": "Career-4",
       "text": "What is the best work advice you have heard?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой лучший совет о работе вы слышали?"
+      }
     },
     {
       "id": "Career-5",
       "text": "What motivates you more: money, freedom, or recognition?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что мотивирует вас сильнее: деньги, свобода или признание?"
+      }
     },
     {
       "id": "Career-6",
       "text": "What job would you never want to do?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой работой вы точно не хотели бы заниматься?"
+      }
     },
     {
       "id": "Career-7",
       "text": "What is one thing you learned from work?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Чему вас научила работа?"
+      }
     },
     {
       "id": "Career-8",
       "text": "What makes a good leader?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Каким качеством должен обладать хороший руководитель?"
+      }
     },
     {
       "id": "Career-9",
       "text": "Would you rather be a specialist or a generalist?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Вы бы предпочли быть узким специалистом или разбираться во многом?"
+      }
     },
     {
       "id": "Career-10",
       "text": "What is the hardest part of your work?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что самое трудное в вашей работе?"
+      }
     },
     {
       "id": "Career-11",
       "text": "What is one skill everyone should learn?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой навык стоит освоить каждому?"
+      }
     },
     {
       "id": "Career-12",
       "text": "What makes a workplace toxic?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Что делает рабочую среду токсичной?"
+      }
     },
     {
       "id": "Career-13",
       "text": "What makes a workplace healthy?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что помогает создать здоровую атмосферу на работе?"
+      }
     },
     {
       "id": "Career-14",
       "text": "Would you rather earn more or have more free time?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Вы бы предпочли больше зарабатывать или иметь больше свободного времени?"
+      }
     },
     {
       "id": "Career-15",
       "text": "What is one mistake people make in business?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какую ошибку люди часто совершают в бизнесе?"
+      }
     },
     {
       "id": "Career-16",
       "text": "What kind of boss would you be?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Каким начальником вы были бы?"
+      }
     },
     {
       "id": "Career-17",
       "text": "What is a job that deserves more respect?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какая профессия заслуживает большего уважения?"
+      }
     },
     {
       "id": "Career-18",
       "text": "What is one thing you want to build in your career?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что вы хотели бы создать в своей карьере?"
+      }
     },
     {
       "id": "Career-19",
       "text": "What is your biggest work-related goal?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какова ваша главная профессиональная цель?"
+      }
     },
     {
       "id": "Career-20",
       "text": "What makes a person professional?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что значит вести себя профессионально?"
+      }
     },
     {
       "id": "Career-21",
       "text": "What is the best way to deal with stress at work?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как лучше справляться со стрессом на работе?"
+      }
     },
     {
       "id": "Career-22",
       "text": "What is one business you would never start?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какой бизнес вы бы никогда не стали открывать?"
+      }
     },
     {
       "id": "Career-23",
       "text": "What is one business you would love to own?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой бизнес вам хотелось бы иметь?"
+      }
     },
     {
       "id": "Career-24",
       "text": "What do customers really care about?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Что на самом деле важно для клиентов?"
+      }
     },
     {
       "id": "Career-25",
       "text": "What makes service excellent?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что делает обслуживание превосходным?"
+      }
     },
     {
       "id": "Career-26",
       "text": "What is one thing you learned from a difficult customer?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Чему вас научил трудный клиент?"
+      }
     },
     {
       "id": "Career-27",
       "text": "What is better: talent or discipline?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Что важнее: талант или дисциплина?"
+      }
     },
     {
       "id": "Career-28",
       "text": "What is one thing you would change about your work life?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что бы вы изменили в своей трудовой жизни?"
+      }
     },
     {
       "id": "Career-29",
       "text": "What does financial freedom mean to you?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Что для вас значит финансовая свобода?"
+      }
     },
     {
       "id": "Career-30",
       "text": "Which task makes a workday feel productive to you?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какую задачу вам нравится заканчивать заранее?"
+      }
     },
     {
       "id": "Career-31",
       "text": "What kind of schedule helps you work well?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как вы организуете насыщенный рабочий день?"
+      }
     },
     {
       "id": "Career-32",
       "text": "Which tool or app is most useful in your work or studies?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой рабочий или учебный инструмент вам полезнее всего?"
+      }
     },
     {
       "id": "Career-33",
       "text": "What skill would you enjoy teaching to a colleague?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какому навыку вам было бы приятно научить коллегу?"
+      }
     },
     {
       "id": "Career-34",
       "text": "How do you like to celebrate finishing a difficult task?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как вы отмечаете завершение трудной задачи?"
+      }
     },
     {
       "id": "Career-35",
       "text": "Tell us about feedback that changed how you approach your work.",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Расскажите об отзыве или совете, который изменил ваш подход к работе."
+      }
     },
     {
       "id": "Career-36",
       "text": "How can a team make new members feel included?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как помочь новым участникам команды почувствовать себя частью коллектива?"
+      }
     },
     {
       "id": "Career-37",
       "text": "What makes a meeting worth everyone’s time?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что делает встречу полезной для всех участников?"
+      }
     },
     {
       "id": "Career-38",
       "text": "How do you decide which professional skill to learn next?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как вы решаете, какой профессиональный навык освоить следующим?"
+      }
     },
     {
       "id": "Career-39",
       "text": "What can managers do to make mistakes easier to discuss?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как руководители могут создать атмосферу, в которой не страшно обсуждать ошибки?"
+      }
     },
     {
       "id": "Career-40",
       "text": "How would you improve the first week in a new job?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как можно улучшить первую неделю на новой работе?"
+      }
     },
     {
       "id": "Career-41",
       "text": "Which matters more for teamwork: clear roles or flexibility?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что важнее для командной работы: чёткое распределение ролей или гибкость?"
+      }
     },
     {
       "id": "Career-42",
       "text": "What kind of challenge keeps work interesting for you?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какие задачи не дают работе наскучить?"
+      }
     },
     {
       "id": "Career-43",
       "text": "How should organizations balance efficiency with employee wellbeing?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как организациям совместить эффективность с заботой о благополучии сотрудников?"
+      }
     },
     {
       "id": "Career-44",
       "text": "When does professional ambition become counterproductive?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Когда профессиональные амбиции начинают мешать?"
+      }
     },
     {
       "id": "Career-45",
       "text": "How might automation change what people consider meaningful work?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как автоматизация может изменить наше представление о значимой работе?"
+      }
     },
     {
       "id": "Career-46",
       "text": "What should a leader do when the popular decision is not the responsible one?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Что должен сделать руководитель, если популярное решение безответственно?"
+      }
     },
     {
       "id": "Career-47",
       "text": "How can workplaces reward collaboration without discouraging individual initiative?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как поощрять командную работу и при этом не подавлять личную инициативу?"
+      }
     },
     {
       "id": "Career-48",
       "text": "What obligations do companies have beyond serving customers and employees?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какие обязанности есть у компаний помимо обслуживания клиентов и сотрудников?"
+      }
     },
     {
       "id": "Career-49",
       "text": "How should a person evaluate a career opportunity whose benefits are uncertain?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как оценить карьерную возможность, преимущества которой пока неясны?"
+      }
     },
     {
       "id": "Career-50",
       "text": "What task do you enjoy finishing early?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какую задачу вам нравится заканчивать досрочно?"
+      }
     },
     {
       "id": "Career-51",
       "text": "How do you organize a busy workday?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как вы планируете насыщенный рабочий день?"
+      }
     },
     {
       "id": "Career-52",
       "text": "Which work skill are you practicing now?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой рабочий навык вы сейчас развиваете?"
+      }
     },
     {
       "id": "Career-53",
       "text": "What makes a break feel useful?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой перерыв помогает вам восстановить силы?"
+      }
     },
     {
       "id": "Career-54",
       "text": "How do you prepare for a meeting?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как вы готовитесь к встрече?"
+      }
     },
     {
       "id": "Career-55",
       "text": "Which job would be interesting to try for one day?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какую профессию вам было бы интересно попробовать на один день?"
+      }
     },
     {
       "id": "Career-56",
       "text": "What helps you work well with others?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что помогает вам хорошо работать с другими?"
+      }
     },
     {
       "id": "Career-57",
       "text": "How do you keep track of deadlines?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как вы следите за сроками?"
+      }
     },
     {
       "id": "Career-58",
       "text": "Which part of a project do you enjoy most?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какая часть проекта нравится вам больше всего?"
+      }
     },
     {
       "id": "Career-59",
       "text": "What makes instructions clear at work?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что делает инструкции на работе понятными?"
+      }
     },
     {
       "id": "Career-60",
       "text": "How do you welcome a new teammate?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как вы приветствуете нового коллегу?"
+      }
     },
     {
       "id": "Career-61",
       "text": "Which work tool would you recommend?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой рабочий инструмент вы бы порекомендовали?"
+      }
     },
     {
       "id": "Career-62",
       "text": "What helps you stay calm before a presentation?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что помогает вам сохранять спокойствие перед выступлением?"
+      }
     },
     {
       "id": "Career-63",
       "text": "How do you know a task is complete?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как вы понимаете, что задача выполнена?"
+      }
     },
     {
       "id": "Career-64",
       "text": "What makes a workday satisfying?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "От чего рабочий день кажется вам удачным?"
+      }
     },
     {
       "id": "Career-65",
       "text": "How can colleagues give useful feedback without creating tension?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как коллегам давать полезную обратную связь и не создавать напряжение?"
+      }
     },
     {
       "id": "Career-66",
       "text": "What makes someone effective at managing their own time?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что помогает человеку эффективно распоряжаться своим временем?"
+      }
     },
     {
       "id": "Career-67",
       "text": "Describe a project that improved because people asked better questions.",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Расскажите о проекте, который стал лучше благодаря более точным вопросам."
+      }
     },
     {
       "id": "Career-68",
       "text": "How should a team respond when priorities change suddenly?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как команде реагировать на внезапную смену приоритетов?"
+      }
     },
     {
       "id": "Career-69",
       "text": "What helps people transfer skills between different kinds of work?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как люди могут применять свои навыки в разных видах работы?"
+      }
     },
     {
       "id": "Career-70",
       "text": "How can a workplace make quiet contributions more visible?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как сделать заметнее вклад тех, кто предпочитает работать тихо?"
+      }
     },
     {
       "id": "Career-71",
       "text": "What makes professional networking feel genuine?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что делает профессиональные знакомства искренними?"
+      }
     },
     {
       "id": "Career-72",
       "text": "How do you decide when a task needs perfection and when it needs speed?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как понять, когда задачу нужно довести до идеала, а когда важнее скорость?"
+      }
     },
     {
       "id": "Career-73",
       "text": "What should a good mentor help someone discover for themselves?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что хороший наставник должен помочь человеку понять самостоятельно?"
+      }
     },
     {
       "id": "Career-74",
       "text": "How can teams prevent useful disagreement from becoming personal conflict?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как не дать полезному спору перерасти в личный конфликт?"
+      }
     },
     {
       "id": "Career-75",
       "text": "Which workplace habit wastes more time than it saves?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какая рабочая привычка отнимает больше времени, чем экономит?"
+      }
     },
     {
       "id": "Career-76",
       "text": "How does autonomy affect motivation?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как самостоятельность влияет на мотивацию?"
+      }
     },
     {
       "id": "Career-77",
       "text": "What makes a career break valuable rather than damaging?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Когда перерыв в карьере может принести пользу, а не навредить?"
+      }
     },
     {
       "id": "Career-78",
       "text": "How can people communicate their achievements without sounding boastful?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как рассказать о своих достижениях, не хвастаясь?"
+      }
     },
     {
       "id": "Career-79",
       "text": "What helps a remote team maintain trust?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что помогает удалённой команде сохранять доверие?"
+      }
     },
     {
       "id": "Career-80",
       "text": "How should responsibilities change as someone gains experience?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как должны меняться обязанности по мере накопления опыта?"
+      }
     },
     {
       "id": "Career-81",
       "text": "What makes a professional goal realistic and motivating?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что делает профессиональную цель реалистичной и мотивирующей?"
+      }
     },
     {
       "id": "Career-82",
       "text": "How can organizations learn from employees who leave?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как организации могут учиться на опыте сотрудников, которые уходят?"
+      }
     },
     {
       "id": "Career-83",
       "text": "When is changing direction more sensible than completing a plan?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Когда разумнее сменить направление, чем любой ценой довести план до конца?"
+      }
     },
     {
       "id": "Career-84",
       "text": "What creates a healthy boundary between helpfulness and overcommitment?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как провести здоровую границу между готовностью помочь и чрезмерными обязательствами?"
+      }
     },
     {
       "id": "Career-85",
       "text": "How should work be valued when its social importance exceeds its market price?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как оценивать работу, если её значение для общества выше её рыночной стоимости?"
+      }
     },
     {
       "id": "Career-86",
       "text": "Can organizations be genuinely innovative while avoiding most risks?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Могут ли организации по-настоящему внедрять новое, стараясь избегать почти всех рисков?"
+      }
     },
     {
       "id": "Career-87",
       "text": "What responsibilities do leaders have for problems they inherited?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "За какие проблемы, доставшиеся им в наследство, отвечают руководители?"
+      }
     },
     {
       "id": "Career-88",
       "text": "How does workplace culture turn personal preferences into unwritten rules?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как корпоративная культура превращает личные предпочтения в негласные правила?"
+      }
     },
     {
       "id": "Career-89",
       "text": "When does measuring performance distort the work being measured?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Когда измерение результатов искажает саму работу, которую оценивают?"
+      }
     },
     {
       "id": "Career-90",
       "text": "How might flexible careers change professional identity?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как гибкая карьера может изменить профессиональную идентичность?"
+      }
     },
     {
       "id": "Career-91",
       "text": "What makes authority legitimate inside an organization?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Что делает власть руководителя легитимной внутри организации?"
+      }
     },
     {
       "id": "Career-92",
       "text": "How should companies respond when efficiency conflicts with human judgment?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как компании следует поступать, если эффективность вступает в конфликт с человеческим суждением?"
+      }
     },
     {
       "id": "Career-93",
       "text": "Can meaningful work become an unfair expectation placed on employees?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Не становится ли осмысленная работа несправедливым ожиданием, возложенным на сотрудников?"
+      }
     },
     {
       "id": "Career-94",
       "text": "How does competition influence the knowledge coworkers share?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как конкуренция влияет на то, какими знаниями коллеги делятся друг с другом?"
+      }
     },
     {
       "id": "Career-95",
       "text": "What obligations accompany professional expertise?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какие обязанности связаны с профессиональной экспертизой?"
+      }
     },
     {
       "id": "Career-96",
       "text": "When should an employee challenge a decision outside their formal role?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Когда сотруднику стоит оспорить решение, даже если это не входит в его полномочия?"
+      }
     },
     {
       "id": "Career-97",
       "text": "How can organizations plan for long-term value under short-term pressure?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как организациям планировать долгосрочную ценность под давлением краткосрочных результатов?"
+      }
     },
     {
       "id": "Career-98",
       "text": "What is lost when every workplace relationship becomes transactional?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Что теряется, когда все отношения на работе становятся сугубо деловыми?"
+      }
     },
     {
       "id": "Career-99",
       "text": "How should society respond if automation separates income from employment?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как обществу реагировать, если автоматизация отделит доход от занятости?"
+      }
     }
   ],
   "Movies": [
     {
       "id": "Movies-0",
       "text": "What movie can you watch again and again?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой фильм вы можете пересматривать снова и снова?"
+      }
     },
     {
       "id": "Movies-1",
       "text": "Which character do you relate to?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "С каким киногероем вы себя ассоциируете?"
+      }
     },
     {
       "id": "Movies-2",
       "text": "What film ending disappointed you?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Финал какого фильма вас разочаровал?"
+      }
     },
     {
       "id": "Movies-3",
       "text": "Would you rather live in a comedy, action movie, or fantasy movie?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Где бы вы предпочли жить: в комедии, боевике или фэнтези?"
+      }
     },
     {
       "id": "Movies-4",
       "text": "What movie made you think deeply?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какой фильм заставил вас о многом задуматься?"
+      }
     },
     {
       "id": "Movies-5",
       "text": "What series are you watching now?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой сериал вы сейчас смотрите?"
+      }
     },
     {
       "id": "Movies-6",
       "text": "Which actor always makes a movie better?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой актёр всегда делает фильм лучше?"
+      }
     },
     {
       "id": "Movies-7",
       "text": "What is your favorite movie quote?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какая ваша любимая цитата из фильма?"
+      }
     },
     {
       "id": "Movies-8",
       "text": "What movie would you recommend to everyone?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой фильм вы бы посоветовали посмотреть каждому?"
+      }
     },
     {
       "id": "Movies-9",
       "text": "What childhood cartoon do you still like?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой мультфильм из детства вам до сих пор нравится?"
+      }
     },
     {
       "id": "Movies-10",
       "text": "What movie villain do you secretly like?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какой кинозлодей вам тайком симпатичен?"
+      }
     },
     {
       "id": "Movies-11",
       "text": "What movie made you cry?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой фильм заставил вас плакать?"
+      }
     },
     {
       "id": "Movies-12",
       "text": "What movie made you laugh the most?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой фильм рассмешил вас сильнее всего?"
+      }
     },
     {
       "id": "Movies-13",
       "text": "What series is overrated?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какой сериал, по-вашему, переоценён?"
+      }
     },
     {
       "id": "Movies-14",
       "text": "What series is underrated?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какой сериал, по-вашему, недооценён?"
+      }
     },
     {
       "id": "Movies-15",
       "text": "What movie world would you like to visit?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "В мир какого фильма вам хотелось бы попасть?"
+      }
     },
     {
       "id": "Movies-16",
       "text": "What character would be your best friend?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Кто из персонажей мог бы стать вашим лучшим другом?"
+      }
     },
     {
       "id": "Movies-17",
       "text": "What movie do you hate but everyone loves?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какой фильм вам не нравится, хотя все вокруг его любят?"
+      }
     },
     {
       "id": "Movies-18",
       "text": "What movie do you love but others dislike?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какой фильм вы любите, хотя другим он не по душе?"
+      }
     },
     {
       "id": "Movies-19",
       "text": "What is the best movie soundtrack?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой саундтрек к фильму лучший?"
+      }
     },
     {
       "id": "Movies-20",
       "text": "Do you prefer movies or series?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что вы предпочитаете: фильмы или сериалы?"
+      }
     },
     {
       "id": "Movies-21",
       "text": "What movie genre do you never get tired of?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какой жанр кино вам никогда не надоедает?"
+      }
     },
     {
       "id": "Movies-22",
       "text": "What movie scene do you remember clearly?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какую сцену из фильма вы хорошо помните?"
+      }
     },
     {
       "id": "Movies-23",
       "text": "What actor would play you in a movie?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какой актёр сыграл бы вас в фильме?"
+      }
     },
     {
       "id": "Movies-24",
       "text": "What movie taught you something?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Чему вас научил какой-нибудь фильм?"
+      }
     },
     {
       "id": "Movies-25",
       "text": "What film should never get a remake?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какой фильм ни в коем случае нельзя переснимать?"
+      }
     },
     {
       "id": "Movies-26",
       "text": "What movie has the best atmosphere?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "В каком фильме самая выразительная атмосфера?"
+      }
     },
     {
       "id": "Movies-27",
       "text": "What is your favorite animated movie?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой анимационный фильм вам нравится больше всего?"
+      }
     },
     {
       "id": "Movies-28",
       "text": "What movie would you show to a foreign friend?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какой фильм вы бы показали другу из другой страны?"
+      }
     },
     {
       "id": "Movies-29",
       "text": "What movie changed your mood completely?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какой фильм полностью изменил ваше настроение?"
+      }
     },
     {
       "id": "Movies-30",
       "text": "Where do you prefer to watch films, and why?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Где вы предпочитаете смотреть фильмы и почему?"
+      }
     },
     {
       "id": "Movies-31",
       "text": "Which film character always makes you smile?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой киногерой всегда вызывает у вас улыбку?"
+      }
     },
     {
       "id": "Movies-32",
       "text": "What snack belongs with a movie night?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какая закуска обязательна для домашнего киносеанса?"
+      }
     },
     {
       "id": "Movies-33",
       "text": "Which movie would you like to watch for the first time again?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой фильм вы хотели бы впервые посмотреть ещё раз?"
+      }
     },
     {
       "id": "Movies-34",
       "text": "What kind of film suits a rainy evening?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой фильм подходит для дождливого вечера?"
+      }
     },
     {
       "id": "Movies-35",
       "text": "How does watching a film with friends change the experience?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как меняется впечатление от фильма, когда смотришь его с друзьями?"
+      }
     },
     {
       "id": "Movies-36",
       "text": "Tell us about a character whose choices surprised you.",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Расскажите о персонаже, чьи решения вас удивили."
+      }
     },
     {
       "id": "Movies-37",
       "text": "What makes an opening scene immediately interesting?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что делает первую сцену фильма захватывающей с самого начала?"
+      }
     },
     {
       "id": "Movies-38",
       "text": "Which book adaptation handled its source material well?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какая экранизация хорошо обошлась с первоисточником?"
+      }
     },
     {
       "id": "Movies-39",
       "text": "How important is realism in a story you enjoy?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Насколько реалистичной должна быть история, чтобы вам понравиться?"
+      }
     },
     {
       "id": "Movies-40",
       "text": "What makes a supporting character unforgettable?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Благодаря чему второстепенный персонаж становится незабываемым?"
+      }
     },
     {
       "id": "Movies-41",
       "text": "Which film deserves more attention in your opinion?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какой фильм, по-вашему, заслуживает большего внимания?"
+      }
     },
     {
       "id": "Movies-42",
       "text": "How can subtitles or dubbing change the way a performance feels?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как субтитры или дубляж могут изменить впечатление от игры актёра?"
+      }
     },
     {
       "id": "Movies-43",
       "text": "Can a film be artistically successful if its message is unclear?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Может ли фильм быть художественно удачным, если его посыл неясен?"
+      }
     },
     {
       "id": "Movies-44",
       "text": "How do movies influence what audiences consider normal or desirable?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как кино влияет на то, что зрители считают нормальным или желанным?"
+      }
     },
     {
       "id": "Movies-45",
       "text": "When does nostalgia improve a film, and when does it limit originality?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Когда ностальгия украшает фильм, а когда мешает ему быть оригинальным?"
+      }
     },
     {
       "id": "Movies-46",
       "text": "Should creators update older stories for modern audiences or preserve their original context?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Стоит ли авторам адаптировать старые истории для современной аудитории или сохранять исходный контекст?"
+      }
     },
     {
       "id": "Movies-47",
       "text": "How can an unreliable narrator make a story more powerful?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как ненадёжный рассказчик может сделать историю сильнее?"
+      }
     },
     {
       "id": "Movies-48",
       "text": "What separates meaningful ambiguity from an unsatisfying ending?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Чем многозначительный финал отличается от просто неудовлетворительного?"
+      }
     },
     {
       "id": "Movies-49",
       "text": "How does the business of filmmaking shape the stories that reach audiences?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как киноиндустрия влияет на то, какие истории доходят до зрителей?"
+      }
     },
     {
       "id": "Movies-50",
       "text": "What film is perfect for a quiet evening?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой фильм идеально подходит для спокойного вечера?"
+      }
     },
     {
       "id": "Movies-51",
       "text": "Which movie character has a great sense of style?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "У какого киногероя отличный стиль?"
+      }
     },
     {
       "id": "Movies-52",
       "text": "What makes a cinema visit enjoyable?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что делает поход в кино приятным?"
+      }
     },
     {
       "id": "Movies-53",
       "text": "Which film would you watch with a new friend?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой фильм вы бы посмотрели с новым знакомым?"
+      }
     },
     {
       "id": "Movies-54",
       "text": "What is your favorite kind of movie ending?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какие финалы фильмов вам нравятся больше всего?"
+      }
     },
     {
       "id": "Movies-55",
       "text": "Which actor has a voice you recognize immediately?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какого актёра вы узнаёте по голосу сразу?"
+      }
     },
     {
       "id": "Movies-56",
       "text": "What movie location would you like to see?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какое место съёмок вы хотели бы увидеть?"
+      }
     },
     {
       "id": "Movies-57",
       "text": "How do you choose a film when nobody agrees?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как выбрать фильм, если никто не может договориться?"
+      }
     },
     {
       "id": "Movies-58",
       "text": "Which comedy always improves your mood?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какая комедия всегда поднимает вам настроение?"
+      }
     },
     {
       "id": "Movies-59",
       "text": "What makes an animated character memorable?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что делает анимационного персонажа запоминающимся?"
+      }
     },
     {
       "id": "Movies-60",
       "text": "Which film would suit a family movie night?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой фильм подойдёт для семейного вечера?"
+      }
     },
     {
       "id": "Movies-61",
       "text": "How do trailers influence what you watch?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как трейлеры влияют на ваш выбор?"
+      }
     },
     {
       "id": "Movies-62",
       "text": "Which costume helped you understand a film character better?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой костюм помог лучше понять персонажа фильма?"
+      }
     },
     {
       "id": "Movies-63",
       "text": "Which story would make a good short film?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какую историю стоило бы превратить в короткометражный фильм?"
+      }
     },
     {
       "id": "Movies-64",
       "text": "Why can returning to a familiar film feel comforting?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Почему знакомый фильм иногда помогает почувствовать себя спокойнее?"
+      }
     },
     {
       "id": "Movies-65",
       "text": "How can a film make an ordinary setting feel extraordinary?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как фильм может превратить обычное место в нечто необыкновенное?"
+      }
     },
     {
       "id": "Movies-66",
       "text": "What makes chemistry between characters believable?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Благодаря чему отношения между героями выглядят убедительно?"
+      }
     },
     {
       "id": "Movies-67",
       "text": "Describe a scene that changed your opinion of a character.",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Расскажите о сцене, после которой вы иначе взглянули на персонажа."
+      }
     },
     {
       "id": "Movies-68",
       "text": "How does pacing affect your enjoyment of a film?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как темп повествования влияет на ваше впечатление от фильма?"
+      }
     },
     {
       "id": "Movies-69",
       "text": "What makes a fictional friendship convincing?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что делает дружбу между вымышленными героями правдоподобной?"
+      }
     },
     {
       "id": "Movies-70",
       "text": "How can a soundtrack create tension before anything happens?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как саундтрек может создать напряжение ещё до того, как что-то произойдёт?"
+      }
     },
     {
       "id": "Movies-71",
       "text": "Which film balanced humor and seriousness particularly well?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "В каком фильме особенно удачно сочетаются юмор и серьёзность?"
+      }
     },
     {
       "id": "Movies-72",
       "text": "What makes dialogue sound natural on screen?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что делает диалоги на экране естественными?"
+      }
     },
     {
       "id": "Movies-73",
       "text": "How do expectations influence reactions to a sequel?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как ожидания влияют на реакцию зрителей на продолжение фильма?"
+      }
     },
     {
       "id": "Movies-74",
       "text": "What can a documentary do that fiction cannot?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что может документальное кино, чего не может художественное?"
+      }
     },
     {
       "id": "Movies-75",
       "text": "How does costume design reveal personality?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как костюмы помогают раскрыть характер?"
+      }
     },
     {
       "id": "Movies-76",
       "text": "What makes a plot twist feel earned?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что делает сюжетный поворот заслуженным и убедительным?"
+      }
     },
     {
       "id": "Movies-77",
       "text": "How can a remake justify its existence?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Чем оправдать появление новой версии уже существующего фильма?"
+      }
     },
     {
       "id": "Movies-78",
       "text": "Which performance communicates the most through silence?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какая актёрская игра передаёт больше всего без слов?"
+      }
     },
     {
       "id": "Movies-79",
       "text": "How does watching in a group change what people notice?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как просмотр в компании меняет то, на что люди обращают внимание?"
+      }
     },
     {
       "id": "Movies-80",
       "text": "What makes a fictional world feel lived in?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что помогает вымышленному миру казаться обжитым?"
+      }
     },
     {
       "id": "Movies-81",
       "text": "How can a minor character change the whole story?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как второстепенный персонаж может изменить всю историю?"
+      }
     },
     {
       "id": "Movies-82",
       "text": "What separates comforting predictability from boring repetition?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Чем приятная предсказуемость отличается от скучного повтора?"
+      }
     },
     {
       "id": "Movies-83",
       "text": "How do cultural references affect international audiences?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как культурные отсылки влияют на зрителей из других стран?"
+      }
     },
     {
       "id": "Movies-84",
       "text": "Which genre could benefit from breaking its usual rules?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какому жанру пошло бы на пользу нарушение привычных правил?"
+      }
     },
     {
       "id": "Movies-85",
       "text": "How does a camera position influence sympathy for a character?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как положение камеры влияет на сочувствие к персонажу?"
+      }
     },
     {
       "id": "Movies-86",
       "text": "Can entertainment remain neutral about the values it presents?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Может ли развлекательное кино быть нейтральным по отношению к ценностям, которые оно показывает?"
+      }
     },
     {
       "id": "Movies-87",
       "text": "When does historical accuracy matter more than dramatic coherence?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Когда историческая точность важнее стройности драматического сюжета?"
+      }
     },
     {
       "id": "Movies-88",
       "text": "How do genre conventions guide audiences without their noticing?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как жанровые условности незаметно направляют зрителей?"
+      }
     },
     {
       "id": "Movies-89",
       "text": "What ethical limits should documentary filmmakers respect?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какие этические границы должны соблюдать создатели документальных фильмов?"
+      }
     },
     {
       "id": "Movies-90",
       "text": "Can a beautiful film aestheticize suffering in a harmful way?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Может ли красивая эстетика фильма вредно приукрашивать страдание?"
+      }
     },
     {
       "id": "Movies-91",
       "text": "How does star power shape which stories receive funding?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как популярность звёзд влияет на то, каким историям дают финансирование?"
+      }
     },
     {
       "id": "Movies-92",
       "text": "What makes representation substantial rather than decorative?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как понять, что разные люди представлены в истории по-настоящему, а не просто для вида?"
+      }
     },
     {
       "id": "Movies-93",
       "text": "How do films create collective memories of events audiences never experienced?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как фильмы создают общие воспоминания о событиях, которых зрители не переживали?"
+      }
     },
     {
       "id": "Movies-94",
       "text": "Should unfinished stories be completed by creators other than their originators?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Стоит ли авторам, не связанным с создателями оригинала, завершать незаконченные истории?"
+      }
     },
     {
       "id": "Movies-95",
       "text": "How does editing create meaning that no individual shot contains?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как монтаж создаёт смысл, которого нет ни в одном отдельном кадре?"
+      }
     },
     {
       "id": "Movies-96",
       "text": "Can a film challenge viewers while still offering emotional satisfaction?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Может ли фильм бросать зрителю вызов и при этом эмоционально его удовлетворять?"
+      }
     },
     {
       "id": "Movies-97",
       "text": "What is the difference between ambiguity and narrative avoidance?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Чем неоднозначность отличается от попытки уклониться от развития сюжета?"
+      }
     },
     {
       "id": "Movies-98",
       "text": "How do distribution platforms influence cinematic form?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как платформы распространения влияют на форму кино?"
+      }
     },
     {
       "id": "Movies-99",
       "text": "When can an adaptation betray details while preserving the spirit of its source?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Когда экранизация может отступить от деталей первоисточника, но сохранить его дух?"
+      }
     }
   ],
   "Food": [
     {
       "id": "Food-0",
       "text": "What food could you eat every day?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какую еду вы могли бы есть каждый день?"
+      }
     },
     {
       "id": "Food-1",
       "text": "What dish represents your family?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какое блюдо лучше всего представляет вашу семью?"
+      }
     },
     {
       "id": "Food-2",
       "text": "What is the best café or restaurant in your city?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какое кафе или ресторан в вашем городе самый лучший?"
+      }
     },
     {
       "id": "Food-3",
       "text": "Do you prefer cooking or ordering food?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Вы больше любите готовить сами или заказывать еду?"
+      }
     },
     {
       "id": "Food-4",
       "text": "What food do you dislike that everyone else seems to love?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какую еду вы не любите, хотя, кажется, всем остальным она нравится?"
+      }
     },
     {
       "id": "Food-5",
       "text": "What is your perfect breakfast?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как выглядит ваш идеальный завтрак?"
+      }
     },
     {
       "id": "Food-6",
       "text": "What country has the best cuisine?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "В какой стране самая лучшая кухня?"
+      }
     },
     {
       "id": "Food-7",
       "text": "Sweet or salty?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что вы предпочитаете: сладкое или солёное?"
+      }
     },
     {
       "id": "Food-8",
       "text": "What is one dish you want to learn to cook?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какое блюдо вы хотели бы научиться готовить?"
+      }
     },
     {
       "id": "Food-9",
       "text": "What is your guilty pleasure snack?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какой перекус вы особенно любите, хотя не считаете его полезным?"
+      }
     },
     {
       "id": "Food-10",
       "text": "What is your favorite street food?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какая уличная еда вам нравится больше всего?"
+      }
     },
     {
       "id": "Food-11",
       "text": "What food reminds you of childhood?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какая еда напоминает вам о детстве?"
+      }
     },
     {
       "id": "Food-12",
       "text": "What is the best thing to eat late at night?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что лучше всего съесть поздно вечером?"
+      }
     },
     {
       "id": "Food-13",
       "text": "What is your favorite homemade dish?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какое домашнее блюдо вам нравится больше всего?"
+      }
     },
     {
       "id": "Food-14",
       "text": "What drink do you order most often?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой напиток вы заказываете чаще всего?"
+      }
     },
     {
       "id": "Food-15",
       "text": "What is one food you will never try again?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какую еду вы больше никогда не захотите пробовать?"
+      }
     },
     {
       "id": "Food-16",
       "text": "What is the best sauce?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой соус самый лучший?"
+      }
     },
     {
       "id": "Food-17",
       "text": "What is the most overrated food?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какую еду, по-вашему, переоценивают?"
+      }
     },
     {
       "id": "Food-18",
       "text": "What is the most underrated food?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какую еду, по-вашему, недооценивают?"
+      }
     },
     {
       "id": "Food-19",
       "text": "What is your favorite dessert?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой десерт ваш любимый?"
+      }
     },
     {
       "id": "Food-20",
       "text": "Would you rather eat only meat or only vegetables for a week?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Что бы вы выбрали на неделю: только мясо или только овощи?"
+      }
     },
     {
       "id": "Food-21",
       "text": "What is the perfect food for a cold day?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какая еда лучше всего подходит для холодного дня?"
+      }
     },
     {
       "id": "Food-22",
       "text": "What food makes people happy?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какая еда делает людей счастливее?"
+      }
     },
     {
       "id": "Food-23",
       "text": "What is your favorite barbecue food?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какое блюдо на гриле вам нравится больше всего?"
+      }
     },
     {
       "id": "Food-24",
       "text": "What is one dish you cook well?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какое блюдо у вас хорошо получается?"
+      }
     },
     {
       "id": "Food-25",
       "text": "What food trend you do not understand?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какой модный тренд в еде вам непонятен?"
+      }
     },
     {
       "id": "Food-26",
       "text": "What food would you miss abroad?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "По какой еде вы бы скучали за границей?"
+      }
     },
     {
       "id": "Food-27",
       "text": "What is better: simple food or fancy food?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что лучше: простая еда или изысканная?"
+      }
     },
     {
       "id": "Food-28",
       "text": "What is your favorite comfort meal?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какое блюдо помогает вам почувствовать себя уютно и спокойно?"
+      }
     },
     {
       "id": "Food-29",
       "text": "What food would serve to impress guests?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Чем вы бы угостили гостей, чтобы произвести впечатление?"
+      }
     },
     {
       "id": "Food-30",
       "text": "Which meal do you most enjoy sharing with other people?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой едой вам больше всего нравится делиться с другими?"
+      }
     },
     {
       "id": "Food-31",
       "text": "What ingredient do you always keep at home?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой ингредиент вы всегда держите дома?"
+      }
     },
     {
       "id": "Food-32",
       "text": "How do you make a simple meal feel special?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как превратить простое блюдо в особенное?"
+      }
     },
     {
       "id": "Food-33",
       "text": "Which fruit or vegetable is best in season?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какие фрукты или овощи особенно хороши в сезон?"
+      }
     },
     {
       "id": "Food-34",
       "text": "What would you serve at a relaxed weekend lunch?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что вы подали бы на спокойный обед в выходной?"
+      }
     },
     {
       "id": "Food-35",
       "text": "Tell us about a recipe that took several attempts to learn.",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Расскажите о рецепте, который вы освоили не с первой попытки."
+      }
     },
     {
       "id": "Food-36",
       "text": "How do family recipes change as they pass between generations?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как семейные рецепты меняются, переходя из поколения в поколение?"
+      }
     },
     {
       "id": "Food-37",
       "text": "What makes a restaurant feel welcoming before the food arrives?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что создаёт ощущение гостеприимства в ресторане ещё до подачи еды?"
+      }
     },
     {
       "id": "Food-38",
       "text": "How has your relationship with cooking changed over time?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как со временем изменилось ваше отношение к готовке?"
+      }
     },
     {
       "id": "Food-39",
       "text": "Which food tradition would you enjoy introducing to visitors?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какую кулинарную традицию другой страны вы с удовольствием показали бы гостям?"
+      }
     },
     {
       "id": "Food-40",
       "text": "What meal would represent your city to someone new?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какое блюдо лучше всего познакомило бы нового человека с вашим городом?"
+      }
     },
     {
       "id": "Food-41",
       "text": "How do smell and atmosphere affect the way food tastes?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как запахи и атмосфера влияют на вкус еды?"
+      }
     },
     {
       "id": "Food-42",
       "text": "What makes a shared meal good for conversation?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что делает совместную трапезу приятной для разговора?"
+      }
     },
     {
       "id": "Food-43",
       "text": "How does food help people maintain a connection to a place or culture?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как еда помогает людям сохранять связь с местом или культурой?"
+      }
     },
     {
       "id": "Food-44",
       "text": "When does adapting a traditional dish become innovation rather than loss?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Когда изменение традиционного блюда становится новаторством, а когда — утратой?"
+      }
     },
     {
       "id": "Food-45",
       "text": "How should convenience, cost, health, and pleasure influence food choices?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как выбирать еду, учитывая удобство, цену, пользу и удовольствие?"
+      }
     },
     {
       "id": "Food-46",
       "text": "What does hospitality through food communicate without words?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "О чём можно рассказать без слов, угощая человека едой?"
+      }
     },
     {
       "id": "Food-47",
       "text": "How have global food trends changed local eating habits?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как мировые гастрономические тренды изменили местные пищевые привычки?"
+      }
     },
     {
       "id": "Food-48",
       "text": "Why can the same flavor create comfort for one person and discomfort for another?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Почему один и тот же вкус может быть приятным для одного человека и неприятным для другого?"
+      }
     },
     {
       "id": "Food-49",
       "text": "What responsibilities do restaurants have when presenting food from another culture?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какие обязанности есть у ресторанов, когда они предлагают блюда другой культуры?"
+      }
     },
     {
       "id": "Food-50",
       "text": "What do you like to add to a sandwich?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что вы любите добавлять в бутерброд?"
+      }
     },
     {
       "id": "Food-51",
       "text": "Which soup is best on a cold day?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой суп лучше всего подходит для холодного дня?"
+      }
     },
     {
       "id": "Food-52",
       "text": "How do you choose fruit at a market?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как вы выбираете фрукты на рынке?"
+      }
     },
     {
       "id": "Food-53",
       "text": "What meal is easy to cook for friends?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какое блюдо легко приготовить для друзей?"
+      }
     },
     {
       "id": "Food-54",
       "text": "Which smell makes you hungry?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой запах сразу пробуждает аппетит?"
+      }
     },
     {
       "id": "Food-55",
       "text": "What do you enjoy eating outdoors?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что вам нравится есть на свежем воздухе?"
+      }
     },
     {
       "id": "Food-56",
       "text": "How do you use leftover food?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что вы делаете с остатками еды?"
+      }
     },
     {
       "id": "Food-57",
       "text": "Which dish is better the next day?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какое блюдо на следующий день становится ещё вкуснее?"
+      }
     },
     {
       "id": "Food-58",
       "text": "What makes a salad interesting?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что делает салат интересным?"
+      }
     },
     {
       "id": "Food-59",
       "text": "How do you like your potatoes cooked?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как вы любите картошку: каким способом её лучше приготовить?"
+      }
     },
     {
       "id": "Food-60",
       "text": "Which food is easy to take on a trip?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какую еду удобно взять с собой в поездку?"
+      }
     },
     {
       "id": "Food-61",
       "text": "What would you put in a picnic basket?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что бы вы положили в корзину для пикника?"
+      }
     },
     {
       "id": "Food-62",
       "text": "How do you make tea or coffee special?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как вы делаете чай или кофе чем-то особенным?"
+      }
     },
     {
       "id": "Food-63",
       "text": "Which simple dessert do you enjoy?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой простой десерт вам нравится?"
+      }
     },
     {
       "id": "Food-64",
       "text": "What breakfast helps you start well?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой завтрак помогает вам хорошо начать день?"
+      }
     },
     {
       "id": "Food-65",
       "text": "How do you adapt a recipe when an ingredient is unavailable?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как вы меняете рецепт, если нужного ингредиента нет под рукой?"
+      }
     },
     {
       "id": "Food-66",
       "text": "What makes cooking together enjoyable or difficult?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что делает совместную готовку приятной, а что может её усложнить?"
+      }
     },
     {
       "id": "Food-67",
       "text": "Describe a meal whose atmosphere mattered more than the menu.",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Расскажите о трапезе, где атмосфера была важнее меню."
+      }
     },
     {
       "id": "Food-68",
       "text": "How can a simple dish show a cook’s personality?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как простое блюдо может отразить характер того, кто его приготовил?"
+      }
     },
     {
       "id": "Food-69",
       "text": "What helps a neighborhood restaurant build loyal customers?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что помогает районному ресторану завоевать постоянных гостей?"
+      }
     },
     {
       "id": "Food-70",
       "text": "How have convenience foods changed home cooking?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как полуфабрикаты и готовые продукты изменили домашнюю кухню?"
+      }
     },
     {
       "id": "Food-71",
       "text": "Which ingredient is more versatile than people realize?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какой ингредиент универсальнее, чем принято считать?"
+      }
     },
     {
       "id": "Food-72",
       "text": "How does presentation change expectations before tasting food?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как подача блюда меняет ожидания ещё до первой пробы?"
+      }
     },
     {
       "id": "Food-73",
       "text": "What makes a food market worth exploring?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Чем интересен продовольственный рынок?"
+      }
     },
     {
       "id": "Food-74",
       "text": "How can hosts plan a meal for different preferences?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как хозяевам продумать меню для гостей с разными предпочтениями?"
+      }
     },
     {
       "id": "Food-75",
       "text": "What cooking lesson did you learn through a mistake?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какой кулинарный урок вы усвоили благодаря ошибке?"
+      }
     },
     {
       "id": "Food-76",
       "text": "How do special occasions influence what people serve?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как особые поводы влияют на то, что люди подают на стол?"
+      }
     },
     {
       "id": "Food-77",
       "text": "What makes seasonal food feel distinctive?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что делает сезонные продукты особенными?"
+      }
     },
     {
       "id": "Food-78",
       "text": "How can a recipe preserve memories while continuing to evolve?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как рецепт может хранить воспоминания и при этом продолжать меняться?"
+      }
     },
     {
       "id": "Food-79",
       "text": "Which meal is especially good for slow conversation?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какая трапеза особенно располагает к неспешной беседе?"
+      }
     },
     {
       "id": "Food-80",
       "text": "How does eating alone differ from sharing the same food?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Чем отличается еда в одиночестве от такой же еды в компании?"
+      }
     },
     {
       "id": "Food-81",
       "text": "What can street food reveal about a city?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что уличная еда может рассказать о городе?"
+      }
     },
     {
       "id": "Food-82",
       "text": "How do restaurant menus communicate identity?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как меню ресторана передаёт его характер?"
+      }
     },
     {
       "id": "Food-83",
       "text": "What makes comfort food comforting beyond its taste?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что делает привычную еду уютной помимо её вкуса?"
+      }
     },
     {
       "id": "Food-84",
       "text": "How would you introduce an unfamiliar dish to cautious guests?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как познакомить осторожных гостей с незнакомым блюдом?"
+      }
     },
     {
       "id": "Food-85",
       "text": "How does access to time shape what people are able to eat?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как количество свободного времени влияет на то, какую еду люди могут приготовить или выбрать?"
+      }
     },
     {
       "id": "Food-86",
       "text": "When does culinary fusion create dialogue rather than confusion?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Когда смешение кулинарных традиций создаёт диалог, а когда — путаницу?"
+      }
     },
     {
       "id": "Food-87",
       "text": "What responsibilities come with marketing food as traditional?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какая ответственность возникает, когда блюдо рекламируют как традиционное?"
+      }
     },
     {
       "id": "Food-88",
       "text": "How do class and status influence ideas of good taste?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как социальный статус влияет на наши представления о хорошем вкусе?"
+      }
     },
     {
       "id": "Food-89",
       "text": "Can standardizing a recipe protect it while reducing its character?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Может ли стандартизация рецепта сохранить блюдо и одновременно лишить его самобытности?"
+      }
     },
     {
       "id": "Food-90",
       "text": "How does food scarcity affect cultural memory across generations?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как нехватка еды влияет на культурную память поколений?"
+      }
     },
     {
       "id": "Food-91",
       "text": "What is lost when cooking knowledge moves from practice to written instructions?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Что теряется, когда кулинарные знания передают только в письменном виде, без практики?"
+      }
     },
     {
       "id": "Food-92",
       "text": "How should restaurants balance authenticity with local ingredients?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как ресторанам совместить аутентичность с доступностью местных ингредиентов?"
+      }
     },
     {
       "id": "Food-93",
       "text": "When does convenience free people, and when does it reduce valuable skills?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Когда удобство освобождает людей, а когда лишает их ценных навыков?"
+      }
     },
     {
       "id": "Food-94",
       "text": "How do global supply chains distance consumers from food production?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как глобальные цепочки поставок отдаляют потребителей от производства еды?"
+      }
     },
     {
       "id": "Food-95",
       "text": "What makes sharing food a form of diplomacy?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Почему совместная трапеза может стать формой дипломатии?"
+      }
     },
     {
       "id": "Food-96",
       "text": "How does language influence whether unfamiliar food seems appealing?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как язык влияет на то, кажется ли незнакомая еда привлекательной?"
+      }
     },
     {
       "id": "Food-97",
       "text": "Can a dish belong equally to several cultures?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Может ли одно блюдо в равной степени принадлежать нескольким культурам?"
+      }
     },
     {
       "id": "Food-98",
       "text": "What ethical questions arise when luxury foods depend on difficult labor?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какие этические вопросы возникают, когда деликатесы требуют тяжёлого труда?"
+      }
     },
     {
       "id": "Food-99",
       "text": "How might future diets change the meaning of traditional meals?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как рацион будущего может изменить значение традиционных блюд?"
+      }
     }
   ],
   "Dreams": [
