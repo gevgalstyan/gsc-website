@@ -9,15 +9,16 @@ export function isUpcomingMeetup(meetup: Pick<PublishedMeetup, "status" | "start
   return meetup.status === "published" && new Date(meetup.starts_at).getTime() > now;
 }
 
-export async function fetchUpcomingPublishedMeetups(client: SupabaseClient, userId?: string | null): Promise<PublishedMeetup[]> {
+export async function fetchUpcomingPublishedMeetups(client: SupabaseClient, userId?: string | null, signal?: AbortSignal): Promise<PublishedMeetup[]> {
   const meetups = client
     .from("meetups")
     .select(publishedMeetupColumns)
     .eq("status", "published")
     .gt("starts_at", new Date().toISOString())
-    .order("starts_at", { ascending: true });
+    .order("starts_at", { ascending: true })
+    .abortSignal(signal ?? new AbortController().signal);
   const bookings = userId
-    ? client.from("meetup_bookings").select("meetup_id,status").eq("user_id", userId).eq("status", "confirmed")
+    ? client.from("meetup_bookings").select("meetup_id,status").eq("user_id", userId).eq("status", "confirmed").abortSignal(signal ?? new AbortController().signal)
     : Promise.resolve({ data: [], error: null });
   const [meetupResult, bookingResult] = await Promise.all([meetups, bookings]);
   if (meetupResult.error) throw meetupResult.error;

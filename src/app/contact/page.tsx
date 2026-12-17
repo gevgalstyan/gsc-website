@@ -4,6 +4,7 @@ import { PublicPageShell } from "@/components/public-page-shell";
 import { socialLinks } from "@/lib/site-data";
 import { editablePageMetadata, getPublicContent } from "@/lib/site-content";
 import { ContactMemberAction } from "@/components/auth-aware-content";
+import { ContactSocialLinks } from "@/components/contact-social-links";
 
 export const revalidate = 60;
 
@@ -20,6 +21,7 @@ export default async function ContactPage() {
       breadcrumbPath="/contact"
     >
       <ContactPanel />
+      <ContactSocialLinks />
       <section className="section public-section contact-page-grid">
         <div className="public-contact-copy"><h2><ContactText ru="Объявления в Telegram" en="Meetup news on Telegram" /></h2><p><ContactText ru="В сообществе публикуются даты и места встреч. Личные вопросы отправляйте на почту." en="Find dates and venues in the community. Use email for private questions." /></p><a className="button button-primary" href={content["settings.telegram_url"] || content["contact.telegram_url"] || "https://t.me/GalstyansSpeakingClub"} target="_blank" rel="noreferrer"><ContactText ru="Открыть Telegram" en="Open Telegram" /> <Send /></a></div>
         <div className="public-contact-details">

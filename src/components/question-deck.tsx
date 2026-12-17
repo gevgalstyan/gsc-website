@@ -8,7 +8,7 @@
 import { useDashboardLanguage } from "@/hooks/use-dashboard-language";
 import { ArrowLeft, Copy, Heart, Languages, RotateCcw, Shuffle, Sparkles } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   categories,
   difficultyLabels,
@@ -20,6 +20,7 @@ import {
 } from "@/lib/questions";
 import { useQuestionState } from "@/hooks/use-question-state";
 import type { InitialQuestionSyncState } from "@/lib/question-sync";
+import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 
 const EMPTY_QUESTIONS: Question[] = [];
 
@@ -45,10 +46,31 @@ export function QuestionDeck({
   const [favoritesOnly, setFavoritesOnly] = useState(initialDeckState?.favoritesOnly ?? false);
   const [feedback, setFeedback] = useState("");
   const [showTranslation, setShowTranslation] = useState(false);
-  const allQuestions = useMemo(() => [...questions, ...additionalQuestions], [additionalQuestions]);
+  const [publishedOverrides, setPublishedOverrides] = useState<Record<string, { english_text: string; russian_text: string }>>({});
+  const allQuestions = useMemo(() => [...questions, ...additionalQuestions].map((item) => {
+    const override = publishedOverrides[item.id];
+    return override ? { ...item, text: override.english_text, translations: { ...item.translations, ru: override.russian_text } } : item;
+  }), [additionalQuestions, publishedOverrides]);
   const additionalIds = useMemo(() => additionalQuestions.map((item) => item.id), [additionalQuestions]);
   const ru = useDashboardLanguage().language === "ru";
   const { showImport, importing, importGuest, seen, favorites, deckState, ready, syncError, markExplored, setFavorite, saveDeckState, resetProgress } = useQuestionState(additionalIds, initialSyncState);
+
+  useEffect(() => {
+    const client = getSupabaseBrowserClient();
+    if (!client) return;
+    let active = true;
+    const controller = new AbortController();
+    const loadPublishedOverrides = async () => {
+      const { data } = await client.from("question_overrides").select("question_id,published_english_text,published_russian_text").eq("is_published", true).abortSignal(controller.signal);
+      if (!active || !data) return;
+      setPublishedOverrides(Object.fromEntries(data.flatMap((row) => row.published_english_text && row.published_russian_text ? [[row.question_id, { english_text: row.published_english_text, russian_text: row.published_russian_text }]] : [])));
+    };
+    void loadPublishedOverrides().catch(() => { /* Keep bundled questions available when the optional editor table is absent. */ });
+    const refresh = () => { if (document.visibilityState === "visible") void loadPublishedOverrides().catch(() => { /* Keep the last published overlay. */ }); };
+    window.addEventListener("focus", refresh);
+    document.addEventListener("visibilitychange", refresh);
+    return () => { active = false; controller.abort(); window.removeEventListener("focus", refresh); document.removeEventListener("visibilitychange", refresh); };
+  }, []);
 
   const pool = useMemo(
     () => allQuestions.filter((item) =>
@@ -64,6 +86,7 @@ export function QuestionDeck({
   const categoryLabel = category === "all" ? "All Categories" : category;
   const difficultyLabel = difficulty === "all" ? "All Levels" : difficultyLabels[difficulty];
   const currentFavorite = question ? favorites.includes(question.id) : false;
+  const currentQuestion = question ? allQuestions.find((item) => item.id === question.id) ?? question : null;
   const continuationQuestion = deckState?.currentQuestionId ? allQuestions.find((item) => item.id === deckState.currentQuestionId) ?? null : null;
   const canContinue = Boolean(continuationQuestion && continuationQuestion.id !== question?.id);
 
@@ -152,7 +175,7 @@ export function QuestionDeck({
   async function copyQuestion() {
     if (!question) return;
     try {
-      await navigator.clipboard.writeText(question.text);
+      await navigator.clipboard.writeText(currentQuestion?.text ?? question.text);
       setFeedback("Copied.");
     } catch {
       setFeedback("Couldn’t copy. Please select the question text instead.");
@@ -225,15 +248,15 @@ export function QuestionDeck({
 
         <div className="question-card">
           <div className="question-card-top">
-            <span><Sparkles aria-hidden="true" />{question?.category || categoryLabel}</span>
+                <span><Sparkles aria-hidden="true" />{currentQuestion?.category || categoryLabel}</span>
             <b>{ready ? `${seenHere}/${pool.length}` : "—"}</b>
           </div>
           <div className="question-copy" aria-live="polite">
             <div>
-              {question && (
+              {currentQuestion && (
                 <div className="question-meta-row">
-                  <span className={`level-badge level-${question.difficulty}`}>{difficultyLabels[question.difficulty]}</span>
-                  {question.translations?.ru && (
+                  <span className={`level-badge level-${currentQuestion.difficulty}`}>{difficultyLabels[currentQuestion.difficulty]}</span>
+                  {currentQuestion.translations?.ru && (
                     <button
                       className="translate-question"
                       type="button"
@@ -247,14 +270,14 @@ export function QuestionDeck({
                   )}
                 </div>
               )}
-              <p className="question-english">{question?.text || (favoritesOnly && pool.length === 0
+              <p className="question-english">{currentQuestion?.text || (favoritesOnly && pool.length === 0
                 ? "No favorites match this selection yet. Save a question or adjust the filters."
                 : exhausted ? "You’ve explored every question in this selection. Reset this pool to start again."
                 : "Ready? Draw a question and let the conversation take you somewhere unexpected.")}</p>
-              {question?.translations?.ru && showTranslation && (
+              {currentQuestion?.translations?.ru && showTranslation && (
                 <div id="question-russian-translation" className="question-translation" lang="ru">
                   <span>Russian translation</span>
-                  <p>{question.translations.ru}</p>
+                  <p>{currentQuestion.translations.ru}</p>
                 </div>
               )}
             </div>

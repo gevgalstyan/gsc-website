@@ -2,7 +2,7 @@
 
 Start here, then read the relevant section of [КАРТА_ПРОЕКТА.md](КАРТА_ПРОЕКТА.md) and the actual source. Contributor safety rules: [AGENTS.md](AGENTS.md).
 
-Verified against `timeweb-static` commit `8ccf183a3d42e311a231480009cf146e2adb1a95` on 2026-11-02. This describes repository code, not proof of the current deployment, DNS, Auth settings or applied database schema. Update this baseline when architecture changes.
+Verified against GitHub's read-only `timeweb-static` commit `7aa63cef1d3075818023e251cfe37d97e0167e56` on 2026-12-18. This describes repository code, not proof of the current deployment, DNS, Auth settings or applied database schema. The site redesign findings and staged changes are tracked in [SITE-REDESIGN-AUDIT.md](docs/SITE-REDESIGN-AUDIT.md).
 
 ## Architecture at a glance
 
@@ -30,6 +30,7 @@ Verified against `timeweb-static` commit `8ccf183a3d42e311a231480009cf146e2adb1a
 | [scripts](scripts) | Build gates, read-only diagnostics, content validators, mail generation/preview |
 | [tests](tests) | Unit/SQL plus auth, audit, refinement, privacy and email browser suites |
 | [docs](docs) | Existing investigations, operational guides and privacy review |
+| [docs/SITE-REDESIGN-AUDIT.md](docs/SITE-REDESIGN-AUDIT.md) | Reproducible public/admin baseline and staged design/persistence findings |
 
 Root [index.html](index.html), [app.js](app.js), [styles.css](styles.css) and standalone legal HTML are a separate static implementation, not the source used by `npm run build`. Do not edit them expecting to change Next.js routes, or delete them without checking external consumers. Generated build/dependency directories are not part of this map.
 
@@ -105,3 +106,6 @@ Exact routes and page files: [route catalogue](КАРТА_ПРОЕКТА.md#rout
 For the Tatnet release set NEXT_PUBLIC_LEGAL_EFFECTIVE_DATE to the Moscow publication date (YYYY-MM-DD) and preserve it on later builds. Run the initial publication check with node scripts/verify-tatnet-preview.mjs --release. Leave NEXT_PUBLIC_PHOTO_CONSENT_LEDGER disabled until the separate SQL review and rollout.
 
 [Form notices and draft photo consent](src/components/data-notice.tsx) · 14 December 2026
+## Current local redesign stage
+
+See [SITE-REDESIGN-AUDIT.md](docs/SITE-REDESIGN-AUDIT.md) for the observed baseline, screenshots and known limits. The published question library is unchanged; editor changes are protected overlays requiring the new database migration. Public meetup reads do not enable signup or bookings. Public FAQ and SEO remain build-time/static and need separate integration work.

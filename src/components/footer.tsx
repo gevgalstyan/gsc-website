@@ -1,7 +1,6 @@
 "use client";
 
 import { isSiteMedia } from "@/lib/site-media";
-import { privacyProtectionEnabled } from "@/lib/privacy-protection";
 import { useDashboardLanguage } from "@/hooks/use-dashboard-language";
 import Image from "next/image";
 import Link from "next/link";
@@ -14,19 +13,22 @@ export function Footer() {
   const ru = useDashboardLanguage().language === "ru";
   const [socialsInteracted, setSocialsInteracted] = useState(false);
   const [settings, setSettings] = useState<Record<string, string>>({});
+  const [refreshVersion, setRefreshVersion] = useState(0);
 
   useEffect(() => {
-    if (privacyProtectionEnabled) return;
     const client = getSupabaseBrowserClient();
     if (!client) return;
     let active = true;
-    void client.from("site_content_public").select("key,value,published_value").eq("is_public", true).eq("published_is_enabled", true)
+    const controller = new AbortController();
+    void client.from("site_content_public").select("key,value,published_value").eq("is_public", true).eq("published_is_enabled", true).abortSignal(controller.signal)
       .then(({ data }) => {
         if (!active || !data) return;
         setSettings(Object.fromEntries(data.map((item) => [item.key, item.published_value ?? item.value])));
-      });
-    return () => { active = false; };
-  }, []);
+      }, () => { /* Keep authored footer links when the optional public projection is unavailable. */ });
+    const refresh = () => { if (document.visibilityState === "visible") setRefreshVersion((version) => version + 1); };
+    window.addEventListener("focus", refresh); document.addEventListener("visibilitychange", refresh);
+    return () => { active = false; controller.abort(); window.removeEventListener("focus", refresh); document.removeEventListener("visibilitychange", refresh); };
+  }, [refreshVersion]);
 
   const logo = isSiteMedia(settings["settings.logo"]) ? settings["settings.logo"] : "/gsc-logo.jpg";
 
