@@ -9,15 +9,19 @@ const assert = (condition, message) => { if (!condition) failures.push(message);
 const englishRecords = all.map(({ id, category, text, difficulty }) => ({ id, category, text, difficulty }));
 const englishHash = crypto.createHash("sha256").update(JSON.stringify(englishRecords)).digest("hex");
 const translated = all.filter((question) => Object.hasOwn(question, "translations"));
-const translationCategories = ["Ice Breakers", "Travel", "Funny", "Deep", "Career", "Movies", "Food"];
+const translationCategories = [
+  "Ice Breakers", "Travel", "Funny", "Deep", "Career", "Movies", "Food",
+  "Dreams", "Tech & AI", "Mindset & Habits", "Friendship & Relationships",
+  "Would You Rather", "Storytelling", "Culture & Traditions", "Music", "Health & Lifestyle",
+];
 const translatedQuestions = translationCategories.flatMap((category) => (bank[category] ?? []).map((question) => ({ ...question, category })));
 const otherQuestions = all.filter((question) => !translationCategories.includes(question.category));
 
 assert(all.length === 2000, `Expected 2,000 total questions; found ${all.length}`);
 assert(translationCategories.every((category) => bank[category]?.length === 100), "Each translated category must contain exactly 100 questions");
-assert(translated.length === 700, `Expected exactly 700 translated questions; found ${translated.length}`);
-assert(otherQuestions.length === 1300, `Expected 1,300 questions outside translated categories; found ${otherQuestions.length}`);
-assert(otherQuestions.every((question) => !Object.hasOwn(question, "translations")), "A question outside the seven translated categories has a translation placeholder");
+assert(translated.length === 1600, `Expected exactly 1,600 translated questions; found ${translated.length}`);
+assert(otherQuestions.length === 400, `Expected 400 questions outside translated categories; found ${otherQuestions.length}`);
+assert(otherQuestions.every((question) => !Object.hasOwn(question, "translations")), "A question outside the sixteen translated categories has a translation placeholder");
 assert(englishHash === EXPECTED_ENGLISH_HASH, "An existing English ID, category, text, or difficulty changed");
 for (const category of translationCategories) {
   const levelCounts = Object.groupBy(bank[category], (question) => question.difficulty);
@@ -32,8 +36,9 @@ for (const question of translatedQuestions) {
   assert(typeof russian === "string" && russian.trim().length > 0, `${question.id} has no Russian translation`);
   if (typeof russian !== "string") continue;
   assert(russian.trim() !== question.text.trim(), `${question.id} has a translation identical to its English source`);
-  assert(/[А-Яа-яЁё]/u.test(russian), `${question.id} has no Russian Cyrillic characters`);
-  assert(!russian.includes("�"), `${question.id} contains an invalid Unicode replacement character`);
+  assert(/[\u0400-\u04FF]/u.test(russian), `${question.id} has no Russian Cyrillic characters`);
+  assert(!russian.includes("\uFFFD"), `${question.id} contains an invalid Unicode replacement character`);
+  assert(!/\b(?:TODO|TBD|PLACEHOLDER)\b|\[(?:translation|перевод)\]|(?:перевод|translation)\s*[:—-]\s*(?:здесь|here)/iu.test(russian), `${question.id} contains a translation placeholder`);
   const normalized = russian.normalize("NFKC").toLocaleLowerCase("ru-RU").replace(/[\p{P}\p{S}\s]/gu, "");
   const translationSet = translationSets.get(question.category);
   assert(!translationSet.has(normalized), `${question.id} repeats a Russian ${question.category} translation`);
@@ -55,9 +60,9 @@ if (failures.length) {
 }
 
 console.log("✓ 2,000 questions remain; English IDs, text, categories, and levels are unchanged");
-console.log("✓ All seven categories have 100 non-empty Russian translations each: " + translationCategories.join(", "));
-console.log("✓ Exactly 700 questions have translations; the other 1,300 have no placeholder");
+console.log("✓ All sixteen categories have 100 non-empty Russian translations each: " + translationCategories.join(", "));
+console.log("✓ Exactly 1,600 questions have translations; the other 400 have no placeholder");
 console.log("✓ Russian translations are unique within each translated category");
 console.log("✓ Russian Cyrillic Unicode is valid");
 console.log("✓ Global levels remain 600 beginner, 800 intermediate, 600 advanced");
-console.log(`✓ Longest combined entry reviewed: ${longest.id} (${longest.text.length + longest.translations.ru.length} characters)`);
+console.log(`✓ Longest combined entry checked: ${longest.id} (${longest.text.length + longest.translations.ru.length} characters)`);
