@@ -1,13 +1,13 @@
 ﻿[CmdletBinding()]
 param(
     [string]$ExpectedBranch = 'timeweb-static',
-    [string]$ExpectedLocalBranch = 'codex/russian-translations-nine-categories',
+    [string]$ExpectedLocalBranch = 'codex/russian-translations-final-four',
     [string]$AppId = '246089',
     [int]$TimeoutMinutes = 30,
     [switch]$TestCurlArguments,
     [switch]$TestGitState,
     [string]$ExpectedCommit = '',
-    [string]$ExpectedProductionCommit = '829416493759526cc4f8355561749f619c190ec5'
+    [string]$ExpectedProductionCommit = '56006e19e0055f87ef29680249629d1f4a19bd99'
 )
 
 # Run from regular Windows PowerShell 5.1. curl.exe keeps Windows certificate

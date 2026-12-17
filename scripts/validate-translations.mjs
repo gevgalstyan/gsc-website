@@ -13,15 +13,16 @@ const translationCategories = [
   "Ice Breakers", "Travel", "Funny", "Deep", "Career", "Movies", "Food",
   "Dreams", "Tech & AI", "Mindset & Habits", "Friendship & Relationships",
   "Would You Rather", "Storytelling", "Culture & Traditions", "Music", "Health & Lifestyle",
+  "Education & Learning", "Nature & Environment", "Language & Communication", "Society & the Future",
 ];
 const translatedQuestions = translationCategories.flatMap((category) => (bank[category] ?? []).map((question) => ({ ...question, category })));
 const otherQuestions = all.filter((question) => !translationCategories.includes(question.category));
 
 assert(all.length === 2000, `Expected 2,000 total questions; found ${all.length}`);
 assert(translationCategories.every((category) => bank[category]?.length === 100), "Each translated category must contain exactly 100 questions");
-assert(translated.length === 1600, `Expected exactly 1,600 translated questions; found ${translated.length}`);
-assert(otherQuestions.length === 400, `Expected 400 questions outside translated categories; found ${otherQuestions.length}`);
-assert(otherQuestions.every((question) => !Object.hasOwn(question, "translations")), "A question outside the sixteen translated categories has a translation placeholder");
+assert(translated.length === 2000, `Expected exactly 2,000 translated questions; found ${translated.length}`);
+assert(otherQuestions.length === 0, `Expected no questions outside translated categories; found ${otherQuestions.length}`);
+assert(otherQuestions.every((question) => !Object.hasOwn(question, "translations")), "A question outside the twenty translated categories has a translation placeholder");
 assert(englishHash === EXPECTED_ENGLISH_HASH, "An existing English ID, category, text, or difficulty changed");
 for (const category of translationCategories) {
   const levelCounts = Object.groupBy(bank[category], (question) => question.difficulty);
@@ -60,8 +61,8 @@ if (failures.length) {
 }
 
 console.log("✓ 2,000 questions remain; English IDs, text, categories, and levels are unchanged");
-console.log("✓ All sixteen categories have 100 non-empty Russian translations each: " + translationCategories.join(", "));
-console.log("✓ Exactly 1,600 questions have translations; the other 400 have no placeholder");
+console.log("✓ All twenty categories have 100 non-empty Russian translations each: " + translationCategories.join(", "));
+console.log("✓ All 2,000 questions have Russian translations");
 console.log("✓ Russian translations are unique within each translated category");
 console.log("✓ Russian Cyrillic Unicode is valid");
 console.log("✓ Global levels remain 600 beginner, 800 intermediate, 600 advanced");
