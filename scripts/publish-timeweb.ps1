@@ -1,14 +1,13 @@
 ﻿[CmdletBinding()]
 param(
     [string]$ExpectedBranch = 'timeweb-static',
-    [string]$ExpectedLocalBranch = 'codex/question-translations-five-categories',
+    [string]$ExpectedLocalBranch = 'codex/russian-translations-nine-categories',
     [string]$AppId = '246089',
     [int]$TimeoutMinutes = 30,
     [switch]$TestCurlArguments,
     [switch]$TestGitState,
-    [string]$ExpectedCommit = '6620e202622302cfa56b1d7f6b13b628791078f3',
-    [string]$ExpectedFeatureParent = '81443e256f26b3a8bd08073d4840ba1af955c93c',
-    [string]$ExpectedProductionCommit = '2bf9fdc3aab16ecf19eae006944d0d8e0c57acae'
+    [string]$ExpectedCommit = '',
+    [string]$ExpectedProductionCommit = '829416493759526cc4f8355561749f619c190ec5'
 )
 
 # Run from regular Windows PowerShell 5.1. curl.exe keeps Windows certificate
@@ -221,18 +220,18 @@ if ($TestGitState) {
         throw 'Git-state check expected the prepared local branch.'
     }
     $pendingMerge = Get-PendingMergeHead
-    if ($pendingMerge) { throw 'Git-state check expected the completed-merge state with no MERGE_HEAD.' }
+    if ($pendingMerge) { throw 'Git-state check expected no pending merge.' }
     $headOutput = & git rev-parse HEAD
     $headExit = $LASTEXITCODE
     $head = if ($null -eq $headOutput) { '' } else { ([string]$headOutput).Trim() }
-    if ($headExit -ne 0 -or -not $head) { throw 'Git-state check could not read HEAD.' }
+    if ($headExit -ne 0 -or -not $head -or -not $ExpectedCommit -or $head -ne $ExpectedCommit) { throw 'Git-state check did not match the exact expected release commit.' }
     $parentOutput = & git rev-list --parents -n 1 HEAD
     $parentExit = $LASTEXITCODE
     $parents = if ($null -eq $parentOutput) { @() } else { ([string]$parentOutput).Trim() -split '\s+' }
-    if ($parentExit -ne 0 -or $parents.Count -ne 3 -or $parents[1] -ne $ExpectedCommit -or $parents[2] -ne $ExpectedProductionCommit) {
-        throw 'Git-state check found a completed merge with unexpected parents.'
+    if ($parentExit -ne 0 -or $parents.Count -ne 2 -or $parents[1] -ne $ExpectedProductionCommit) {
+        throw 'Git-state check found a release commit with an unexpected production parent.'
     }
-    Write-Output ('Completed merge state verified on ' + $ExpectedLocalBranch + '; no MERGE_HEAD; expected release parents present; no credentials read.')
+    Write-Output ('Exact release commit and production parent verified on ' + $ExpectedLocalBranch + '; no pending merge; no credentials read.')
     return
 }
 
@@ -262,6 +261,9 @@ try {
         Stop-Safely ('Expected the prepared local branch ' + $ExpectedLocalBranch + '; current branch is ' + $branch + '.')
     }
     $commit = ([string](& git rev-parse HEAD)).Trim()
+    if (-not $ExpectedCommit -or $commit -ne $ExpectedCommit) {
+        Stop-Safely 'The local HEAD does not match the exact release commit supplied for publication.'
+    }
     $productionRef = ([string](& git rev-parse ('refs/remotes/origin/' + $ExpectedBranch))).Trim()
     if ($LASTEXITCODE -ne 0 -or $productionRef -notin @($ExpectedProductionCommit, $commit)) {
         Stop-Safely 'GitHub timeweb-static changed from the verified latest production commit. Review the new commit before retrying.'
@@ -278,33 +280,7 @@ try {
         Stop-Safely 'GitHub production branch changed during verification. No update was pushed.'
     }
     $pendingMerge = Get-PendingMergeHead
-    if ($pendingMerge) {
-        if ($commit -ne $ExpectedCommit -or $pendingMerge -ne $ExpectedProductionCommit) {
-            Stop-Safely 'An unrelated or unexpected merge is in progress. Resolve it manually before publishing.'
-        }
-        $unmergedPaths = @(& git ls-files -u)
-        if ($LASTEXITCODE -ne 0 -or $unmergedPaths.Count -gt 0) {
-            Stop-Safely 'The pending production merge has unresolved conflicts. No files were changed.'
-        }
-        & git diff --quiet HEAD --
-        $worktreeDiffExit = $LASTEXITCODE
-        & git diff --cached --quiet HEAD --
-        $indexDiffExit = $LASTEXITCODE
-        if ($worktreeDiffExit -ne 0 -or $indexDiffExit -ne 0) {
-            Stop-Safely 'The pending production merge contains additional staged or unstaged edits. No files were changed.'
-        }
-        Write-Output 'Resuming the verified no-conflict production merge left open by the prior run.'
-        $previousErrorPreference = $ErrorActionPreference
-        try {
-            $ErrorActionPreference = 'Continue'
-            & git -c core.editor=true commit --no-edit 2>&1 | Out-Null
-            $resumeCommitExit = $LASTEXITCODE
-        } finally {
-            $ErrorActionPreference = $previousErrorPreference
-        }
-        if ($resumeCommitExit -ne 0) { Stop-Safely 'Could not complete the verified pending production merge commit.' }
-        $commit = ([string](& git rev-parse HEAD)).Trim()
-    }
+    if ($pendingMerge) { Stop-Safely 'A pending Git merge exists. Resolve it and create the reviewed release commit before publishing.' }
     $gitStatusLines = & git status --porcelain --untracked-files=all
     $gitStatusExit = $LASTEXITCODE
     $dirtyPaths = @($gitStatusLines | Where-Object {
@@ -314,48 +290,18 @@ try {
     if ($productionRemoteSha -ne $ExpectedProductionCommit -and $productionRemoteSha -ne $commit) {
         Stop-Safely 'The production branch is neither the verified production head nor the prepared release commit.'
     }
-    if ($commit -eq $ExpectedCommit) {
-        $parents = @(([string](& git rev-list --parents -n 1 HEAD)).Trim() -split '\s+')
-        if ($LASTEXITCODE -ne 0 -or $parents.Count -ne 2 -or $parents[1] -ne $ExpectedFeatureParent) {
-            Stop-Safely 'The prepared translation commit does not have the verified feature parent.'
-        }
-        if ($productionRemoteSha -ne $ExpectedProductionCommit) { Stop-Safely 'The production branch moved unexpectedly before release integration.' }
-        $productionParents = @(([string](& git rev-list --parents -n 1 $ExpectedProductionCommit)).Trim() -split '\s+')
-        if ($LASTEXITCODE -ne 0 -or $productionParents.Count -ne 2 -or $productionParents[1] -ne $ExpectedFeatureParent) {
-            Stop-Safely 'The latest production commit no longer has the reviewed one-commit relationship to the Travel release.'
-        }
-        $productionFiles = @(& git diff --name-only ($ExpectedFeatureParent + '..' + $ExpectedProductionCommit))
-        $productionStats = @(& git diff --numstat $ExpectedFeatureParent $ExpectedProductionCommit -- 'src/data/questions.json')
-        if ($LASTEXITCODE -ne 0 -or $productionFiles.Count -ne 1 -or $productionFiles[0] -ne 'src/data/questions.json' -or
-            $productionStats.Count -ne 1 -or ([string]$productionStats[0]) -notmatch '^2\s+0\s+src/data/questions\.json$') {
-            Stop-Safely 'Latest production has changes beyond the reviewed incomplete Funny translation; refusing to discard them.'
-        }
-        Write-Output 'Integrating the latest production parent. Its incomplete Funny-0 edit is retained in the validated nested translation structure.'
-        $previousErrorPreference = $ErrorActionPreference
-        try {
-            $ErrorActionPreference = 'Continue'
-            & git merge --no-ff --no-commit -s ours ('refs/remotes/origin/' + $ExpectedBranch) 2>&1 | Out-Null
-            $mergeExit = $LASTEXITCODE
-        } finally {
-            $ErrorActionPreference = $previousErrorPreference
-        }
-        if ($mergeExit -ne 0) { Stop-Safely 'Could not safely integrate the latest production parent.' }
-        $previousErrorPreference = $ErrorActionPreference
-        try {
-            $ErrorActionPreference = 'Continue'
-            & git -c core.editor=true commit -m 'Merge current Timeweb production head with complete question translations' 2>&1 | Out-Null
-            $integrationCommitExit = $LASTEXITCODE
-        } finally {
-            $ErrorActionPreference = $previousErrorPreference
-        }
-        if ($integrationCommitExit -ne 0) { Stop-Safely 'Could not create the production integration commit.' }
-        $commit = ([string](& git rev-parse HEAD)).Trim()
+    $releasePaths = @('scripts/publish-timeweb.ps1', 'scripts/validate-translations.mjs', 'scripts/verify-question-translations.mjs', 'src/data/questions.json')
+    $releaseFiles = @(& git diff --name-only ($ExpectedProductionCommit + '..' + $commit))
+    if ($LASTEXITCODE -ne 0 -or $releaseFiles.Count -ne $releasePaths.Count -or
+        @($releaseFiles | Where-Object { $releasePaths -notcontains [string]$_ }).Count -gt 0 -or
+        @($releasePaths | Where-Object { $releaseFiles -notcontains $_ }).Count -gt 0) {
+        Stop-Safely 'The release commit contains unexpected or missing files compared with the reviewed production parent.'
     }
     $releaseParents = @(([string](& git rev-list --parents -n 1 HEAD)).Trim() -split '\s+')
-    if ($LASTEXITCODE -ne 0 -or $releaseParents.Count -ne 3 -or $releaseParents[1] -ne $ExpectedCommit -or $releaseParents[2] -ne $ExpectedProductionCommit) {
-        Stop-Safely 'The release integration commit does not contain both the exact translation commit and latest production head.'
+    if ($LASTEXITCODE -ne 0 -or $releaseParents.Count -ne 2 -or $releaseParents[1] -ne $ExpectedProductionCommit) {
+        Stop-Safely 'The exact release commit is not a direct child of the verified latest production commit.'
     }
-    Write-Output ('Latest production and exact translation release verified: ' + $ExpectedProductionCommit + ' + ' + $ExpectedCommit + ' -> ' + $commit)
+    Write-Output ('Exact release commit verified as a direct child of production: ' + $ExpectedProductionCommit + ' -> ' + $commit)
 
     $envPath = Join-Path $script:RepoRoot '.env.local'
     $backend = Read-EffectiveEnvValue $envPath 'NEXT_PUBLIC_SUPABASE_URL'

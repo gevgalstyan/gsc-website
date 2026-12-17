@@ -2,7 +2,11 @@ import { readFileSync, existsSync } from "node:fs";
 import { chromium } from "@playwright/test";
 
 const questionBank = JSON.parse(readFileSync(new URL("../src/data/questions.json", import.meta.url), "utf8"));
-const categoriesToCheck = ["Travel", "Funny", "Deep", "Career", "Movies", "Food"];
+const categoriesToCheck = [
+  "Travel", "Funny", "Deep", "Career", "Movies", "Food",
+  "Dreams", "Tech & AI", "Mindset & Habits", "Friendship & Relationships",
+  "Would You Rather", "Storytelling", "Culture & Traditions", "Music", "Health & Lifestyle",
+];
 const origin = process.env.GSC_QUESTIONS_VERIFY_ORIGIN ?? "https://galstyansspeakingclub.ru";
 const allQuestions = Object.values(questionBank).flat();
 const browserPath = [
@@ -50,6 +54,9 @@ try {
       if ((await english.innerText()) !== expected.text) throw new Error(category + " English source text changed or was misselected.");
       const translate = page.locator(".translate-question");
       await translate.waitFor({ state: "visible" });
+      if ((await translate.getAttribute("aria-expanded")) !== "false" || await page.locator(".question-translation").count() !== 0) {
+        throw new Error(category + " translation was visible before the user chose to reveal it.");
+      }
       const assertAlignment = async () => {
         const { buttonBox, badgeBox } = await page.evaluate(() => {
           const button = document.querySelector(".translate-question");
