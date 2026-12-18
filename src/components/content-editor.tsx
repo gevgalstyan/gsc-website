@@ -8,7 +8,7 @@
 
 import { isSiteMedia } from "@/lib/site-media";
 import Image from "next/image";
-import { ChangeEvent, useMemo, useState } from "react";
+import { ChangeEvent, useMemo, useRef, useState } from "react";
 import { ArrowDown, ArrowUp, Check, Eye, History, ImagePlus, Monitor, Plus, RotateCcw, Save, Send, Smartphone, Trash2, Upload } from "lucide-react";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 
@@ -114,6 +114,20 @@ export function ContentEditor({
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
   const [uploadAlt, setUploadAlt] = useState("");
+  const actionLock = useRef(false);
+
+  function beginAction() {
+    if (actionLock.current) return false;
+    actionLock.current = true;
+    setBusy(true);
+    setError("");
+    return true;
+  }
+
+  function finishAction() {
+    actionLock.current = false;
+    setBusy(false);
+  }
 
   const pageContent = useMemo(
     () => content.filter((item) => item.page_slug === page).sort((a, b) => a.sort_order - b.sort_order),
@@ -136,112 +150,128 @@ export function ContentEditor({
   }
 
   // Saves editable fields without changing the published public snapshot.
-  async function saveDraft(quiet = false) {
-    setError("");
-    setBusy(true);
+  async function saveDraft(quiet = false, actionAlreadyLocked = false) {
+    if (!actionAlreadyLocked && !beginAction()) return false;
     const invalid = pageContent.find((item) => item.content_type === "url" ? !validLink(item.draft_value ?? "") : item.content_type === "image" ? !validImage(item.draft_value ?? "") : false);
     if (invalid) {
-      setBusy(false);
       setError(invalid.content_type === "image" ? `${invalid.label ?? invalid.key} must use a project image or one uploaded in Media.` : `${invalid.label ?? invalid.key} must be an http(s) URL or a site path beginning with /.`);
+      if (!actionAlreadyLocked) finishAction();
       return false;
     }
     const client = getSupabaseBrowserClient();
     if (!client) {
-      setBusy(false);
       setError("Supabase is not configured in this browser.");
+      if (!actionAlreadyLocked) finishAction();
       return false;
     }
-    const now = new Date().toISOString();
-    const contentResult = pageContent.length ? await client.from("site_content").upsert(pageContent.map((item) => ({
-      key: item.key,
-      value: item.value,
-      page_slug: item.page_slug,
-      section_slug: item.section_slug,
-      label: item.label,
-      content_type: item.content_type,
-      draft_value: item.draft_value ?? "",
-      sort_order: item.sort_order,
-      is_enabled: item.is_enabled,
-      is_public: true,
-      updated_by: currentUserId,
-      updated_at: now,
-    }))).select() : { error: null };
-    const faqResult = page === "faq" && faq.length ? await client.from("site_faq_items").upsert(faq.map((item, index) => ({
-      id: item.id,
-      draft_question: item.draft_question.trim(),
-      draft_answer: item.draft_answer.trim(),
-      published_question: item.published_question,
-      published_answer: item.published_answer,
-      sort_order: item.sort_order,
-      draft_sort_order: index * 10,
-      published_sort_order: item.published_sort_order,
-      is_enabled: item.is_enabled,
-      published_is_enabled: item.published_is_enabled,
-      updated_by: currentUserId,
-      updated_at: now,
-    }))).select() : { error: null };
-    setBusy(false);
-    if (contentResult.error || faqResult.error) {
-      setError(contentResult.error?.message ?? faqResult.error?.message ?? "Draft could not be saved.");
+    try {
+      const now = new Date().toISOString();
+      const contentResult = pageContent.length ? await client.from("site_content").upsert(pageContent.map((item) => ({
+        key: item.key,
+        value: item.value,
+        page_slug: item.page_slug,
+        section_slug: item.section_slug,
+        label: item.label,
+        content_type: item.content_type,
+        draft_value: item.draft_value ?? "",
+        sort_order: item.sort_order,
+        is_enabled: item.is_enabled,
+        is_public: true,
+        updated_by: currentUserId,
+        updated_at: now,
+      }))).select() : { error: null };
+      const faqResult = page === "faq" && faq.length ? await client.from("site_faq_items").upsert(faq.map((item, index) => ({
+        id: item.id,
+        draft_question: item.draft_question.trim(),
+        draft_answer: item.draft_answer.trim(),
+        published_question: item.published_question,
+        published_answer: item.published_answer,
+        sort_order: item.sort_order,
+        draft_sort_order: index * 10,
+        published_sort_order: item.published_sort_order,
+        is_enabled: item.is_enabled,
+        published_is_enabled: item.published_is_enabled,
+        updated_by: currentUserId,
+        updated_at: now,
+      }))).select() : { error: null };
+      if (contentResult.error || faqResult.error) {
+        setError("Draft could not be saved. Check the fields and connection, then try again.");
+        return false;
+      }
+      if (!quiet) flash("Draft saved. Public content has not changed.");
+      return true;
+    } catch {
+      setError("Draft could not be saved because the connection was interrupted. Your edits are still on this page; try again.");
       return false;
+    } finally {
+      if (!actionAlreadyLocked) finishAction();
     }
-    if (!quiet) flash("Draft saved. Public content has not changed.");
-    return true;
   }
 
   // Publishes one page atomically through the database RPC and records a revision.
   async function publish() {
     if (!window.confirm(`Publish the current ${page === "settings" ? "site settings" : `${page} page`} draft?`)) return;
-    const saved = await saveDraft(true);
-    if (!saved) return;
-    setBusy(true);
-    const client = getSupabaseBrowserClient();
-    const { error: publishError } = await client!.rpc("publish_site_page", { p_page_slug: page });
-    // Static hosting has no revalidation endpoint. Local editor state is the
-    // immediate source of truth; public clients refetch published rows.
-    setBusy(false);
-    if (publishError) return setError(publishError.message);
-    const publishedAt = new Date().toISOString();
-    setContent((rows) => rows.map((item) => item.page_slug === page ? {
-      ...item,
-      value: item.draft_value ?? "",
-      published_value: item.draft_value ?? "",
-      published_is_enabled: item.is_enabled,
-      published_at: publishedAt,
-    } : item));
-    if (page === "faq") setFaq((rows) => rows.map((item, index) => ({ ...item, sort_order: index * 10, draft_sort_order: index * 10, published_sort_order: index * 10, published_question: item.draft_question, published_answer: item.draft_answer, published_is_enabled: item.is_enabled })));
-    const revisionResult = await client!.from("site_content_revisions").select("id,page_slug,action,changed_by,created_at").eq("page_slug", page).order("created_at", { ascending: false }).limit(20);
-    if (revisionResult.data) setRevisions((rows) => [...revisionResult.data, ...rows.filter((row) => row.page_slug !== page)]);
-    flash("Published. Visitors now receive this version.");
+    if (!beginAction()) return;
+    try {
+      const saved = await saveDraft(true, true);
+      if (!saved) return;
+      const client = getSupabaseBrowserClient();
+      if (!client) { setError("The publishing service is unavailable. Your draft remains saved."); return; }
+      const { error: publishError } = await client.rpc("publish_site_page", { p_page_slug: page });
+      if (publishError) { setError("The draft is saved, but could not be published. Try again or contact support."); return; }
+      const publishedAt = new Date().toISOString();
+      setContent((rows) => rows.map((item) => item.page_slug === page ? {
+        ...item,
+        value: item.draft_value ?? "",
+        published_value: item.draft_value ?? "",
+        published_is_enabled: item.is_enabled,
+        published_at: publishedAt,
+      } : item));
+      if (page === "faq") setFaq((rows) => rows.map((item, index) => ({ ...item, sort_order: index * 10, draft_sort_order: index * 10, published_sort_order: index * 10, published_question: item.draft_question, published_answer: item.draft_answer, published_is_enabled: item.is_enabled })));
+      try {
+        const revisionResult = await client.from("site_content_revisions").select("id,page_slug,action,changed_by,created_at").eq("page_slug", page).order("created_at", { ascending: false }).limit(20);
+        if (revisionResult.data) setRevisions((rows) => [...revisionResult.data, ...rows.filter((row) => row.page_slug !== page)]);
+        flash(revisionResult.error ? "Published. Version history could not be refreshed; reload it later." : "Published. Visitors now receive this version.");
+      } catch { flash("Published. Version history could not be refreshed; reload it later."); }
+    } catch {
+      setError("Publishing could not be confirmed. Refresh the editor to verify the current version before retrying.");
+    } finally { finishAction(); }
   }
 
   async function discard() {
     if (!hasDraftChanges || !window.confirm("Discard the unpublished changes for this page?")) return;
-    setBusy(true);
-    const client = getSupabaseBrowserClient();
-    const { error: discardError } = await client!.rpc("discard_site_page_drafts", { p_page_slug: page });
-    setBusy(false);
-    if (discardError) return setError(discardError.message);
-    setContent((rows) => rows.map((item) => item.page_slug === page ? { ...item, draft_value: item.published_value ?? item.value, is_enabled: item.published_is_enabled } : item));
-    if (page === "faq") setFaq((rows) => rows.map((item) => ({ ...item, draft_question: item.published_question, draft_answer: item.published_answer, draft_sort_order: item.published_sort_order, is_enabled: item.published_is_enabled })).sort((a, b) => a.published_sort_order - b.published_sort_order));
-    flash("Unpublished changes discarded.");
+    if (!beginAction()) return;
+    try {
+      const client = getSupabaseBrowserClient();
+      if (!client) { setError("The content service is unavailable. Try again when online."); return; }
+      const { error: discardError } = await client.rpc("discard_site_page_drafts", { p_page_slug: page });
+      if (discardError) { setError("Unpublished changes could not be discarded. Refresh and try again."); return; }
+      setContent((rows) => rows.map((item) => item.page_slug === page ? { ...item, draft_value: item.published_value ?? item.value, is_enabled: item.published_is_enabled } : item));
+      if (page === "faq") setFaq((rows) => rows.map((item) => ({ ...item, draft_question: item.published_question, draft_answer: item.published_answer, draft_sort_order: item.published_sort_order, is_enabled: item.published_is_enabled })).sort((a, b) => a.published_sort_order - b.published_sort_order));
+      flash("Unpublished changes discarded.");
+    } catch { setError("Unpublished changes could not be discarded because the connection was interrupted."); }
+    finally { finishAction(); }
   }
 
   // Restores a historical snapshot into draft state so it can be reviewed first.
   async function restoreRevision(id: string) {
     if (!window.confirm("Restore this published version into the draft? You can preview it before publishing.")) return;
-    setBusy(true);
-    const client = getSupabaseBrowserClient();
-    const { error: restoreError } = await client!.rpc("restore_site_revision", { p_revision_id: id });
-    const [contentResult, faqResult] = await Promise.all([
-      client!.from("site_content").select("*").eq("page_slug", page).order("sort_order"),
-      page === "faq" ? client!.from("site_faq_items").select("*").order("draft_sort_order") : Promise.resolve({ data: null, error: null }),
-    ]);
-    setBusy(false);
-    if (restoreError) return setError(restoreError.message);
-    if (contentResult.data) setContent((rows) => [...rows.filter((item) => item.page_slug !== page), ...(contentResult.data as EditableContent[])]);
-    if (faqResult.data) setFaq(faqResult.data as EditableFaq[]);
-    flash("Previous version restored to draft. Review and publish when ready.");
+    if (!beginAction()) return;
+    try {
+      const client = getSupabaseBrowserClient();
+      if (!client) { setError("The content service is unavailable. Try again when online."); return; }
+      const { error: restoreError } = await client.rpc("restore_site_revision", { p_revision_id: id });
+      if (restoreError) { setError("The previous version could not be restored. Refresh and try again."); return; }
+      const [contentResult, faqResult] = await Promise.all([
+        client.from("site_content").select("*").eq("page_slug", page).order("sort_order"),
+        page === "faq" ? client.from("site_faq_items").select("*").order("draft_sort_order") : Promise.resolve({ data: null, error: null }),
+      ]);
+      if (contentResult.error || faqResult.error) { setError("The revision was restored, but the editor could not reload it. Refresh this page to verify the draft."); return; }
+      if (contentResult.data) setContent((rows) => [...rows.filter((item) => item.page_slug !== page), ...(contentResult.data as EditableContent[])]);
+      if (faqResult.data) setFaq(faqResult.data as EditableFaq[]);
+      flash("Previous version restored to draft. Review and publish when ready.");
+    } catch { setError("The revision could not be restored because the connection was interrupted."); }
+    finally { finishAction(); }
   }
 
   // ======================================================
@@ -277,34 +307,39 @@ export function ContentEditor({
     if (!file) return;
     const allowed = ["image/jpeg", "image/png", "image/webp", "image/avif"];
     if (!allowed.includes(file.type) || file.size > 5 * 1024 * 1024) return setError("Use a JPG, PNG, WebP, or AVIF image no larger than 5 MB.");
-    setBusy(true);
-    setError("");
+    if (!beginAction()) return;
     const client = getSupabaseBrowserClient();
+    if (!client) { finishAction(); return setError("The media service is unavailable. Try again when online."); }
     const extension = file.name.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
     const path = `${new Date().toISOString().slice(0, 10)}/${crypto.randomUUID()}.${extension}`;
-    const upload = await client!.storage.from("site-media").upload(path, file, { cacheControl: "31536000", contentType: file.type, upsert: false });
-    if (upload.error) { setBusy(false); return setError(upload.error.message); }
-    const { data: publicData } = client!.storage.from("site-media").getPublicUrl(path);
-    const row = await client!.from("media_assets").insert({ storage_path: path, public_url: publicData.publicUrl, alt_text: uploadAlt.trim(), mime_type: file.type, size_bytes: file.size, uploaded_by: currentUserId }).select().single();
-    setBusy(false);
-    if (row.error) return setError(row.error.message);
-    setMedia((items) => [row.data as MediaAsset, ...items]);
-    setUploadAlt("");
-    flash("Image uploaded and ready to use.");
+    try {
+      const upload = await client.storage.from("site-media").upload(path, file, { cacheControl: "31536000", contentType: file.type, upsert: false });
+      if (upload.error) { setError("Image upload failed. Check the file and connection, then try again."); return; }
+      const { data: publicData } = client.storage.from("site-media").getPublicUrl(path);
+      const row = await client.from("media_assets").insert({ storage_path: path, public_url: publicData.publicUrl, alt_text: uploadAlt.trim(), mime_type: file.type, size_bytes: file.size, uploaded_by: currentUserId }).select().single();
+      if (row.error) { setError("The image uploaded, but its library details could not be saved. Refresh Media before retrying."); return; }
+      setMedia((items) => [row.data as MediaAsset, ...items]);
+      setUploadAlt("");
+      flash("Image uploaded and ready to use.");
+    } catch { setError("Image upload could not be confirmed. Refresh Media before retrying to avoid duplicate files."); }
+    finally { finishAction(); }
   }
 
   async function deleteMedia(asset: MediaAsset) {
     const used = content.some((item) => item.draft_value === asset.public_url || item.published_value === asset.public_url);
     if (used) return setError("This image is in use. Replace it in the content editor before deleting it.");
     if (!window.confirm("Delete this unused image? This cannot be undone.")) return;
-    setBusy(true);
+    if (!beginAction()) return;
     const client = getSupabaseBrowserClient();
-    const storageResult = await client!.storage.from("site-media").remove([asset.storage_path]);
-    const metadataResult = storageResult.error ? null : await client!.from("media_assets").delete().eq("id", asset.id);
-    setBusy(false);
-    if (storageResult.error || metadataResult?.error) return setError(storageResult.error?.message ?? metadataResult?.error?.message ?? "Image could not be deleted.");
-    setMedia((items) => items.filter((item) => item.id !== asset.id));
-    flash("Unused image deleted.");
+    if (!client) { finishAction(); return setError("The media service is unavailable. Try again when online."); }
+    try {
+      const storageResult = await client.storage.from("site-media").remove([asset.storage_path]);
+      const metadataResult = storageResult.error ? null : await client.from("media_assets").delete().eq("id", asset.id);
+      if (storageResult.error || metadataResult?.error) return setError("Image deletion was incomplete. Refresh Media before retrying.");
+      setMedia((items) => items.filter((item) => item.id !== asset.id));
+      flash("Unused image deleted.");
+    } catch { setError("Image deletion could not be confirmed. Refresh Media before retrying."); }
+    finally { finishAction(); }
   }
 
   if (mode === "media") return <MediaManager media={media} uploadAlt={uploadAlt} setUploadAlt={setUploadAlt} uploadImage={uploadImage} deleteMedia={deleteMedia} busy={busy} notice={notice} error={error} />;
@@ -312,7 +347,7 @@ export function ContentEditor({
   return <section className="content-editor-shell">
     {mode === "content" && <nav className="content-page-nav" aria-label="Website pages">
       <p>Website pages</p>
-      {pages.map(([slug, label]) => <button key={slug} className={page === slug ? "active" : ""} onClick={() => { setPage(slug); setShowPreview(false); }}>{label}</button>)}
+      {pages.map(([slug, label]) => <button key={slug} className={page === slug ? "active" : ""} onClick={() => { setPage(slug); setShowPreview(false); }} disabled={busy}>{label}</button>)}
     </nav>}
 
     <div className="content-editor-workspace">

@@ -2,7 +2,7 @@
 
 Start here, then read the relevant section of [КАРТА_ПРОЕКТА.md](КАРТА_ПРОЕКТА.md) and the actual source. Contributor safety rules: [AGENTS.md](AGENTS.md).
 
-Verified against GitHub's read-only `timeweb-static` commit `7aa63cef1d3075818023e251cfe37d97e0167e56` on 2026-12-18. This describes repository code, not proof of the current deployment, DNS, Auth settings or applied database schema. The site redesign findings and staged changes are tracked in [SITE-REDESIGN-AUDIT.md](docs/SITE-REDESIGN-AUDIT.md).
+Verified against GitHub's read-only `timeweb-static` commit `7aa63cef1d3075818023e251cfe37d97e0167e56` on 2026-12-18. This describes repository code, not proof of the current deployment, DNS, Auth settings or applied database schema. The recovered redesign findings and local verification are tracked in [SITE-REDESIGN-AUDIT.md](docs/SITE-REDESIGN-AUDIT.md) and its current [recovery handoff](docs/SITE-REDESIGN-HANDOFF.md).
 
 ## Architecture at a glance
 
@@ -108,4 +108,4 @@ For the Tatnet release set NEXT_PUBLIC_LEGAL_EFFECTIVE_DATE to the Moscow public
 [Form notices and draft photo consent](src/components/data-notice.tsx) · 14 December 2026
 ## Current local redesign stage
 
-See [SITE-REDESIGN-AUDIT.md](docs/SITE-REDESIGN-AUDIT.md) for the observed baseline, screenshots and known limits. The published question library is unchanged; editor changes are protected overlays requiring the new database migration. Public meetup reads do not enable signup or bookings. Public FAQ and SEO remain build-time/static and need separate integration work.
+See [SITE-REDESIGN-AUDIT.md](docs/SITE-REDESIGN-AUDIT.md) for the observed baseline and [SITE-REDESIGN-HANDOFF.md](docs/SITE-REDESIGN-HANDOFF.md) for the recovered branch, preview, screenshots, verified checks and staging blockers. The published question library is unchanged; editor changes are protected overlays requiring the new database migration. Public meetup reads do not enable signup or bookings. Public FAQ and SEO remain build-time/static and need separate integration work.

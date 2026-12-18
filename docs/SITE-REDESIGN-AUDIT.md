@@ -16,11 +16,11 @@ Inspected on 2026-12-18 in local branch `codex/site-design-refresh`, based on th
 
 Question overrides preserve source IDs, ordering, category and level. Published overrides are public-readable; drafts are admin-only; writes require the existing admin predicate. SQL regression tests exercise draft privacy, publication and non-admin denial in an isolated database. No live schema or records were modified. `20261218090000_question_editor_overrides.sql` must be applied and verified in a review/staging database before testing real admin persistence. `supabase/tatnet/install.sql` is for an empty project only.
 
-The public preview is a real Tatnet-configured static build with registration/booking protection enabled and legal effective date `2026-12-16`. The ignored local `.env.local` is not tracked. No credentials were added to source.
+The original audit preview ran on port 3001. The recovered review worktree now runs the same production-mode Tatnet-configured static build on port 3002 with registration/booking protection enabled and legal effective date `2026-12-16`; current instructions and final verification are in [SITE-DESIGN-REFRESH-HANDOFF.md](SITE-DESIGN-REFRESH-HANDOFF.md). The ignored local `.env.local` is not tracked. No credentials were added to source.
 
 ## Preview and evidence
 
-The local preview is `http://127.0.0.1:3001`. Desktop and 390px mobile Chromium screenshots, including Russian contact/legal pages, are saved outside the repository in `D:\gsc-project\tmp\site-audit-after`; baseline screenshots are in `D:\gsc-project\tmp\site-audit-before`. Admin screenshots/tests use synthetic browser fixtures, not a real administrator account.
+The current review preview is `http://127.0.0.1:3002`; the older baseline preview on port 3001 was left untouched. Desktop and mobile Chromium screenshots, including Russian contact/legal pages, are saved outside temporary folders in `D:\gsc-project\review-artifacts\site-design-refresh\after`; baselines are in `D:\gsc-project\review-artifacts\site-design-refresh\before`. Admin screenshots/tests use synthetic browser fixtures, not a real administrator account. See [SITE-DESIGN-REFRESH-HANDOFF.md](SITE-DESIGN-REFRESH-HANDOFF.md) for the staging blocker and check details.
 
 ## Remaining verification
 

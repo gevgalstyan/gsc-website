@@ -14,10 +14,11 @@ export default async function ContactPage() {
   const content = await getPublicContent();
   return (
     <PublicPageShell
-      eyebrow="Contact"
+      eyebrow={<ContactText ru="Контакты" en="Contact" />}
       title={<ContactText ru="Связаться с клубом" en={content["contact.hero.title"] || "Contact the club"} />}
       intro={<ContactText ru="Вопросы о встречах, аккаунте и персональных данных можно отправить по электронной почте." en={content["contact.intro"] || "Email us about meetups, your account or personal data."} />}
-      breadcrumbLabel="Contact"
+      breadcrumbLabel={<ContactText ru="Контакты" en="Contact" />}
+      breadcrumbSchemaLabel="Contact"
       breadcrumbPath="/contact"
     >
       <ContactPanel />
@@ -32,7 +33,7 @@ export default async function ContactPage() {
           {content["settings.contact_email"] && <div><MessageCircle /><span><strong>Email</strong><a href={`mailto:${content["settings.contact_email"]}`}>{content["settings.contact_email"]}</a></span></div>}
         </div>
       </section>
-      <section className="section public-section public-note-panel"><span className="eyebrow">A clear local answer</span><h2>{content["contact.local_heading"] || "Looking for an English club in Sergiev Posad?"}</h2><p>Galstyan’s Speaking Club is a local conversation community for people who want to practice English through real communication and meetups.</p></section>
+      <section className="section public-section public-note-panel"><span className="eyebrow"><ContactText ru="Местный клуб" en="A clear local answer" /></span><h2><ContactText ru="Ищете разговорный клуб английского в Сергиевом Посаде?" en={content["contact.local_heading"] || "Looking for an English club in Sergiev Posad?"} /></h2><p><ContactText ru="Galstyan’s Speaking Club — местное сообщество для практики английского языка, встреч и живого общения." en="Galstyan’s Speaking Club is a local conversation community for people who want to practice English through real communication and meetups." /></p></section>
     </PublicPageShell>
   );
 }

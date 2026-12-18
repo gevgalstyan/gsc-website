@@ -46,6 +46,24 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 @media(max-width:768px){.footer-bottom{grid-template-columns:1fr;justify-items:center}.legal-links{width:100%;max-width:560px;justify-content:center}.legal-links a{min-height:38px;padding:0 10px}.social-links{margin-top:4px}.breadcrumbs{margin-bottom:22px}.header-actions{gap:8px}}
 @media(max-width:390px){.theme-toggle,.notification-trigger,.menu-button{width:42px;height:42px}.legal-links{gap:4px;padding:6px}.legal-links a{min-height:36px;padding:0 8px;font-size:8px}}
 
+/* Keep common mobile controls usable even at the narrowest supported widths. */
+.theme-toggle,.notification-trigger,.menu-button{min-width:44px;min-height:44px}
+.language-switch{min-height:44px}
+.desktop-nav a{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.mobile-drawer nav a{min-height:44px}
+.legal-links a{min-height:44px}
+.legal-toc a{min-height:44px;display:flex;align-items:center}
+.text-link{min-height:44px;display:inline-flex;align-items:center}
+.breadcrumbs a{min-width:44px;min-height:44px;display:inline-flex;align-items:center}
+.meetup-note a,.support-email{min-height:44px;display:inline-flex;align-items:center}
+.dashboard-language select,.dashboard-links a,.dashboard-links button,.dashboard-state-actions a{min-height:44px}
+.dashboard-language select{height:44px}
+.dashboard-links a,.dashboard-links button,.dashboard-state-actions a{min-width:44px}
+.dashboard-links a,.dashboard-links button,.dashboard-state-actions a{display:inline-flex;align-items:center}
+.data-notice a{min-height:44px;display:inline-flex;align-items:center}
+.dashboard-navigation-brand,.admin-header-actions>button,.admin-header-actions summary{min-height:44px}
+@media(max-width:390px){.theme-toggle,.notification-trigger,.menu-button{width:44px;height:44px}.legal-links a{min-height:44px;font-size:8px}}
+
 /* Surface hierarchy: 0 is the page, 1 is a card, 2 is elevated/interactive, 3 is selected. */
 :root{--surface-card:var(--surface-1);--surface-elevated:#fffaf3;--control-bg:#fffaf3;--control-bg-hover:#f0e9df;--control-bg-active:var(--control-selected);--control-border:var(--border);--control-border-strong:var(--border-strong);--control-text:var(--foreground);--control-icon:var(--icon-primary);--control-shadow:0 2px 0 rgba(51,43,32,.11),0 7px 16px rgba(51,43,32,.06);--card-shadow:0 10px 28px rgba(38,31,22,.075)}
 html[data-theme="dark"]{--surface-card:var(--surface-1);--surface-elevated:#202b37;--control-bg:#202b37;--control-bg-hover:#293746;--control-bg-active:var(--control-selected);--control-border:var(--border);--control-border-strong:#667689;--control-text:var(--foreground);--control-icon:var(--icon-primary);--control-shadow:0 2px 0 rgba(0,0,0,.5),0 9px 20px rgba(0,0,0,.2);--card-shadow:0 14px 34px rgba(0,0,0,.25)}
@@ -80,8 +98,8 @@ html[data-theme="dark"]{--accent-text:#ffad8c;--accent-foreground:#121923;--butt
 .button-primary:hover{background:var(--button-background);filter:brightness(.94)}
 .public-actions .button-outline-dark,.loyalty-actions .button-outline-dark,.button-outline-dark,.button-outline,.button-quiet{background:var(--surface-1);border-color:var(--control-border-strong);color:var(--foreground)}
 :where(input,select,textarea),.theme-toggle,.language-switch,.faq-search,.faq-category-tabs button,.faq-answer-links a{border-color:var(--control-border-strong)}
-.language-switch{flex:none;min-height:40px;padding:0 10px;border:1px solid var(--control-border-strong);border-radius:999px;background:var(--surface-1);color:var(--foreground);font-size:11px;font-weight:750;white-space:nowrap}
-.public-contact-details>div>span{display:grid;gap:8px;min-width:0}.public-contact-details a{text-decoration:underline;text-underline-offset:4px;color:var(--accent-text);line-height:1.5}
+.language-switch{flex:none;min-height:44px;padding:0 10px;border:1px solid var(--control-border-strong);border-radius:999px;background:var(--surface-1);color:var(--foreground);font-size:11px;font-weight:750;white-space:nowrap}
+.public-contact-details>div>span{display:grid;gap:8px;min-width:0}.public-contact-details a{text-decoration:underline;text-underline-offset:4px;color:var(--accent-text);line-height:1.5;min-height:44px;display:inline-flex;align-items:center}
 .faq-list article>button small{font-size:11px;letter-spacing:.08em}.faq-category-tabs{flex-wrap:wrap;overflow:visible}.faq-category-tabs button{min-height:44px;white-space:normal;line-height:1.4;padding:9px 14px;font-size:12px}.faq-answer-links a{min-height:44px;line-height:1.4}.faq-search:focus-within{outline:2px solid var(--focus-ring);outline-offset:3px}
 .faq-list article>button{scroll-margin-top:100px}.faq-list article{scroll-margin-top:100px}.faq-search input{font-size:16px}.faq-result-count{max-width:980px;margin:0 auto 18px;color:var(--foreground-secondary);font-size:14px}
 .legal-main{max-width:1100px;padding:clamp(30px,5vw,64px) clamp(18px,5vw,56px);margin:0 auto;min-height:70svh;overflow-wrap:anywhere}.legal-main h1{font-size:clamp(36px,6vw,64px);margin:18px 0}.legal-main article{max-width:76ch;font-size:16px;line-height:1.75}.legal-main article h2{font-size:clamp(23px,3vw,30px);line-height:1.3;letter-spacing:-.025em;margin:34px 0 12px;color:var(--foreground)}.legal-main article p{margin:0 0 16px}.legal-main article ul{padding-left:24px}.legal-main article a{text-decoration:underline;text-underline-offset:4px}.legal-main article section{scroll-margin-top:100px}
