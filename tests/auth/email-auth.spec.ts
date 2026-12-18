@@ -136,9 +136,18 @@ test("all static exports load with browser hydration and local assets", async ({
   for (const route of Object.keys(manifest.routes)) {
     if (route === "/_global-error") continue;
     const target = route === "/" || route.includes(".") ? route : route + "/";
-    const response = await page.goto(target, { waitUntil: "networkidle" });
+    // Auth/session work may keep the browser busy after HTML loads. Text exports
+    // such as robots.txt can trigger downloads. Protected shells redirect guests
+    // in the browser. Request both directly to test the exported resource itself.
+    const requestOnly = route.includes(".") || ["/account", "/admin", "/onboarding"].includes(route);
+    const response = requestOnly
+      ? await page.request.get(target)
+      : await page.goto(target, { waitUntil: "load" });
     expect(response?.status(), route).toBe(200);
-    if (!route.includes(".")) expect(await page.locator("body").innerText(), route).not.toBe("");
+    if (!route.includes(".")) {
+      const body = requestOnly ? await response?.text() : await page.locator("body").innerText();
+      expect(body, route).not.toBe("");
+    }
   }
 });
 test("a broken CAPTCHA widget fails closed with a friendly message", async ({ page }) => {
@@ -167,7 +176,7 @@ test("verified members retain their dashboard and can save only requested profil
   await page.route(`${backend}/rest/v1/profiles**`, async (route) => {
     if (route.request().method() === "PATCH") {
       updates++; const fields = route.request().postDataJSON();
-      expect(fields.first_name).toBe("Updated"); expect(fields.surname).toBe("Test"); expect(fields.age).toBe(20);
+      expect(fields.first_name).toBe("Updated"); expect(fields.surname).toBe("Test"); expect(fields.age).toBeUndefined();
       expect(fields.email).toBeUndefined(); expect(fields.role).toBeUndefined();
       await route.fulfill({ json: { id: user.id } });
     } else await route.fulfill({ json: profile });

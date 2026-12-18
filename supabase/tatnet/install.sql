@@ -198,6 +198,17 @@ create table "public"."question_favorites" (
   "favorite_updated_at" timestamp with time zone default now() not null
 );
 
+create table "public"."question_overrides" (
+  "question_id" text not null,
+  "english_text" text not null,
+  "russian_text" text not null,
+  "published_english_text" text,
+  "published_russian_text" text,
+  "is_published" boolean default false not null,
+  "updated_by" uuid,
+  "updated_at" timestamp with time zone default now() not null
+);
+
 create table "public"."question_progress" (
   "user_id" uuid default auth.uid() not null,
   "question_id" text not null,
@@ -471,6 +482,16 @@ alter table "public"."question_favorites" add constraint "question_favorites_pke
 
 alter table "public"."question_favorites" add constraint "question_favorites_question_id_length" CHECK (((char_length(question_id) >= 1) AND (char_length(question_id) <= 100)));
 
+alter table "public"."question_overrides" add constraint "question_overrides_english_length" CHECK (((char_length(btrim(english_text)) >= 3) AND (char_length(btrim(english_text)) <= 1000)));
+
+alter table "public"."question_overrides" add constraint "question_overrides_id_length" CHECK (((char_length(btrim(question_id)) >= 1) AND (char_length(btrim(question_id)) <= 120)));
+
+alter table "public"."question_overrides" add constraint "question_overrides_pkey" PRIMARY KEY (question_id);
+
+alter table "public"."question_overrides" add constraint "question_overrides_published_pair" CHECK ((((published_english_text IS NULL) AND (published_russian_text IS NULL)) OR (((char_length(btrim(published_english_text)) >= 3) AND (char_length(btrim(published_english_text)) <= 1000)) AND ((char_length(btrim(published_russian_text)) >= 3) AND (char_length(btrim(published_russian_text)) <= 1200)))));
+
+alter table "public"."question_overrides" add constraint "question_overrides_russian_length" CHECK (((char_length(btrim(russian_text)) >= 3) AND (char_length(btrim(russian_text)) <= 1200)));
+
 alter table "public"."question_progress" add constraint "question_progress_pkey" PRIMARY KEY (user_id, question_id);
 
 alter table "public"."question_progress" add constraint "question_progress_question_id_length" CHECK (((char_length(question_id) >= 1) AND (char_length(question_id) <= 100)));
@@ -576,6 +597,8 @@ alter table "public"."profiles" add constraint "profiles_id_fkey" FOREIGN KEY (i
 alter table "public"."question_deck_state" add constraint "question_deck_state_user_id_fkey" FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE;
 
 alter table "public"."question_favorites" add constraint "question_favorites_user_id_fkey" FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE;
+
+alter table "public"."question_overrides" add constraint "question_overrides_updated_by_fkey" FOREIGN KEY (updated_by) REFERENCES auth.users(id) ON DELETE SET NULL;
 
 alter table "public"."question_progress" add constraint "question_progress_user_id_fkey" FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE;
 
@@ -1051,6 +1074,18 @@ begin
 end;
 $function$;
 
+CREATE OR REPLACE FUNCTION app_private.set_question_override_updated_at()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SET search_path TO ''
+AS $function$
+begin
+  new.updated_at := pg_catalog.now();
+  new.updated_by := auth.uid();
+  return new;
+end;
+$function$;
+
 CREATE OR REPLACE FUNCTION app_private.set_updated_at()
  RETURNS trigger
  LANGUAGE plpgsql
@@ -1432,6 +1467,8 @@ CREATE INDEX notifications_user_created_idx ON public.notifications USING btree 
 
 CREATE INDEX question_favorites_active_user_idx ON public.question_favorites USING btree (user_id, favorite_updated_at DESC) WHERE is_favorite;
 
+CREATE INDEX question_overrides_published_idx ON public.question_overrides USING btree (is_published, question_id);
+
 CREATE INDEX question_progress_user_last_viewed_idx ON public.question_progress USING btree (user_id, last_viewed_at DESC);
 
 CREATE INDEX site_content_page_order_idx ON public.site_content USING btree (page_slug, section_slug, sort_order, key);
@@ -1489,6 +1526,8 @@ alter table "public"."profiles" enable row level security;
 alter table "public"."question_deck_state" enable row level security;
 
 alter table "public"."question_favorites" enable row level security;
+
+alter table "public"."question_overrides" enable row level security;
 
 alter table "public"."question_progress" enable row level security;
 
@@ -1591,6 +1630,12 @@ create policy "question_favorites_read_member_or_admin" on "public"."question_fa
 create policy "question_favorites_update_own" on "public"."question_favorites" as PERMISSIVE for UPDATE to "authenticated" using (((( SELECT auth.uid() AS uid) IS NOT NULL) AND (user_id = ( SELECT auth.uid() AS uid)))) with check (((( SELECT auth.uid() AS uid) IS NOT NULL) AND (user_id = ( SELECT auth.uid() AS uid))));
 
 create policy "verified_member_required" on "public"."question_favorites" as RESTRICTIVE for ALL to "authenticated" using (( SELECT app_private.is_verified_member() AS is_verified_member)) with check (( SELECT app_private.is_verified_member() AS is_verified_member));
+
+create policy "question_overrides_admin_read" on "public"."question_overrides" as PERMISSIVE for SELECT to "authenticated" using (( SELECT app_private.is_admin() AS is_admin));
+
+create policy "question_overrides_admin_write" on "public"."question_overrides" as PERMISSIVE for ALL to "authenticated" using (( SELECT app_private.is_admin() AS is_admin)) with check (( SELECT app_private.is_admin() AS is_admin));
+
+create policy "question_overrides_public_read" on "public"."question_overrides" as PERMISSIVE for SELECT to "anon","authenticated" using ((is_published = true));
 
 create policy "question_progress_delete_own" on "public"."question_progress" as PERMISSIVE for DELETE to "authenticated" using (((( SELECT auth.uid() AS uid) IS NOT NULL) AND (user_id = ( SELECT auth.uid() AS uid))));
 
@@ -1716,6 +1761,8 @@ CREATE TRIGGER question_favorites_broadcast_change AFTER INSERT OR DELETE OR UPD
 
 CREATE TRIGGER question_favorites_keep_latest_toggle BEFORE UPDATE ON public.question_favorites FOR EACH ROW EXECUTE FUNCTION app_private.keep_latest_question_favorite_toggle();
 
+CREATE TRIGGER question_overrides_updated_at BEFORE INSERT OR UPDATE ON public.question_overrides FOR EACH ROW EXECUTE FUNCTION app_private.set_question_override_updated_at();
+
 CREATE TRIGGER question_progress_broadcast_change AFTER INSERT OR DELETE OR UPDATE ON public.question_progress FOR EACH ROW EXECUTE FUNCTION app_private.broadcast_question_state_change();
 
 CREATE TRIGGER question_progress_keep_latest_view BEFORE UPDATE ON public.question_progress FOR EACH ROW EXECUTE FUNCTION app_private.keep_latest_question_progress_view();
@@ -1774,7 +1821,7 @@ grant select on public.profiles,public.user_roles,public.meetup_bookings,public.
 grant update(display_name,avatar_path,telegram_username,english_level,onboarding_completed,
  first_name,surname,age,nationality,gender) on public.profiles to authenticated;
 -- Roles are assigned ONLY by the owner-run bootstrap; no client role mutations.
-grant select on public.meetups,public.managed_questions to anon,authenticated;
+grant select on public.meetups,public.managed_questions,public.question_overrides to anon,authenticated;
 grant insert(title,description,starts_at,ends_at,timezone,location_name,address,capacity,
  price_minor,currency,status,is_public,booking_opens_at,booking_closes_at,category,image_url),
  update(title,description,starts_at,ends_at,timezone,location_name,address,capacity,
@@ -1784,6 +1831,7 @@ grant insert(meetup_id),update(status) on public.meetup_bookings to authenticate
 grant insert,update,delete on public.attendance,public.special_rewards,public.managed_questions to authenticated;
 grant select,insert,update,delete on public.attendance_admin_notes,public.special_reward_admin_notes to authenticated;
 grant insert,update,delete on public.question_progress,public.question_favorites,public.question_deck_state to authenticated;
+grant insert,update on public.question_overrides to authenticated;
 grant update(read_at) on public.notifications to authenticated;
 grant select,insert,update,delete on public.site_content,public.site_faq_items,public.site_content_revisions,public.media_assets to authenticated;
 grant select on public.site_content_public,public.site_faq_public to anon,authenticated;

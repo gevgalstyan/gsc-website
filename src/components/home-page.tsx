@@ -6,14 +6,13 @@
  * It coordinates auth-aware CTAs, featured meetups, and the conversation deck.
  */
 
-import { isSiteMedia } from "@/lib/site-media";
-import { privacyProtectionEnabled } from "@/lib/privacy-protection";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, BadgeCheck, CalendarDays, Check, Clock3, Coffee, MapPin, MessageCircle, Star, Ticket, Users } from "lucide-react";
 import { useEffect, useState } from "react";
 import { AuthDialog } from "@/components/auth-dialog";
 import { AuthAwareCta } from "@/components/auth-aware-cta";
+import { PrivacyNotice } from "@/components/privacy-notice";
 import { FaqSection } from "@/components/faq-section";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
@@ -26,6 +25,7 @@ import type { Viewer } from "@/lib/viewer";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import { useBrowserViewer } from "@/hooks/use-browser-viewer";
 import { fetchUpcomingPublishedMeetups } from "@/lib/meetup-data";
+import { privacyProtectionEnabled } from "@/lib/privacy-protection";
 import styles from "./home-page.module.css";
 
 function meetupDate(meetup: PublishedMeetup) {
@@ -42,6 +42,7 @@ function meetupPrice(meetup: PublishedMeetup) {
 
 function bookingState(meetup: PublishedMeetup): { state: MeetupBookingState; label: string } {
   if (meetup.member_booking_status === "confirmed") return { state: "open", label: "Booked ✓" };
+  if (privacyProtectionEnabled) return { state: "open", label: "Booking paused" };
   const state = getMeetupBookingState(meetup);
   return { state, label: state === "closed" ? "Booking closed" : state === "not_open" ? "Booking opens soon" : state === "full" ? "Meetup full" : "Booking open" };
 }
@@ -54,7 +55,7 @@ export function HomePage({ initialAuthOpen = false, viewer, meetups = [], conten
   const [authOpen, setAuthOpen] = useState(initialAuthOpen && browserViewer.role === "loggedOut");
   const [publicMeetups, setPublicMeetups] = useState(meetups);
   const [publicContent, setPublicContent] = useState(content);
-  const [publicDataState, setPublicDataState] = useState<"loading" | "ready" | "error">(deferPublicData && !privacyProtectionEnabled ? "loading" : "ready");
+  const [publicDataState, setPublicDataState] = useState<"loading" | "ready" | "error">(deferPublicData ? "loading" : "ready");
   const [publicDataAttempt, setPublicDataAttempt] = useState(0);
 
   useEffect(() => {
@@ -66,25 +67,28 @@ export function HomePage({ initialAuthOpen = false, viewer, meetups = [], conten
   }, [browserViewer.role, browserViewer.authLoading]);
 
   useEffect(() => {
-    if (!deferPublicData || privacyProtectionEnabled) return;
+    if (!deferPublicData) return;
     const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 2800);
+    const timeout = window.setTimeout(() => controller.abort(), 5000);
     const client = getSupabaseBrowserClient();
     if (!client) { setPublicDataState("error"); return; }
+    const contentRequest = client.from("site_content_public").select("key,value,published_value").eq("is_public", true).eq("published_is_enabled", true).abortSignal(controller.signal).then((result) => result.error ? null : result);
     Promise.all([
-      fetchUpcomingPublishedMeetups(client, browserViewer.userId),
-      client.from("site_content_public").select("key,value,published_value").eq("is_public", true).eq("published_is_enabled", true),
+      fetchUpcomingPublishedMeetups(client, browserViewer.userId, controller.signal),
+      contentRequest,
     ])
       .then(([meetups, contentRows]) => {
-        if (contentRows.error) throw new Error("Public content request failed");
         setPublicMeetups(meetups as PublishedMeetup[]);
-        setPublicContent(Object.fromEntries((contentRows.data ?? []).map((item: { key: string; value: string; published_value: string | null }) => [item.key, item.published_value ?? item.value])));
+        if (contentRows) setPublicContent(Object.fromEntries((contentRows.data ?? []).map((item: { key: string; value: string; published_value: string | null }) => [item.key, item.published_value ?? item.value])));
         setPublicDataState("ready");
       })
-      .catch(() => setPublicDataState("error"))
+      .catch(() => { if (!controller.signal.aborted) setPublicDataState("error"); })
       .finally(() => window.clearTimeout(timeout));
 
-    return () => { controller.abort(); window.clearTimeout(timeout); };
+    const refreshWhenVisible = () => { if (document.visibilityState === "visible") setPublicDataAttempt((attempt) => attempt + 1); };
+    window.addEventListener("focus", refreshWhenVisible);
+    document.addEventListener("visibilitychange", refreshWhenVisible);
+    return () => { controller.abort(); window.clearTimeout(timeout); window.removeEventListener("focus", refreshWhenVisible); document.removeEventListener("visibilitychange", refreshWhenVisible); };
   }, [browserViewer.userId, deferPublicData, publicDataAttempt]);
 
   function retryPublicData() {
@@ -106,17 +110,11 @@ export function HomePage({ initialAuthOpen = false, viewer, meetups = [], conten
               <AuthAwareCta kind="join" role={browserViewer.role} className={`button button-primary${browserViewer.role === "loggedOut" ? ` ${styles.joinPulse}` : ""}`} loggedOutLabel={publicContent["home.hero.cta"] || "Join the club"} loggedOutHref={publicContent["home.hero.cta_url"] || "/?auth=register"} adminDestination="admin" onLoggedOutAuth={() => setAuthOpen(true)} />
               <Link className="button button-quiet" href="/meetups">Explore meetups <ArrowDown /></Link>
             </div>
-            <div className="hero-proof">
-              <div className="avatar-stack"><span>G</span><span>S</span><span>C</span><span>+</span></div>
-              <p><b>Local English practice</b><span>Come as you are. Leave more confident.</span></p>
-            </div>
+            <p className="hero-proof"><span>Offline meetups</span><i aria-hidden="true" /><span>Spoken English</span><i aria-hidden="true" /><span>Sergiev Posad</span></p>
           </div>
-          <div className="hero-visual">
-            <div className="hero-glow" />
-            <div className="orbit orbit-one" /><div className="orbit orbit-two" />
-            <Image src={isSiteMedia(publicContent["settings.logo"]) ? publicContent["settings.logo"] : "/gsc-logo.jpg"} alt="Galstyan’s Speaking Club logo" width={1254} height={1254} priority sizes="(max-width: 800px) 82vw, 46vw" />
-            <div className="floating-card card-location"><MapPin /><span><small>We meet in</small>Sergiev Posad</span></div>
-            <div className="floating-card card-price"><MessageCircle /><span><small>At the table</small>English first</span></div>
+          <div className="hero-visual hero-photo">
+            <Image src="/gevorg-galstyan-host.jpg" alt="Gevorg Galstyan, host of the speaking club" width={1200} height={1600} priority sizes="(max-width: 800px) 100vw, 46vw" />
+            <div className="hero-photo-caption"><span>Galstyan’s Speaking Club</span><small>Hosted by Gevorg Galstyan</small></div>
           </div>
           <div className="scroll-cue"><span>Scroll to explore</span><ArrowDown /></div>
         </section>
@@ -142,6 +140,7 @@ export function HomePage({ initialAuthOpen = false, viewer, meetups = [], conten
             <div><span className="eyebrow">Come say hello</span><h2>English conversation<br /><em>meetups.</em></h2></div>
             <p>Meetups are designed for spoken-English practice in Sergiev Posad. Only published events appear here, with the details supplied by the club.</p>
           </div>
+          {privacyProtectionEnabled && <PrivacyNotice compact />}
           {publicMeetups.length ? <div className="meetup-grid">
             {publicMeetups.slice(0, 3).map((meetup, index) => {
               const date = meetupDate(meetup);
@@ -155,7 +154,7 @@ export function HomePage({ initialAuthOpen = false, viewer, meetups = [], conten
                 <Link className="button button-card" href={`/meetups/?id=${meetup.id}`}>See meetup details <ArrowRight /></Link>
               </article>;
             })}
-          </div> : <div className="meetup-empty"><CalendarDays /><div><h3>{privacyProtectionEnabled ? "Online booking is temporarily paused." : publicDataState === "loading" ? "Loading upcoming meetups…" : publicDataState === "error" ? "Meetups are taking a moment." : "No upcoming meetup yet."}</h3><p>{privacyProtectionEnabled ? "Информация о клубе и вопросы доступны. Club information and practice questions remain available." : publicDataState === "error" ? "Couldn’t load this section. Try again, or join Telegram for announcements." : "We’ll let you know when the next one is published. Join Telegram for the first real date, venue, and booking details."}</p>{publicDataState === "error" ? <button className="text-link" type="button" onClick={retryPublicData}>Try again <ArrowRight /></button> : <a className="text-link" href={socialLinks[0].href} target="_blank" rel="noreferrer">Join the announcement channel <ArrowRight /></a>}</div></div>}
+          </div> : <div className="meetup-empty"><CalendarDays /><div><h3>{publicDataState === "loading" ? "Loading upcoming meetups…" : publicDataState === "error" ? "Meetups are taking a moment." : "No upcoming meetup yet."}</h3><p>{publicDataState === "error" ? "Published meetup details could not be loaded. Try again, or use the announcement channel." : "When a meetup is published, its date, venue, and price will appear here. Online registration and booking are currently paused."}</p>{publicDataState === "error" ? <button className="text-link" type="button" onClick={retryPublicData}>Try again <ArrowRight /></button> : <a className="text-link" href={socialLinks[0].href} target="_blank" rel="noreferrer">Join the announcement channel <ArrowRight /></a>}</div></div>}
           <p className="meetup-note"><CalendarDays /> Want to see every published event? <Link href="/meetups">Open the meetups page.</Link></p>
         </section>
 

@@ -13,13 +13,15 @@ export async function PublicPageShell({
   title,
   intro,
   breadcrumbLabel,
+  breadcrumbSchemaLabel,
   breadcrumbPath,
   children,
 }: {
-  eyebrow: string;
+  eyebrow: React.ReactNode;
   title: React.ReactNode;
   intro: React.ReactNode;
-  breadcrumbLabel: string;
+  breadcrumbLabel: React.ReactNode;
+  breadcrumbSchemaLabel?: string;
   breadcrumbPath: string;
   children: React.ReactNode;
 }) {
@@ -29,7 +31,7 @@ export async function PublicPageShell({
       <Header viewer={viewer} />
       <main className="public-page">
         <section className="public-hero section">
-          <Breadcrumbs label={breadcrumbLabel} path={breadcrumbPath} />
+          <Breadcrumbs label={breadcrumbLabel} path={breadcrumbPath} schemaLabel={breadcrumbSchemaLabel} />
           <span className="eyebrow"><i />{eyebrow}</span>
           <h1>{title}</h1>
           <p>{intro}</p>

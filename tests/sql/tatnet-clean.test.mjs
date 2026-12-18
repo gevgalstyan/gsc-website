@@ -140,6 +140,31 @@ test('anonymous public catalogs exclude drafts and private meetups without priva
  }finally{await db.close();}
 });
 
+test('question wording overrides separate private drafts from published text and deny member writes',async()=>{
+ const db=await fixture();
+ try{
+  await bootstrapAdmin(db);await user(db,member,'member@example.invalid');
+  await as(db,admin,'galstyanwork@gmail.com');
+  const prompt={id:'ice-001',english:'Original question?',russian:'Исходный вопрос?'};
+  await db.query('insert into public.question_overrides(question_id,english_text,russian_text) values($1,$2,$3)',[prompt.id,'Draft question?','Черновой вопрос?']);
+  await owner(db);await db.exec('set role anon');
+  assert.equal((await db.query('select * from public.question_overrides')).rows.length,0);
+  await reject(db.exec("insert into public.question_overrides(question_id,english_text,russian_text) values('spoof','Question?','Вопрос?')"));
+  await as(db,admin,'galstyanwork@gmail.com');
+  await db.query('update public.question_overrides set is_published=true,published_english_text=$2,published_russian_text=$3 where question_id=$1',[prompt.id,'Published question?','Опубликованный вопрос?']);
+  await db.query('update public.question_overrides set english_text=$2,russian_text=$3 where question_id=$1',[prompt.id,'Next draft question?','Следующий черновик?']);
+  await owner(db);await db.exec('set role anon');
+  assert.deepEqual((await db.query('select question_id,published_english_text,published_russian_text from public.question_overrides')).rows,[{question_id:prompt.id,published_english_text:'Published question?',published_russian_text:'Опубликованный вопрос?'}]);
+  await reject(db.exec("update public.question_overrides set published_english_text='Spoofed?'"));
+  await as(db,member);assert.equal((await db.query('select question_id from public.question_overrides')).rows.length,1);
+  assert.equal((await db.query("update public.question_overrides set is_published=false returning question_id")).rows.length,0);
+  await as(db,admin,'galstyanwork@gmail.com');
+  assert.equal((await db.query('select english_text from public.question_overrides where question_id=$1',[prompt.id])).rows[0].english_text,'Next draft question?');
+  await db.query('update public.question_overrides set is_published=false where question_id=$1',[prompt.id]);
+  await owner(db);await db.exec('set role anon');assert.equal((await db.query('select * from public.question_overrides')).rows.length,0);
+ }finally{await db.close();}
+});
+
 test('review-only photo ledger scopes writes, preserves deletion and rejects forged evidence',async()=>{
  const db=await fixture();
  try{

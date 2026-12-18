@@ -12835,2008 +12835,3208 @@
     {
       "id": "Education & Learning-0",
       "text": "What subject did you enjoy learning at school?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой школьный предмет вам нравилось изучать?"
+      }
     },
     {
       "id": "Education & Learning-1",
       "text": "Where do you like to study or practice a skill?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Где вам нравится учиться или отрабатывать какой-либо навык?"
+      }
     },
     {
       "id": "Education & Learning-2",
       "text": "What is something useful you learned recently?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что полезного вы узнали в последнее время?"
+      }
     },
     {
       "id": "Education & Learning-3",
       "text": "Who explains difficult ideas clearly to you?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Кто умеет понятно объяснить вам сложные идеи?"
+      }
     },
     {
       "id": "Education & Learning-4",
       "text": "How do you remember new words?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как вы запоминаете новые слова?"
+      }
     },
     {
       "id": "Education & Learning-5",
       "text": "Which practical skill should everyone learn?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что делает урок приятным?"
+      }
     },
     {
       "id": "Education & Learning-6",
       "text": "What makes a lesson enjoyable?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что делает урок интересным?"
+      }
     },
     {
       "id": "Education & Learning-7",
       "text": "How do you practice after learning something new?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как вы практикуетесь после того, как узнали что-то новое?"
+      }
     },
     {
       "id": "Education & Learning-8",
       "text": "Which topic would you like to understand better?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какую тему вам хотелось бы лучше понять?"
+      }
     },
     {
       "id": "Education & Learning-9",
       "text": "What helps you concentrate while learning?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что помогает вам сосредоточиться во время учёбы?"
+      }
     },
     {
       "id": "Education & Learning-10",
       "text": "How do you ask for help when you are confused?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как вы просите о помощи, если чего-то не понимаете?"
+      }
     },
     {
       "id": "Education & Learning-11",
       "text": "What can people learn from making mistakes?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Чему можно научиться на своих ошибках?"
+      }
     },
     {
       "id": "Education & Learning-12",
       "text": "Which educational video or podcast have you enjoyed?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какое образовательное видео или подкаст вам понравились?"
+      }
     },
     {
       "id": "Education & Learning-13",
       "text": "How do you know that you have learned something well?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как вы понимаете, что хорошо чему-то научились?"
+      }
     },
     {
       "id": "Education & Learning-14",
       "text": "What skill is more fun to learn with other people?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как преподавание помогает вам самому лучше понять то, чему вы учите?"
+      }
     },
     {
       "id": "Education & Learning-15",
       "text": "How does teaching something improve your own understanding?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Чем преподавание помогает вам самому лучше понять предмет?"
+      }
     },
     {
       "id": "Education & Learning-16",
       "text": "What makes feedback useful to a learner?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что делает обратную связь полезной для учащегося?"
+      }
     },
     {
       "id": "Education & Learning-17",
       "text": "How can adults stay curious after formal education ends?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Расскажите о сложном навыке, который стало легче осваивать после практики."
+      }
     },
     {
       "id": "Education & Learning-18",
       "text": "Tell us about a difficult skill that became easier with practice.",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Расскажите о сложном навыке, который стало легче осваивать благодаря практике."
+      }
     },
     {
       "id": "Education & Learning-19",
       "text": "What is the best balance between theory and practical experience?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как лучше всего сочетать теорию и практический опыт?"
+      }
     },
     {
       "id": "Education & Learning-20",
       "text": "How can learners use mistakes without becoming discouraged?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как учащимся использовать ошибки, чтобы не падать духом?"
+      }
     },
     {
       "id": "Education & Learning-21",
       "text": "What makes a group discussion educational?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что делает групповое обсуждение познавательным?"
+      }
     },
     {
       "id": "Education & Learning-22",
       "text": "How should teachers respond when students learn at different speeds?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как учителям следует реагировать на то, что ученики учатся с разной скоростью?"
+      }
     },
     {
       "id": "Education & Learning-23",
       "text": "What are the advantages of learning outside a classroom?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "В чём преимущества обучения вне классной комнаты?"
+      }
     },
     {
       "id": "Education & Learning-24",
       "text": "How can someone judge the quality of an online course?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как оценить качество онлайн-курса?"
+      }
     },
     {
       "id": "Education & Learning-25",
       "text": "What study habit works well for one person but not another?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какая учебная привычка хорошо подходит одному человеку, но не другому?"
+      }
     },
     {
       "id": "Education & Learning-26",
       "text": "How does curiosity change the experience of a difficult subject?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как любознательность меняет восприятие сложного предмета?"
+      }
     },
     {
       "id": "Education & Learning-27",
       "text": "What role should memorization play in education?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какую роль следует отводить заучиванию в образовании?"
+      }
     },
     {
       "id": "Education & Learning-28",
       "text": "How can projects make abstract knowledge more meaningful?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как проекты помогают придать абстрактным знаниям больше смысла?"
+      }
     },
     {
       "id": "Education & Learning-29",
       "text": "What helps people continue when progress is hard to notice?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что помогает продолжать заниматься, когда прогресс трудно заметить?"
+      }
     },
     {
       "id": "Education & Learning-30",
       "text": "How can schools prepare learners for jobs that do not yet exist?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как школы могут подготовить учащихся к профессиям, которых ещё не существует?"
+      }
     },
     {
       "id": "Education & Learning-31",
       "text": "What have you learned from someone much younger or older than you?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Чему вы научились у человека намного младше или старше вас?"
+      }
     },
     {
       "id": "Education & Learning-32",
       "text": "How do deadlines help or harm learning?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как сроки сдачи заданий помогают учёбе или мешают ей?"
+      }
     },
     {
       "id": "Education & Learning-33",
       "text": "Which is more motivating: visible progress or an inspiring goal?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что мотивирует сильнее: заметный прогресс или вдохновляющая цель?"
+      }
     },
     {
       "id": "Education & Learning-34",
       "text": "How can language learners create more opportunities to speak?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как изучающим языки создавать больше возможностей говорить?"
+      }
     },
     {
       "id": "Education & Learning-35",
       "text": "Should education primarily prepare people for work or for participation in society?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Должно ли образование в первую очередь готовить людей к работе или к участию в жизни общества?"
+      }
     },
     {
       "id": "Education & Learning-36",
       "text": "How can assessment measure understanding without narrowing what is taught?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как оценивание может измерять понимание, не сужая при этом содержание обучения?"
+      }
     },
     {
       "id": "Education & Learning-37",
       "text": "What knowledge should remain essential when information is instantly available?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как различия в количестве свободного времени, которым располагают люди, влияют на возможности получить образование?"
+      }
     },
     {
       "id": "Education & Learning-38",
       "text": "How does unequal access to time affect educational opportunity?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как неравный доступ к свободному времени влияет на возможности получить образование?"
+      }
     },
     {
       "id": "Education & Learning-39",
       "text": "Can personalized learning weaken the shared experience of education?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как педагогам реагировать на быстрые изменения в устоявшихся представлениях?"
+      }
     },
     {
       "id": "Education & Learning-40",
       "text": "How should educators respond when established knowledge changes quickly?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как педагогам реагировать на то, что устоявшиеся знания быстро меняются?"
+      }
     },
     {
       "id": "Education & Learning-41",
       "text": "What is the hidden curriculum that institutions teach through their rules and culture?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какую скрытую учебную программу учреждения преподают через свои правила и культуру?"
+      }
     },
     {
       "id": "Education & Learning-42",
       "text": "How can education encourage independent thought without dismissing expertise?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как образование может поощрять самостоятельное мышление, не отвергая экспертные знания?"
+      }
     },
     {
       "id": "Education & Learning-43",
       "text": "When does simplifying an idea make it accessible, and when does it make it misleading?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Когда упрощение идеи помогает сделать её доступной, а когда вводит в заблуждение?"
+      }
     },
     {
       "id": "Education & Learning-44",
       "text": "How might artificial intelligence change the meaning of academic effort?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как искусственный интеллект может изменить смысл академических усилий?"
+      }
     },
     {
       "id": "Education & Learning-45",
       "text": "What responsibilities do learners have within a learning community?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какие обязанности есть у учащихся в рамках учебного сообщества?"
+      }
     },
     {
       "id": "Education & Learning-46",
       "text": "How can schools value different forms of intelligence without lowering expectations?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как школы могут ценить разные виды интеллекта, не снижая требований?"
+      }
     },
     {
       "id": "Education & Learning-47",
       "text": "Is deep specialization compatible with understanding complex global problems?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как обществам следует признавать обучение, которое происходит вне формальных учебных заведений?"
+      }
     },
     {
       "id": "Education & Learning-48",
       "text": "How should societies recognize learning that happens outside formal institutions?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как обществам следует признавать знания, полученные вне формальных учреждений?"
+      }
     },
     {
       "id": "Education & Learning-49",
       "text": "What makes intellectual humility a strength rather than uncertainty?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Что превращает интеллектуальную скромность в достоинство, а не в неуверенность?"
+      }
     },
     {
       "id": "Education & Learning-50",
       "text": "What new word has recently helped you express an idea?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какое новое слово недавно помогло вам выразить мысль?"
+      }
     },
     {
       "id": "Education & Learning-51",
       "text": "How would you describe learning by watching?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как бы вы описали обучение через наблюдение?"
+      }
     },
     {
       "id": "Education & Learning-52",
       "text": "What makes asking for clarification useful or enjoyable?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Каково это — практиковаться вместе с другом?"
+      }
     },
     {
       "id": "Education & Learning-53",
       "text": "How can someone experience practicing with a friend?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что хорошего в учителе, который оставляет яркое впечатление?"
+      }
     },
     {
       "id": "Education & Learning-54",
       "text": "What is one good thing about a memorable teacher?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что хорошего в учителе, которого запоминаешь?"
+      }
     },
     {
       "id": "Education & Learning-55",
       "text": "What do you enjoy about learning from mistakes?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что вам нравится в том, чтобы учиться на ошибках?"
+      }
     },
     {
       "id": "Education & Learning-56",
       "text": "How would you describe a practical workshop?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как бы вы описали практический семинар?"
+      }
     },
     {
       "id": "Education & Learning-57",
       "text": "What makes studying in a quiet place useful or enjoyable?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Каково это — обучать кого-то простому навыку?"
+      }
     },
     {
       "id": "Education & Learning-58",
       "text": "How can someone experience teaching a simple skill?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Каково это — учить кого-то простому навыку?"
+      }
     },
     {
       "id": "Education & Learning-59",
       "text": "What is one good thing about an interesting podcast?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что вам нравится в том, чтобы учиться во время путешествий?"
+      }
     },
     {
       "id": "Education & Learning-60",
       "text": "What do you enjoy about learning through travel?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что вам нравится в том, чтобы узнавать новое в путешествиях?"
+      }
     },
     {
       "id": "Education & Learning-61",
       "text": "How would you describe remembering information?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как бы вы описали процесс запоминания информации?"
+      }
     },
     {
       "id": "Education & Learning-62",
       "text": "What makes choosing what to learn useful or enjoyable?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что полезного или приятного в том, чтобы выбирать, чему учиться?"
+      }
     },
     {
       "id": "Education & Learning-63",
       "text": "How can someone experience progress in language learning?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Каково это — замечать свой прогресс в изучении языка?"
+      }
     },
     {
       "id": "Education & Learning-64",
       "text": "What is one good thing about curiosity about a new topic?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как со временем менялась обратная связь, которая мотивирует?"
+      }
     },
     {
       "id": "Education & Learning-65",
       "text": "How has feedback that motivates changed over time?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как со временем менялась роль обратной связи, которая мотивирует?"
+      }
     },
     {
       "id": "Education & Learning-66",
       "text": "What makes group learning easier or harder than it first appears?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что делает групповое обучение проще или сложнее, чем кажется на первый взгляд?"
+      }
     },
     {
       "id": "Education & Learning-67",
       "text": "How can people approach theory and practice thoughtfully?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Чему можно научиться у тех, кто учится с разной скоростью?"
+      }
     },
     {
       "id": "Education & Learning-68",
       "text": "What can people learn from learning at different speeds?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Чему можно научиться, наблюдая за людьми, которые учатся с разной скоростью?"
+      }
     },
     {
       "id": "Education & Learning-69",
       "text": "How does online courses influence everyday choices?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как онлайн-курсы влияют на повседневный выбор?"
+      }
     },
     {
       "id": "Education & Learning-70",
       "text": "How do projects with real outcomes change the learning experience?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как проекты с реальными результатами меняют учебный опыт?"
+      }
     },
     {
       "id": "Education & Learning-71",
       "text": "What helps adults protect their curiosity during busy periods?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что помогает взрослым сохранять любознательность в напряжённые периоды?"
+      }
     },
     {
       "id": "Education & Learning-72",
       "text": "How can people approach deadlines and learning thoughtfully?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как вдумчиво подходить к срокам сдачи работ и учёбе?"
+      }
     },
     {
       "id": "Education & Learning-73",
       "text": "What can people learn from memorization?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как знания, полученные от молодых людей, влияют на повседневный выбор?"
+      }
     },
     {
       "id": "Education & Learning-74",
       "text": "How does learning from younger people influence everyday choices?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как со временем изменились оценивание и понимание?"
+      }
     },
     {
       "id": "Education & Learning-75",
       "text": "How has assessment and understanding changed over time?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как со временем менялась связь между оцениванием и пониманием?"
+      }
     },
     {
       "id": "Education & Learning-76",
       "text": "What makes education beyond employment easier or harder than it first appears?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что делает образование, выходящее за рамки подготовки к работе, проще или сложнее, чем кажется на первый взгляд?"
+      }
     },
     {
       "id": "Education & Learning-77",
       "text": "How can people approach access to study time thoughtfully?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как вдумчиво подходить к вопросу о доступе ко времени для учёбы?"
+      }
     },
     {
       "id": "Education & Learning-78",
       "text": "What can people learn from personalized learning?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как общий опыт занятий в классе влияет на повседневный выбор?"
+      }
     },
     {
       "id": "Education & Learning-79",
       "text": "How does shared classroom experiences influence everyday choices?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как со временем менялся состав необходимых знаний в мире, насыщенном информацией?"
+      }
     },
     {
       "id": "Education & Learning-80",
       "text": "How has essential knowledge in an information-rich world changed over time?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что делает самостоятельное мышление и экспертные знания проще или сложнее, чем кажется на первый взгляд?"
+      }
     },
     {
       "id": "Education & Learning-81",
       "text": "What makes independent thought and expertise easier or harder than it first appears?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что делает сочетание самостоятельного мышления и экспертных знаний проще или сложнее, чем кажется на первый взгляд?"
+      }
     },
     {
       "id": "Education & Learning-82",
       "text": "How can people approach recognizing informal learning thoughtfully?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как вдумчиво подходить к признанию неформального обучения?"
+      }
     },
     {
       "id": "Education & Learning-83",
       "text": "What can people learn from artificial intelligence in education?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Чему можно научиться у искусственного интеллекта в образовании?"
+      }
     },
     {
       "id": "Education & Learning-84",
       "text": "How does different forms of intelligence influence everyday choices?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как разные виды интеллекта влияют на повседневный выбор?"
+      }
     },
     {
       "id": "Education & Learning-85",
       "text": "What tensions can arise around specialization and broad understanding?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какие противоречия возникают между специализацией и широким пониманием?"
+      }
     },
     {
       "id": "Education & Learning-86",
       "text": "How does simplifying complex ideas challenge common assumptions?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как упрощение сложных идей ставит под сомнение привычные представления?"
+      }
     },
     {
       "id": "Education & Learning-87",
       "text": "What responsibilities are connected with intellectual humility?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какие обязанности связаны с интеллектуальной скромностью?"
+      }
     },
     {
       "id": "Education & Learning-88",
       "text": "When can education and social participation create both value and difficulty?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Когда образование и участие в жизни общества могут одновременно приносить пользу и создавать трудности?"
+      }
     },
     {
       "id": "Education & Learning-89",
       "text": "How should society think about the hidden lessons of institutions in the future?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как обществу следует в будущем относиться к скрытым урокам, которые преподают учреждения?"
+      }
     },
     {
       "id": "Education & Learning-90",
       "text": "What tensions can arise around credentials and real ability?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какие противоречия могут возникнуть между дипломами и реальными способностями?"
+      }
     },
     {
       "id": "Education & Learning-91",
       "text": "How does failure as evidence of learning challenge common assumptions?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как представление о неудаче как свидетельстве обучения ставит под сомнение привычные представления?"
+      }
     },
     {
       "id": "Education & Learning-92",
       "text": "What responsibilities are connected with who defines a useful education?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какие обязанности связаны с тем, кто определяет, каким должно быть полезное образование?"
+      }
     },
     {
       "id": "Education & Learning-93",
       "text": "When can lifelong education create both value and difficulty?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Когда образование на протяжении всей жизни может приносить пользу и создавать трудности?"
+      }
     },
     {
       "id": "Education & Learning-94",
       "text": "How should society think about technology and attention in classrooms in the future?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какие противоречия возникают вокруг того, на каком языке люди могут получать знания?"
+      }
     },
     {
       "id": "Education & Learning-95",
       "text": "What tensions can arise around language access to knowledge?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какие противоречия могут возникнуть из-за языкового доступа к знаниям?"
+      }
     },
     {
       "id": "Education & Learning-96",
       "text": "How does education during rapid change challenge common assumptions?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как образование в период быстрых перемен ставит под сомнение привычные представления?"
+      }
     },
     {
       "id": "Education & Learning-97",
       "text": "What responsibilities are connected with competition between learners?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какие обязанности связаны с конкуренцией между учащимися?"
+      }
     },
     {
       "id": "Education & Learning-98",
       "text": "When can community knowledge create both value and difficulty?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как обществу следует думать о роли учителей в будущем?"
+      }
     },
     {
       "id": "Education & Learning-99",
       "text": "How should society think about the future role of teachers in the future?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как обществу следует думать о будущей роли учителей?"
+      }
     }
   ],
   "Nature & Environment": [
     {
       "id": "Nature & Environment-0",
       "text": "What natural place helps you relax?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какое место на природе помогает вам расслабиться?"
+      }
     },
     {
       "id": "Nature & Environment-1",
       "text": "Which season changes your surroundings the most?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какое время года сильнее всего меняет окружающую обстановку?"
+      }
     },
     {
       "id": "Nature & Environment-2",
       "text": "What animal do you enjoy observing?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "За каким животным вам нравится наблюдать?"
+      }
     },
     {
       "id": "Nature & Environment-3",
       "text": "How do you spend time outside in your area?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как вы проводите время на улице в своём районе?"
+      }
     },
     {
       "id": "Nature & Environment-4",
       "text": "Which natural sound do you find pleasant?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой звук природы вам приятен?"
+      }
     },
     {
       "id": "Nature & Environment-5",
       "text": "What kind of landscape would you like to see?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как дома можно сокращать количество отходов?"
+      }
     },
     {
       "id": "Nature & Environment-6",
       "text": "How can people create less waste at home?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что вам нравится в дождливой погоде?"
+      }
     },
     {
       "id": "Nature & Environment-7",
       "text": "What do you enjoy about rainy days?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что вам нравится в дождливых днях?"
+      }
     },
     {
       "id": "Nature & Environment-8",
       "text": "Which plant would you like to grow?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какое растение вы хотели бы вырастить?"
+      }
     },
     {
       "id": "Nature & Environment-9",
       "text": "How do parks improve a neighborhood?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как парки делают район лучше?"
+      }
     },
     {
       "id": "Nature & Environment-10",
       "text": "What weather makes you want to go outside?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какую многоразовую вещь легко использовать каждый день?"
+      }
     },
     {
       "id": "Nature & Environment-11",
       "text": "Which reusable item is easy to include in daily life?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какую многоразовую вещь легко включить в повседневную жизнь?"
+      }
     },
     {
       "id": "Nature & Environment-12",
       "text": "What natural feature makes a city more beautiful?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какая природная особенность делает город красивее?"
+      }
     },
     {
       "id": "Nature & Environment-13",
       "text": "How do you notice the changing seasons?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какое занятие на свежем воздухе вам хотелось бы попробовать?"
+      }
     },
     {
       "id": "Nature & Environment-14",
       "text": "What outdoor activity would you like to try?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как районам облегчить жителям сдачу отходов на переработку?"
+      }
     },
     {
       "id": "Nature & Environment-15",
       "text": "How can neighborhoods make recycling easier for residents?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как районам сделать раздельный сбор отходов удобнее для жителей?"
+      }
     },
     {
       "id": "Nature & Environment-16",
       "text": "What makes people care about a natural place?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как посетителям следует вести себя на уязвимых природных территориях?"
+      }
     },
     {
       "id": "Nature & Environment-17",
       "text": "How should visitors behave in fragile environments?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как посетителям следует вести себя в уязвимых природных средах?"
+      }
     },
     {
       "id": "Nature & Environment-18",
       "text": "What environmental change have you noticed during your lifetime?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какие изменения в окружающей среде вы заметили за свою жизнь?"
+      }
     },
     {
       "id": "Nature & Environment-19",
       "text": "How can cities provide more space for wildlife?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как города могут предоставить больше пространства дикой природе?"
+      }
     },
     {
       "id": "Nature & Environment-20",
       "text": "What makes an environmental habit last beyond initial enthusiasm?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как выбор местных продуктов сказывается на окружающей среде?"
+      }
     },
     {
       "id": "Nature & Environment-21",
       "text": "How can local food choices affect the environment?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как выбор местных продуктов может влиять на окружающую среду?"
+      }
     },
     {
       "id": "Nature & Environment-22",
       "text": "What are the benefits and challenges of living close to nature?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "В чём преимущества и трудности жизни рядом с природой?"
+      }
     },
     {
       "id": "Nature & Environment-23",
       "text": "How should communities balance tourism with protection of natural areas?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что школы могут сделать, чтобы обучение вопросам экологии было практическим?"
+      }
     },
     {
       "id": "Nature & Environment-24",
       "text": "What can schools do to make environmental learning practical?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что школы могут сделать, чтобы обучение об окружающей среде было практическим?"
+      }
     },
     {
       "id": "Nature & Environment-25",
       "text": "How do extreme weather events change everyday planning?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какую роль общественный транспорт может играть в том, чтобы город стал чище?"
+      }
     },
     {
       "id": "Nature & Environment-26",
       "text": "What role can public transport play in a cleaner city?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какую роль общественный транспорт может играть в создании более чистого города?"
+      }
     },
     {
       "id": "Nature & Environment-27",
       "text": "How can businesses reduce waste without making products less affordable?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какое улучшение в сфере охраны окружающей среды принесло бы наибольшие перемены на местном уровне?"
+      }
     },
     {
       "id": "Nature & Environment-28",
       "text": "Which environmental improvement would make the biggest difference locally?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какое улучшение окружающей среды принесло бы наибольшие перемены на местном уровне?"
+      }
     },
     {
       "id": "Nature & Environment-29",
       "text": "How do documentaries influence attitudes toward nature?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как документальные фильмы влияют на отношение к природе?"
+      }
     },
     {
       "id": "Nature & Environment-30",
       "text": "What can individuals learn from traditional ways of using resources?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Чему люди могут научиться у традиционных способов использования ресурсов?"
+      }
     },
     {
       "id": "Nature & Environment-31",
       "text": "How can apartment residents connect more closely with nature?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как жителям многоквартирных домов стать ближе к природе?"
+      }
     },
     {
       "id": "Nature & Environment-32",
       "text": "Why are some environmental problems easier to discuss than to solve?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Почему о некоторых экологических проблемах легче говорить, чем решать их?"
+      }
     },
     {
       "id": "Nature & Environment-33",
       "text": "How should a community decide which green project to fund first?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как сообществу решать, какой экологический проект финансировать первым?"
+      }
     },
     {
       "id": "Nature & Environment-34",
       "text": "What does responsible consumption look like in ordinary life?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как ответственное потребление выглядит в обычной жизни?"
+      }
     },
     {
       "id": "Nature & Environment-35",
       "text": "How should the costs of environmental transition be shared fairly?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как справедливо распределить издержки экологического перехода?"
+      }
     },
     {
       "id": "Nature & Environment-36",
       "text": "Can economic growth continue without increasing pressure on nature?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Может ли экономический рост продолжаться, не усиливая давление на природу?"
+      }
     },
     {
       "id": "Nature & Environment-37",
       "text": "When do individual environmental choices matter most, and when is systemic change necessary?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Когда личный экологический выбор особенно важен, а когда необходимы системные изменения?"
+      }
     },
     {
       "id": "Nature & Environment-38",
       "text": "How should societies value natural places that provide no immediate economic benefit?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как обществу следует ценить природные места, которые не приносят немедленной экономической выгоды?"
+      }
     },
     {
       "id": "Nature & Environment-39",
       "text": "What obligations do present generations have toward people not yet born?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как говорить об экологических проблемах так, чтобы подчеркнуть срочность действий, но не вызвать чувство беспомощности?"
+      }
     },
     {
       "id": "Nature & Environment-40",
       "text": "How can environmental communication create urgency without creating helplessness?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как экологическая коммуникация может создавать ощущение срочности, не вызывая чувства беспомощности?"
+      }
     },
     {
       "id": "Nature & Environment-41",
       "text": "Should damaged ecosystems be restored to the past or adapted for the future?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Следует ли восстанавливать повреждённые экосистемы до их прежнего состояния или приспосабливать к будущему?"
+      }
     },
     {
       "id": "Nature & Environment-42",
       "text": "How might climate adaptation change people’s relationship with home?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как адаптация к изменению климата может изменить отношение людей к дому?"
+      }
     },
     {
       "id": "Nature & Environment-43",
       "text": "What makes an environmental policy legitimate when its effects are uneven?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Что делает экологическую политику легитимной, если её последствия распределены неравномерно?"
+      }
     },
     {
       "id": "Nature & Environment-44",
       "text": "How can local knowledge and scientific expertise work together?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как местные знания и научная экспертиза могут дополнять друг друга?"
+      }
     },
     {
       "id": "Nature & Environment-45",
       "text": "When can technological solutions distract from changes in consumption?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Когда технологические решения могут отвлекать внимание от изменений в потреблении?"
+      }
     },
     {
       "id": "Nature & Environment-46",
       "text": "How should uncertainty influence decisions about environmental risk?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как неопределённость должна влиять на решения об экологических рисках?"
+      }
     },
     {
       "id": "Nature & Environment-47",
       "text": "Can nature have value independent of human needs?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Может ли природа иметь ценность независимо от человеческих потребностей?"
+      }
     },
     {
       "id": "Nature & Environment-48",
       "text": "How do ideas of convenience shape environmental behavior?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как представления об удобстве формируют поведение людей в отношении окружающей среды?"
+      }
     },
     {
       "id": "Nature & Environment-49",
       "text": "What would meaningful international cooperation on shared natural resources require?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Что необходимо для содержательного международного сотрудничества в использовании общих природных ресурсов?"
+      }
     },
     {
       "id": "Nature & Environment-50",
       "text": "What do you enjoy about a nearby park?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как бы вы описали птиц по утрам?"
+      }
     },
     {
       "id": "Nature & Environment-51",
       "text": "How would you describe birds in the morning?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как бы вы описали утреннее пение птиц?"
+      }
     },
     {
       "id": "Nature & Environment-52",
       "text": "What makes changing seasons useful or enjoyable?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Каково это — выращивать пряные травы?"
+      }
     },
     {
       "id": "Nature & Environment-53",
       "text": "How can someone experience growing herbs?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Каково это — выращивать зелень и травы?"
+      }
     },
     {
       "id": "Nature & Environment-54",
       "text": "What is one good thing about walking after rain?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что хорошего в прогулке после дождя?"
+      }
     },
     {
       "id": "Nature & Environment-55",
       "text": "Which features make a landscape memorable to you?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какие особенности пейзажа делают его для вас незабываемым?"
+      }
     },
     {
       "id": "Nature & Environment-56",
       "text": "How would you describe reducing food waste?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как бы вы описали сокращение пищевых отходов?"
+      }
     },
     {
       "id": "Nature & Environment-57",
       "text": "What makes reusing everyday items useful or enjoyable?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что полезного или приятного в повторном использовании повседневных вещей?"
+      }
     },
     {
       "id": "Nature & Environment-58",
       "text": "How can someone experience trees along city streets?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Каково это — видеть деревья вдоль городских улиц?"
+      }
     },
     {
       "id": "Nature & Environment-59",
       "text": "What is one good thing about time beside water?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что хорошего во времени, проведённом у воды?"
+      }
     },
     {
       "id": "Nature & Environment-60",
       "text": "What shapes or changes do you notice when watching clouds?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какие формы и изменения вы замечаете, наблюдая за облаками?"
+      }
     },
     {
       "id": "Nature & Environment-61",
       "text": "How would you describe protecting a local path?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как бы вы описали заботу о местной тропе?"
+      }
     },
     {
       "id": "Nature & Environment-62",
       "text": "What makes outdoor exercise useful or enjoyable?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что полезного или приятного в занятиях спортом на свежем воздухе?"
+      }
     },
     {
       "id": "Nature & Environment-63",
       "text": "How can someone experience a community garden?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Каково это — заниматься в общественном саду?"
+      }
     },
     {
       "id": "Nature & Environment-64",
       "text": "What is one good thing about natural sounds?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как со временем менялась доступность переработки отходов?"
+      }
     },
     {
       "id": "Nature & Environment-65",
       "text": "How has recycling made convenient changed over time?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как со временем менялись удобные для людей способы сдавать отходы на переработку?"
+      }
     },
     {
       "id": "Nature & Environment-66",
       "text": "What makes wildlife in cities easier or harder than it first appears?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как ответственно и вдумчиво посещать природные места?"
+      }
     },
     {
       "id": "Nature & Environment-67",
       "text": "How can people approach responsible visits to nature thoughtfully?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Чему могут научить перемены в окружающей среде рядом с вами?"
+      }
     },
     {
       "id": "Nature & Environment-68",
       "text": "What can people learn from local environmental changes?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Чему можно научиться, наблюдая за местными изменениями окружающей среды?"
+      }
     },
     {
       "id": "Nature & Environment-69",
       "text": "How can reliable public transport reshape daily routines?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как со временем менялся ассортимент сезонных местных продуктов?"
+      }
     },
     {
       "id": "Nature & Environment-70",
       "text": "How has seasonal local food changed over time?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как со временем менялась доступность сезонных местных продуктов?"
+      }
     },
     {
       "id": "Nature & Environment-71",
       "text": "What makes environmental documentaries easier or harder than it first appears?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что делает экологические документальные фильмы проще или сложнее, чем кажется на первый взгляд?"
+      }
     },
     {
       "id": "Nature & Environment-72",
       "text": "How can people approach green apartment living thoughtfully?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как вдумчиво подойти к экологичному образу жизни в многоквартирном доме?"
+      }
     },
     {
       "id": "Nature & Environment-73",
       "text": "What can people learn from community cleanups?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Чему можно научиться, участвуя в уборке общественных территорий?"
+      }
     },
     {
       "id": "Nature & Environment-74",
       "text": "How does responsible consumption influence everyday choices?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как ответственное потребление влияет на повседневный выбор?"
+      }
     },
     {
       "id": "Nature & Environment-75",
       "text": "How can the costs of environmental change be shared fairly?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что может облегчить или осложнить личные экологические действия и работу общественных систем сильнее, чем кажется на первый взгляд?"
+      }
     },
     {
       "id": "Nature & Environment-76",
       "text": "What makes individual action and public systems easier or harder than it first appears?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что делает личные действия и общественные системы проще или сложнее, чем кажется на первый взгляд?"
+      }
     },
     {
       "id": "Nature & Environment-77",
       "text": "How can people approach valuing nature beyond profit thoughtfully?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как вдумчиво подойти к признанию ценности природы, не сводимой к прибыли?"
+      }
     },
     {
       "id": "Nature & Environment-78",
       "text": "What can people learn from future generations?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Чему люди могут научиться у будущих поколений?"
+      }
     },
     {
       "id": "Nature & Environment-79",
       "text": "How does communicating environmental urgency influence everyday choices?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как разговоры о срочности экологических мер влияют на повседневный выбор?"
+      }
     },
     {
       "id": "Nature & Environment-80",
       "text": "How has restoring damaged ecosystems changed over time?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что может сделать адаптацию к изменению климата и связь с домом легче или труднее, чем кажется на первый взгляд?"
+      }
     },
     {
       "id": "Nature & Environment-81",
       "text": "What makes climate adaptation and home easier or harder than it first appears?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что делает адаптацию к изменению климата и связь с домом проще или сложнее, чем кажется на первый взгляд?"
+      }
     },
     {
       "id": "Nature & Environment-82",
       "text": "How can people approach local knowledge and science thoughtfully?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как вдумчиво сочетать местные знания и науку?"
+      }
     },
     {
       "id": "Nature & Environment-83",
       "text": "What can people learn from technology as an environmental solution?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как неопределённость в оценке экологических рисков влияет на повседневный выбор?"
+      }
     },
     {
       "id": "Nature & Environment-84",
       "text": "How does uncertainty and environmental risk influence everyday choices?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как неопределённость и экологические риски влияют на повседневный выбор?"
+      }
     },
     {
       "id": "Nature & Environment-85",
       "text": "What tensions can arise around nature’s value beyond human use?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как связь между удобством и потреблением ставит под сомнение привычные представления?"
+      }
     },
     {
       "id": "Nature & Environment-86",
       "text": "How does convenience and consumption challenge common assumptions?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как связь удобства и потребления ставит под сомнение привычные представления?"
+      }
     },
     {
       "id": "Nature & Environment-87",
       "text": "What responsibilities are connected with shared international resources?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какие обязанности возникают в связи с общими международными ресурсами?"
+      }
     },
     {
       "id": "Nature & Environment-88",
       "text": "When can green projects in lower-income areas create both value and difficulty?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Когда экологические проекты в районах с более низкими доходами могут приносить пользу и создавать трудности?"
+      }
     },
     {
       "id": "Nature & Environment-89",
       "text": "How should society think about business responsibility for waste in the future?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как обществу следует в будущем относиться к ответственности бизнеса за отходы?"
+      }
     },
     {
       "id": "Nature & Environment-90",
       "text": "What tensions can arise around environmental justice between regions?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какие противоречия могут возникать вокруг экологической справедливости между регионами?"
+      }
     },
     {
       "id": "Nature & Environment-91",
       "text": "How does protecting oceans used by many countries challenge common assumptions?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как защита океанов, которыми пользуются многие страны, ставит под сомнение привычные представления?"
+      }
     },
     {
       "id": "Nature & Environment-92",
       "text": "What responsibilities are connected with designing cities for extreme weather?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какие обязанности связаны с проектированием городов с учётом экстремальных погодных явлений?"
+      }
     },
     {
       "id": "Nature & Environment-93",
       "text": "When can renewable energy and local landscapes create both value and difficulty?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Когда возобновляемая энергетика и местные ландшафты могут приносить пользу и создавать трудности?"
+      }
     },
     {
       "id": "Nature & Environment-94",
       "text": "How should society think about repair culture in the future?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как обществу следует относиться к культуре ремонта в будущем?"
+      }
     },
     {
       "id": "Nature & Environment-95",
       "text": "What tensions can arise around measuring environmental progress?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как надежда на действия по защите окружающей среды ставит под сомнение привычные представления?"
+      }
     },
     {
       "id": "Nature & Environment-96",
       "text": "How does hope in environmental action challenge common assumptions?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как надежда на экологические действия ставит под сомнение привычные представления?"
+      }
     },
     {
       "id": "Nature & Environment-97",
       "text": "What responsibilities are connected with the rights of future communities?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какие обязанности связаны с правами будущих сообществ?"
+      }
     },
     {
       "id": "Nature & Environment-98",
       "text": "When can limits to economic growth create both value and difficulty?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Когда ограничения экономического роста могут приносить пользу и создавать трудности?"
+      }
     },
     {
       "id": "Nature & Environment-99",
       "text": "How should society think about living well with fewer resources in the future?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как обществу следует в будущем подходить к достойной жизни при меньшем количестве ресурсов?"
+      }
     }
   ],
   "Language & Communication": [
     {
       "id": "Language & Communication-0",
       "text": "Which English word do you enjoy saying?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какое английское слово вам нравится произносить?"
+      }
     },
     {
       "id": "Language & Communication-1",
       "text": "How do you start a conversation with someone new?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как вы начинаете разговор с незнакомым человеком?"
+      }
     },
     {
       "id": "Language & Communication-2",
       "text": "What helps you understand a fast speaker?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что помогает вам понимать человека, который говорит быстро?"
+      }
     },
     {
       "id": "Language & Communication-3",
       "text": "Which language would you like to hear more often?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой язык вам хотелось бы слышать чаще?"
+      }
     },
     {
       "id": "Language & Communication-4",
       "text": "How do gestures help people communicate?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как жесты помогают людям общаться?"
+      }
     },
     {
       "id": "Language & Communication-5",
       "text": "What topic is easy for you to discuss in English?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как вы упражняетесь в устной речи, когда остаётесь одни?"
+      }
     },
     {
       "id": "Language & Communication-6",
       "text": "How do you practice speaking when you are alone?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как вы практикуете устную речь, когда остаётесь одни?"
+      }
     },
     {
       "id": "Language & Communication-7",
       "text": "Which phrase is useful in many situations?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какая фраза пригодится во многих ситуациях?"
+      }
     },
     {
       "id": "Language & Communication-8",
       "text": "What makes a voice pleasant to listen to?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что делает голос приятным для слушателя?"
+      }
     },
     {
       "id": "Language & Communication-9",
       "text": "How do you politely ask someone to repeat something?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как вежливо попросить кого-то повторить сказанное?"
+      }
     },
     {
       "id": "Language & Communication-10",
       "text": "Which new word have you used recently?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какое новое слово вы недавно употребили?"
+      }
     },
     {
       "id": "Language & Communication-11",
       "text": "What helps you feel confident during a conversation?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что помогает вам чувствовать себя уверенно во время разговора?"
+      }
     },
     {
       "id": "Language & Communication-12",
       "text": "How do you greet friends differently from strangers?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Чем ваше приветствие друзей отличается от приветствия незнакомых людей?"
+      }
     },
     {
       "id": "Language & Communication-13",
       "text": "Which type of message do you prefer to receive?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какие сообщения вы предпочитаете получать?"
+      }
     },
     {
       "id": "Language & Communication-14",
       "text": "What makes instructions easy to follow?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что делает инструкции понятными и простыми для выполнения?"
+      }
     },
     {
       "id": "Language & Communication-15",
       "text": "How does your personality change when you speak another language?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как меняется ваша личность, когда вы говорите на другом языке?"
+      }
     },
     {
       "id": "Language & Communication-16",
       "text": "What makes a story easy to follow in conversation?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что помогает легко следить за рассказом в разговоре?"
+      }
     },
     {
       "id": "Language & Communication-17",
       "text": "How can someone disagree without sounding disrespectful?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что недопонимания говорят о разных стилях общения?"
+      }
     },
     {
       "id": "Language & Communication-18",
       "text": "What do misunderstandings reveal about communication styles?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что недопонимание говорит о разных стилях общения?"
+      }
     },
     {
       "id": "Language & Communication-19",
       "text": "How do pauses affect the meaning of a conversation?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как паузы влияют на смысл разговора?"
+      }
     },
     {
       "id": "Language & Communication-20",
       "text": "What is the best way to join a group discussion?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как говорящим объяснять незнакомую идею без жаргона?"
+      }
     },
     {
       "id": "Language & Communication-21",
       "text": "How can speakers explain an unfamiliar idea without using jargon?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как выступающим объяснить незнакомую идею без жаргона?"
+      }
     },
     {
       "id": "Language & Communication-22",
       "text": "What makes written messages sound warmer?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что придаёт письменным сообщениям более тёплый тон?"
+      }
     },
     {
       "id": "Language & Communication-23",
       "text": "How do accents influence first impressions?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как акценты влияют на первое впечатление?"
+      }
     },
     {
       "id": "Language & Communication-24",
       "text": "When is direct communication more helpful than polite hints?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Когда прямое общение полезнее вежливых намёков?"
+      }
     },
     {
       "id": "Language & Communication-25",
       "text": "How can a listener encourage someone to continue speaking?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как слушатель может побудить собеседника продолжать говорить?"
+      }
     },
     {
       "id": "Language & Communication-26",
       "text": "What role does context play in understanding humor?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какую роль контекст играет в понимании юмора?"
+      }
     },
     {
       "id": "Language & Communication-27",
       "text": "How do voice messages differ from phone calls?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Чем голосовые сообщения отличаются от телефонных разговоров?"
+      }
     },
     {
       "id": "Language & Communication-28",
       "text": "What makes a compliment feel natural and sincere?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что делает комплимент естественным и искренним?"
+      }
     },
     {
       "id": "Language & Communication-29",
       "text": "How can people repair a conversation after saying the wrong thing?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как наладить разговор после того, как вы сказали что-то не то?"
+      }
     },
     {
       "id": "Language & Communication-30",
       "text": "Which communication skill is most important in teamwork?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какой навык общения важнее всего для командной работы?"
+      }
     },
     {
       "id": "Language & Communication-31",
       "text": "How does translating your thoughts affect what you choose to say?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Благодаря чему вопрос побуждает к вдумчивому ответу?"
+      }
     },
     {
       "id": "Language & Communication-32",
       "text": "What makes a question invite a thoughtful answer?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что делает вопрос таким, чтобы на него хотелось ответить вдумчиво?"
+      }
     },
     {
       "id": "Language & Communication-33",
       "text": "How can people communicate clearly when emotions are strong?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как ясно общаться, когда эмоции сильны?"
+      }
     },
     {
       "id": "Language & Communication-34",
       "text": "What have you learned by talking with someone from another culture?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Чему вас научил разговор с человеком из другой культуры?"
+      }
     },
     {
       "id": "Language & Communication-35",
       "text": "Can language shape which ideas are easier for people to imagine?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Может ли язык влиять на то, какие идеи людям легче представить?"
+      }
     },
     {
       "id": "Language & Communication-36",
       "text": "How does indirect communication protect relationships while also creating ambiguity?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как непрямое общение одновременно помогает сохранить отношения и создаёт неоднозначность?"
+      }
     },
     {
       "id": "Language & Communication-37",
       "text": "What is lost when efficiency becomes the main goal of communication?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Что теряется, когда главной целью общения становится эффективность?"
+      }
     },
     {
       "id": "Language & Communication-38",
       "text": "How should speakers adapt to an audience without becoming inauthentic?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как выступающим подстроиться под аудиторию, не переставая быть искренними?"
+      }
     },
     {
       "id": "Language & Communication-39",
       "text": "When does persuasive language become manipulation?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Когда убедительная речь превращается в манипуляцию?"
+      }
     },
     {
       "id": "Language & Communication-40",
       "text": "How do metaphors influence public understanding of complex issues?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как метафоры влияют на общественное понимание сложных вопросов?"
+      }
     },
     {
       "id": "Language & Communication-41",
       "text": "Can two people agree on facts while understanding the same words differently?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Могут ли два человека соглашаться относительно фактов, но по-разному понимать одни и те же слова?"
+      }
     },
     {
       "id": "Language & Communication-42",
       "text": "How does social status affect who is heard in a conversation?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как социальный статус влияет на то, чьё мнение слышат в разговоре?"
+      }
     },
     {
       "id": "Language & Communication-43",
       "text": "What responsibilities come with speaking on behalf of a group?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какие обязанности возникают, когда вы выступаете от имени группы?"
+      }
     },
     {
       "id": "Language & Communication-44",
       "text": "How does constant written communication change expectations about availability?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как постоянное письменное общение меняет ожидания людей относительно доступности для связи?"
+      }
     },
     {
       "id": "Language & Communication-45",
       "text": "Can silence be a complete form of communication?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Может ли молчание быть полноценной формой общения?"
+      }
     },
     {
       "id": "Language & Communication-46",
       "text": "How do labels help understanding while also limiting it?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как ярлыки помогают пониманию и одновременно его ограничивают?"
+      }
     },
     {
       "id": "Language & Communication-47",
       "text": "What makes genuine dialogue possible between strongly different viewpoints?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как технологиям сохранить нюансы при переводе речи?"
+      }
     },
     {
       "id": "Language & Communication-48",
       "text": "How should technology preserve nuance when translating speech?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Почему даже технически точное сообщение может не привести к взаимопониманию?"
+      }
     },
     {
       "id": "Language & Communication-49",
       "text": "Why can a technically clear message still fail to create understanding?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какое приветствие помогает начать разговор доброжелательно?"
+      }
     },
     {
       "id": "Language & Communication-50",
       "text": "Which greeting helps a conversation begin warmly?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какое приветствие помогает начать разговор тепло и дружелюбно?"
+      }
     },
     {
       "id": "Language & Communication-51",
       "text": "How would you describe asking someone to repeat?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как бы вы описали просьбу повторить сказанное?"
+      }
     },
     {
       "id": "Language & Communication-52",
       "text": "What makes learning a favorite word useful or enjoyable?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Каково это — воспринимать дружелюбный язык тела?"
+      }
     },
     {
       "id": "Language & Communication-53",
       "text": "How can someone experience friendly body language?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Каково это — понимать дружелюбный язык тела?"
+      }
     },
     {
       "id": "Language & Communication-54",
       "text": "What is one good thing about starting small talk?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что вам нравится в том, чтобы оставлять понятное сообщение?"
+      }
     },
     {
       "id": "Language & Communication-55",
       "text": "What do you enjoy about leaving a clear message?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что вам нравится в том, чтобы оставлять ясное сообщение?"
+      }
     },
     {
       "id": "Language & Communication-56",
       "text": "How would you describe giving simple directions?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как бы вы описали объяснение простого маршрута?"
+      }
     },
     {
       "id": "Language & Communication-57",
       "text": "What makes listening to a story useful or enjoyable?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что полезного или приятного в том, чтобы слушать рассказ?"
+      }
     },
     {
       "id": "Language & Communication-58",
       "text": "How can someone experience speaking with confidence?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Каково это — говорить уверенно?"
+      }
     },
     {
       "id": "Language & Communication-59",
       "text": "What is one good thing about understanding an accent?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что хорошего в понимании акцента?"
+      }
     },
     {
       "id": "Language & Communication-60",
       "text": "What do you enjoy about choosing kind words?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что вам нравится в том, чтобы выбирать добрые слова?"
+      }
     },
     {
       "id": "Language & Communication-61",
       "text": "How would you describe explaining a daily task?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как бы вы описали объяснение повседневного дела?"
+      }
     },
     {
       "id": "Language & Communication-62",
       "text": "What makes voice messages useful or enjoyable?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что полезного или приятного в голосовых сообщениях?"
+      }
     },
     {
       "id": "Language & Communication-63",
       "text": "How can someone experience joining a conversation?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Каково это — присоединиться к разговору?"
+      }
     },
     {
       "id": "Language & Communication-64",
       "text": "What is one good thing about ending a conversation politely?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что хорошего в том, чтобы вежливо завершить разговор?"
+      }
     },
     {
       "id": "Language & Communication-65",
       "text": "How has personality in another language changed over time?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как со временем менялась ваша личность, когда вы говорили на другом языке?"
+      }
     },
     {
       "id": "Language & Communication-66",
       "text": "What makes repairing misunderstandings easier or harder than it first appears?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что делает восстановление общения после недопонимания проще или сложнее, чем кажется на первый взгляд?"
+      }
     },
     {
       "id": "Language & Communication-67",
       "text": "How can people approach giving respectful disagreement thoughtfully?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как вдумчиво выражать несогласие, сохраняя уважение?"
+      }
     },
     {
       "id": "Language & Communication-68",
       "text": "What can people learn from pauses in speech?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Чему можно научиться, обращая внимание на паузы в речи?"
+      }
     },
     {
       "id": "Language & Communication-69",
       "text": "How does explaining without jargon influence everyday choices?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как объяснение без жаргона влияет на повседневный выбор?"
+      }
     },
     {
       "id": "Language & Communication-70",
       "text": "How can written messages communicate warmth without tone of voice?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как письменные сообщения могут передавать теплоту без интонации голоса?"
+      }
     },
     {
       "id": "Language & Communication-71",
       "text": "What makes directness and politeness easier or harder than it first appears?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что делает прямоту и вежливость проще или сложнее, чем кажется на первый взгляд?"
+      }
     },
     {
       "id": "Language & Communication-72",
       "text": "How can people approach humor across cultures thoughtfully?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как вдумчиво подходить к юмору в разных культурах?"
+      }
     },
     {
       "id": "Language & Communication-73",
       "text": "What can people learn from active listening?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как чёткая командная работа влияет на повседневный выбор?"
+      }
     },
     {
       "id": "Language & Communication-74",
       "text": "How does clear teamwork influence everyday choices?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как ясное общение в команде влияет на повседневный выбор?"
+      }
     },
     {
       "id": "Language & Communication-75",
       "text": "How does translating an idea influence the thought behind it?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что влияет на то, насколько легко или трудно, чем кажется поначалу, задавать вопросы, побуждающие к рассказу?"
+      }
     },
     {
       "id": "Language & Communication-76",
       "text": "What makes questions that invite stories easier or harder than it first appears?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что делает вопросы, располагающие к рассказу, проще или сложнее, чем кажется на первый взгляд?"
+      }
     },
     {
       "id": "Language & Communication-77",
       "text": "How can people approach communication during emotion thoughtfully?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как вдумчиво общаться, когда эмоции сильны?"
+      }
     },
     {
       "id": "Language & Communication-78",
       "text": "What can people learn from compliments that feel sincere?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Чему можно научиться благодаря комплиментам, которые звучат искренне?"
+      }
     },
     {
       "id": "Language & Communication-79",
       "text": "How does talking across generations influence everyday choices?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как разговоры между поколениями влияют на повседневный выбор?"
+      }
     },
     {
       "id": "Language & Communication-80",
       "text": "How has language shaping imagination changed over time?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как со временем менялась роль языка в формировании воображения?"
+      }
     },
     {
       "id": "Language & Communication-81",
       "text": "Why can indirect communication be polite in one context and confusing in another?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Почему непрямое общение может быть вежливым в одном контексте и сбивать с толку в другом?"
+      }
     },
     {
       "id": "Language & Communication-82",
       "text": "How can people approach efficiency versus nuance thoughtfully?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как вдумчиво находить баланс между эффективностью и нюансами?"
+      }
     },
     {
       "id": "Language & Communication-83",
       "text": "What can people learn from adapting to an audience?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Чему можно научиться, подстраиваясь под аудиторию?"
+      }
     },
     {
       "id": "Language & Communication-84",
       "text": "How does persuasion and manipulation influence everyday choices?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как убеждение и манипуляция влияют на повседневный выбор?"
+      }
     },
     {
       "id": "Language & Communication-85",
       "text": "What tensions can arise around metaphors in public discussion?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какие противоречия могут возникать вокруг метафор в общественных дискуссиях?"
+      }
     },
     {
       "id": "Language & Communication-86",
       "text": "How does words with different meanings challenge common assumptions?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как слова с разными значениями ставят под сомнение привычные представления?"
+      }
     },
     {
       "id": "Language & Communication-87",
       "text": "What responsibilities are connected with status and speaking time?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Когда выступление от имени группы может приносить пользу и создавать трудности?"
+      }
     },
     {
       "id": "Language & Communication-88",
       "text": "When can representing a group create both value and difficulty?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Когда представление интересов группы может приносить пользу и создавать трудности?"
+      }
     },
     {
       "id": "Language & Communication-89",
       "text": "How should society think about expectations of constant availability in the future?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как обществу следует в будущем относиться к ожиданию постоянной доступности для связи?"
+      }
     },
     {
       "id": "Language & Communication-90",
       "text": "What tensions can arise around silence as communication?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какие противоречия могут возникать вокруг молчания как формы общения?"
+      }
     },
     {
       "id": "Language & Communication-91",
       "text": "How does labels and understanding challenge common assumptions?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как ярлыки и понимание ставят под сомнение привычные представления?"
+      }
     },
     {
       "id": "Language & Communication-92",
       "text": "What responsibilities are connected with dialogue across disagreement?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какие обязанности связаны с диалогом между несогласными сторонами?"
+      }
     },
     {
       "id": "Language & Communication-93",
       "text": "When can technology translating nuance create both value and difficulty?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Когда технология перевода нюансов может приносить пользу и создавать трудности?"
+      }
     },
     {
       "id": "Language & Communication-94",
       "text": "How should society think about clarity without understanding in the future?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как обществу следует в будущем относиться к ясности без взаимопонимания?"
+      }
     },
     {
       "id": "Language & Communication-95",
       "text": "What tensions can arise around language and social belonging?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какие противоречия могут возникать между языком и принадлежностью к сообществу?"
+      }
     },
     {
       "id": "Language & Communication-96",
       "text": "How does preserving endangered languages challenge common assumptions?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какие обязанности связаны с общением, когда у собеседников нет общего словарного запаса?"
+      }
     },
     {
       "id": "Language & Communication-97",
       "text": "What responsibilities are connected with communication without shared vocabulary?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какие обязанности связаны с общением без общего словарного запаса?"
+      }
     },
     {
       "id": "Language & Communication-98",
       "text": "When can artificial voices create both value and difficulty?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как обществу следует в будущем относиться к этике дизайна, призванного убеждать?"
+      }
     },
     {
       "id": "Language & Communication-99",
       "text": "How should society think about the ethics of persuasive design in the future?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как обществу следует в будущем относиться к этике убеждающего дизайна?"
+      }
     }
   ],
   "Society & the Future": [
     {
       "id": "Society & the Future-0",
       "text": "What public service makes daily life easier in your area?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какая общественная услуга в вашем районе облегчает повседневную жизнь?"
+      }
     },
     {
       "id": "Society & the Future-1",
       "text": "How might homes look different in twenty years?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как могут измениться дома через двадцать лет?"
+      }
     },
     {
       "id": "Society & the Future-2",
       "text": "Which job would you like to see valued more?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какую профессию вам хотелось бы видеть более высоко ценимой?"
+      }
     },
     {
       "id": "Society & the Future-3",
       "text": "What makes a neighborhood friendly?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что делает район дружелюбным?"
+      }
     },
     {
       "id": "Society & the Future-4",
       "text": "How can people help newcomers feel welcome?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как люди могут помочь новичкам почувствовать себя желанными гостями?"
+      }
     },
     {
       "id": "Society & the Future-5",
       "text": "Which everyday invention could improve city life?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какое повседневное изобретение могло бы улучшить жизнь в городе?"
+      }
     },
     {
       "id": "Society & the Future-6",
       "text": "What skill will be useful in the future?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какой навык пригодится в будущем?"
+      }
     },
     {
       "id": "Society & the Future-7",
       "text": "How might people travel differently in twenty years?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как люди могут иначе путешествовать через двадцать лет?"
+      }
     },
     {
       "id": "Society & the Future-8",
       "text": "What makes a public space comfortable?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что делает общественное пространство удобным?"
+      }
     },
     {
       "id": "Society & the Future-9",
       "text": "Which community activity brings different people together?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какое занятие объединяет самых разных людей в сообществе?"
+      }
     },
     {
       "id": "Society & the Future-10",
       "text": "How can neighbors share resources?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как соседи могут делиться ресурсами?"
+      }
     },
     {
       "id": "Society & the Future-11",
       "text": "What would make your city easier to walk around?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что помогло бы вам удобнее передвигаться по городу пешком?"
+      }
     },
     {
       "id": "Society & the Future-12",
       "text": "Which old technology may disappear soon?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какая старая технология может вскоре исчезнуть?"
+      }
     },
     {
       "id": "Society & the Future-13",
       "text": "How could future workplaces become more flexible?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как в будущем рабочие места могли бы стать более гибкими?"
+      }
     },
     {
       "id": "Society & the Future-14",
       "text": "What should every community offer young and older people?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что каждое сообщество должно предлагать молодым и пожилым людям?"
+      }
     },
     {
       "id": "Society & the Future-15",
       "text": "How can cities remain welcoming as they grow?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как городам оставаться приветливыми по мере роста?"
+      }
     },
     {
       "id": "Society & the Future-16",
       "text": "What kinds of work may become more important in the future?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какие виды работы могут стать важнее в будущем?"
+      }
     },
     {
       "id": "Society & the Future-17",
       "text": "How should communities respond to an aging population?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как сообществам следует реагировать на старение населения?"
+      }
     },
     {
       "id": "Society & the Future-18",
       "text": "What makes people trust a public institution?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что помогает людям доверять государственному или общественному учреждению?"
+      }
     },
     {
       "id": "Society & the Future-19",
       "text": "How can technology strengthen local communities rather than isolate people?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как технологии могут укреплять местные сообщества, а не изолировать людей?"
+      }
     },
     {
       "id": "Society & the Future-20",
       "text": "What should cities prioritize when redesigning streets?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что городам следует ставить в приоритет при перепланировке улиц?"
+      }
     },
     {
       "id": "Society & the Future-21",
       "text": "How might remote work change smaller towns?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как удалённая работа может изменить жизнь небольших городов?"
+      }
     },
     {
       "id": "Society & the Future-22",
       "text": "What helps different generations learn from one another?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что помогает людям разных поколений учиться друг у друга?"
+      }
     },
     {
       "id": "Society & the Future-23",
       "text": "How can public libraries remain valuable in a digital world?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как публичным библиотекам сохранять ценность в цифровом мире?"
+      }
     },
     {
       "id": "Society & the Future-24",
       "text": "What would make volunteering easier for busy adults?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что помогло бы занятым взрослым чаще участвовать в волонтёрской деятельности?"
+      }
     },
     {
       "id": "Society & the Future-25",
       "text": "How should communities prepare for jobs changing more quickly?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как сообществам подготовиться к более быстрым изменениям на рынке труда?"
+      }
     },
     {
       "id": "Society & the Future-26",
       "text": "What role should art play in public life?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какую роль должно играть искусство в общественной жизни?"
+      }
     },
     {
       "id": "Society & the Future-27",
       "text": "How can shared spaces reduce loneliness?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как общие пространства могут уменьшить одиночество?"
+      }
     },
     {
       "id": "Society & the Future-28",
       "text": "What makes a new social idea spread?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Благодаря чему новая социальная идея распространяется?"
+      }
     },
     {
       "id": "Society & the Future-29",
       "text": "How should future schools connect with their communities?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как будущим школам поддерживать связь с местными сообществами?"
+      }
     },
     {
       "id": "Society & the Future-30",
       "text": "What can cities do to support independent local businesses?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что города могут сделать, чтобы поддержать независимые местные предприятия?"
+      }
     },
     {
       "id": "Society & the Future-31",
       "text": "How might shorter working weeks affect society?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как сокращение рабочей недели может повлиять на общество?"
+      }
     },
     {
       "id": "Society & the Future-32",
       "text": "What should be considered essential digital access?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какой доступ к цифровым технологиям следует считать необходимым?"
+      }
     },
     {
       "id": "Society & the Future-33",
       "text": "How can communities preserve local identity while welcoming change?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как сообщества могут сохранять местную самобытность, оставаясь открытыми переменам?"
+      }
     },
     {
       "id": "Society & the Future-34",
       "text": "Which current habit will future generations find surprising?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какая нынешняя привычка удивит будущие поколения?"
+      }
     },
     {
       "id": "Society & the Future-35",
       "text": "How can societies prepare for change without allowing fear to control decisions?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как обществам подготовиться к переменам, не позволяя страху управлять решениями?"
+      }
     },
     {
       "id": "Society & the Future-36",
       "text": "What should determine whether a new technology becomes part of essential public life?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Что должно определять, станет ли новая технология частью необходимой общественной инфраструктуры?"
+      }
     },
     {
       "id": "Society & the Future-37",
       "text": "How might longer lifespans change ideas about education and career?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как более долгая жизнь может изменить представления об образовании и карьере?"
+      }
     },
     {
       "id": "Society & the Future-38",
       "text": "Can a society become more connected digitally while becoming less cohesive socially?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Может ли общество становиться более связанным цифровыми технологиями и одновременно менее сплочённым в социальной жизни?"
+      }
     },
     {
       "id": "Society & the Future-39",
       "text": "How should the benefits of automation be distributed?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как следует распределять выгоды от автоматизации?"
+      }
     },
     {
       "id": "Society & the Future-40",
       "text": "What does fairness mean when people begin with very different opportunities?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Что означает справедливость, если люди начинают с очень разными возможностями?"
+      }
     },
     {
       "id": "Society & the Future-41",
       "text": "How can institutions make long-term decisions when public attention is short-term?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как учреждениям принимать долгосрочные решения, если общественное внимание сосредоточено на краткосрочных вопросах?"
+      }
     },
     {
       "id": "Society & the Future-42",
       "text": "What forms of community might replace organizations that are losing influence?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какие формы сообщества могут заменить организации, теряющие влияние?"
+      }
     },
     {
       "id": "Society & the Future-43",
       "text": "How should societies balance innovation with the stability people need?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как обществам находить баланс между новаторством и необходимой людям стабильностью?"
+      }
     },
     {
       "id": "Society & the Future-44",
       "text": "Could universal access to powerful technology reduce inequality or deepen it?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Может ли всеобщий доступ к мощным технологиям уменьшить неравенство или, наоборот, усилить его?"
+      }
     },
     {
       "id": "Society & the Future-45",
       "text": "What would meaningful progress look like beyond economic growth?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как выглядел бы значимый прогресс за пределами экономического роста?"
+      }
     },
     {
       "id": "Society & the Future-46",
       "text": "How might future cities protect both anonymity and belonging?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как будущие города могут защитить и анонимность, и чувство принадлежности?"
+      }
     },
     {
       "id": "Society & the Future-47",
       "text": "What social responsibilities accompany the ability to live and work almost anywhere?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какая социальная ответственность возникает у тех, кто может жить и работать почти где угодно?"
+      }
     },
     {
       "id": "Society & the Future-48",
       "text": "How can societies preserve human dignity when measuring everything through data?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как обществам сохранять человеческое достоинство, если всё измеряется данными?"
+      }
     },
     {
       "id": "Society & the Future-49",
       "text": "Which present-day assumption about a good life is most likely to change?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какое нынешнее представление о хорошей жизни вероятнее всего изменится?"
+      }
     },
     {
       "id": "Society & the Future-50",
       "text": "What do you enjoy about a welcoming neighborhood?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что вам нравится в дружелюбном районе?"
+      }
     },
     {
       "id": "Society & the Future-51",
       "text": "How would you describe a useful public service?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как бы вы описали полезную общественную услугу?"
+      }
     },
     {
       "id": "Society & the Future-52",
       "text": "What makes shared community spaces useful or enjoyable?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что чувствует человек, пользуясь транспортом будущего?"
+      }
     },
     {
       "id": "Society & the Future-53",
       "text": "How can someone experience future transport?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Каково это — пользоваться транспортом будущего?"
+      }
     },
     {
       "id": "Society & the Future-54",
       "text": "What is one good thing about flexible workplaces?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что хорошего в гибком графике работы?"
+      }
     },
     {
       "id": "Society & the Future-55",
       "text": "What do you enjoy about local volunteering?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что вам нравится в местном волонтёрстве?"
+      }
     },
     {
       "id": "Society & the Future-56",
       "text": "How would you describe walkable streets?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как бы вы описали улицы, удобные для пешеходов?"
+      }
     },
     {
       "id": "Society & the Future-57",
       "text": "Which services could make public libraries valuable to more residents?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Какие услуги помогли бы публичным библиотекам стать ценнее для большего числа жителей?"
+      }
     },
     {
       "id": "Society & the Future-58",
       "text": "How can someone experience neighbors sharing tools?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Каково это — когда соседи делятся инструментами?"
+      }
     },
     {
       "id": "Society & the Future-59",
       "text": "What is one good thing about activities across generations?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что хорошего в мероприятиях для людей разных поколений?"
+      }
     },
     {
       "id": "Society & the Future-60",
       "text": "What do you enjoy about support for newcomers?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что вам нравится в поддержке, которую оказывают новичкам?"
+      }
     },
     {
       "id": "Society & the Future-61",
       "text": "How would you describe independent local shops?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как бы вы описали независимые местные магазины?"
+      }
     },
     {
       "id": "Society & the Future-62",
       "text": "How can public art change the way people experience a shared space?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Как меняется повседневная жизнь, когда есть доступ к цифровым технологиям?"
+      }
     },
     {
       "id": "Society & the Future-63",
       "text": "How can someone experience digital access?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Каково это — иметь доступ к цифровым технологиям?"
+      }
     },
     {
       "id": "Society & the Future-64",
       "text": "What is one good thing about a future everyday skill?",
-      "difficulty": "beginner"
+      "difficulty": "beginner",
+      "translations": {
+        "ru": "Что хорошего в повседневном навыке, который пригодится в будущем?"
+      }
     },
     {
       "id": "Society & the Future-65",
       "text": "How can rapidly growing cities remain comfortable for residents?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какие стороны старения населения могут оказаться легче или труднее, чем кажется сначала?"
+      }
     },
     {
       "id": "Society & the Future-66",
       "text": "What makes an aging population easier or harder than it first appears?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что делает старение населения проще или сложнее, чем кажется на первый взгляд?"
+      }
     },
     {
       "id": "Society & the Future-67",
       "text": "How can people approach trust in institutions thoughtfully?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как вдумчиво подходить к вопросу доверия к учреждениям?"
+      }
     },
     {
       "id": "Society & the Future-68",
       "text": "What can people learn from remote work and small towns?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Чему можно научиться, наблюдая за тем, как удалённая работа меняет небольшие города?"
+      }
     },
     {
       "id": "Society & the Future-69",
       "text": "How does shorter working weeks influence everyday choices?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как сокращение рабочей недели влияет на повседневный выбор?"
+      }
     },
     {
       "id": "Society & the Future-70",
       "text": "How can communities respond thoughtfully to loneliness?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "В чём может быть проще или сложнее, чем кажется, связь школ с местными районами?"
+      }
     },
     {
       "id": "Society & the Future-71",
       "text": "What makes schools connected to neighborhoods easier or harder than it first appears?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что делает связь школ с местными районами проще или сложнее, чем кажется на первый взгляд?"
+      }
     },
     {
       "id": "Society & the Future-72",
       "text": "How can people approach technology strengthening community thoughtfully?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как вдумчиво подходить к технологиям, укрепляющим сообщества?"
+      }
     },
     {
       "id": "Society & the Future-73",
       "text": "How can a growing community retain a recognizable local character?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как меняющиеся формы труда влияют на повседневный выбор?"
+      }
     },
     {
       "id": "Society & the Future-74",
       "text": "How does changing forms of work influence everyday choices?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как со временем менялась подготовка к быстрым общественным переменам?"
+      }
     },
     {
       "id": "Society & the Future-75",
       "text": "How has preparing for rapid social change changed over time?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что делает распределение выгод от автоматизации проще или сложнее, чем кажется на первый взгляд?"
+      }
     },
     {
       "id": "Society & the Future-76",
       "text": "What makes benefits from automation easier or harder than it first appears?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что делает получение выгод от автоматизации проще или сложнее, чем кажется на первый взгляд?"
+      }
     },
     {
       "id": "Society & the Future-77",
       "text": "How can people approach fairness between different starting points thoughtfully?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как вдумчиво подходить к справедливости по отношению к людям с разными стартовыми возможностями?"
+      }
     },
     {
       "id": "Society & the Future-78",
       "text": "What can people learn from long-term public decisions?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как новые формы сообщества сказываются на повседневных решениях?"
+      }
     },
     {
       "id": "Society & the Future-79",
       "text": "How does new forms of community influence everyday choices?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как новые формы сообщества влияют на повседневный выбор?"
+      }
     },
     {
       "id": "Society & the Future-80",
       "text": "How can societies pursue innovation without losing needed stability?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Какие аспекты взаимосвязи технологий и неравенства могут оказаться проще или сложнее, чем кажется сначала?"
+      }
     },
     {
       "id": "Society & the Future-81",
       "text": "What makes technology and inequality easier or harder than it first appears?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Что делает связь технологий и неравенства проще или сложнее, чем кажется на первый взгляд?"
+      }
     },
     {
       "id": "Society & the Future-82",
       "text": "How can people approach progress beyond economic growth thoughtfully?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как вдумчиво подходить к прогрессу за пределами экономического роста?"
+      }
     },
     {
       "id": "Society & the Future-83",
       "text": "What can people learn from anonymity and belonging in cities?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Чему можно научиться, размышляя об анонимности и чувстве принадлежности в городах?"
+      }
     },
     {
       "id": "Society & the Future-84",
       "text": "How does working from anywhere influence everyday choices?",
-      "difficulty": "intermediate"
+      "difficulty": "intermediate",
+      "translations": {
+        "ru": "Как возможность работать откуда угодно влияет на повседневный выбор?"
+      }
     },
     {
       "id": "Society & the Future-85",
       "text": "What tensions can arise around human dignity in data systems?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Каким образом более долгая жизнь и меняющаяся карьера могут поставить под сомнение привычные представления?"
+      }
     },
     {
       "id": "Society & the Future-86",
       "text": "How does longer lives and changing careers challenge common assumptions?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как долгая жизнь и меняющаяся карьера ставят под сомнение привычные представления?"
+      }
     },
     {
       "id": "Society & the Future-87",
       "text": "What responsibilities are connected with digital connection and social cohesion?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какие обязанности связаны с цифровой связанностью и социальной сплочённостью?"
+      }
     },
     {
       "id": "Society & the Future-88",
       "text": "When can essential public technology create both value and difficulty?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какие обязанности связаны с общей ответственностью за будущее?"
+      }
     },
     {
       "id": "Society & the Future-89",
       "text": "How should society think about shared responsibility for the future in the future?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как обществу следует думать об общей ответственности за будущее?"
+      }
     },
     {
       "id": "Society & the Future-90",
       "text": "What tensions can arise around ownership of automated infrastructure?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какие противоречия могут возникать вокруг владения автоматизированной инфраструктурой?"
+      }
     },
     {
       "id": "Society & the Future-91",
       "text": "How does public participation through technology challenge common assumptions?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как участие общественности с помощью технологий ставит под сомнение привычные представления?"
+      }
     },
     {
       "id": "Society & the Future-92",
       "text": "What responsibilities are connected with care work in future economies?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какие обязанности связаны с неоплачиваемым и оплачиваемым уходом в экономике будущего?"
+      }
     },
     {
       "id": "Society & the Future-93",
       "text": "When can resilience during disruption create both value and difficulty?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Когда устойчивость к потрясениям может приносить пользу и создавать трудности?"
+      }
     },
     {
       "id": "Society & the Future-94",
       "text": "How should society think about measuring social wellbeing in the future?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как обществу следует относиться к измерению социального благополучия в будущем?"
+      }
     },
     {
       "id": "Society & the Future-95",
       "text": "What tensions can arise around intergenerational responsibility?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как наличие универсальных базовых услуг ставит под сомнение привычные представления?"
+      }
     },
     {
       "id": "Society & the Future-96",
       "text": "How does universal basic services challenge common assumptions?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как универсальные базовые услуги ставят под сомнение привычные представления?"
+      }
     },
     {
       "id": "Society & the Future-97",
       "text": "What responsibilities are connected with future uses of public space?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Какие обязанности связаны с тем, как будут использовать общественные пространства в будущем?"
+      }
     },
     {
       "id": "Society & the Future-98",
       "text": "When can social trust in diverse communities create both value and difficulty?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как обществу следует размышлять о том, что значит хорошее будущее?"
+      }
     },
     {
       "id": "Society & the Future-99",
       "text": "How should society think about the meaning of a good future in the future?",
-      "difficulty": "advanced"
+      "difficulty": "advanced",
+      "translations": {
+        "ru": "Как обществу следует размышлять о смысле хорошего будущего?"
+      }
     }
   ]
 }

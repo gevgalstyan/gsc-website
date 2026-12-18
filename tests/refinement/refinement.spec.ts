@@ -47,6 +47,17 @@ for(const role of ["guest","member","admin"] as const)test(`${role} Contact and 
  if(role!=="guest")await expect(page.getByRole("heading",{name:"Register when ready",exact:true})).toHaveCount(0);
  expect(errors).toEqual([]);
 });
+test("Contact language switch translates the complete public copy",async({page})=>{
+ const errors=await mock(page,"guest","light");await page.goto("/contact/");
+ await expect(page.getByRole("heading",{name:"Contact the club",exact:true})).toBeVisible();
+ await page.locator(".language-switch").click();
+ await expect(page.locator(".breadcrumbs [aria-current=page]")).toHaveText("Контакты");
+ await expect(page.locator(".public-hero .eyebrow")).toHaveText("Контакты");
+ await expect(page.getByRole("heading",{name:"Связаться с клубом",exact:true})).toBeVisible();
+ await expect(page.getByRole("heading",{name:"Ищете разговорный клуб английского в Сергиевом Посаде?",exact:true})).toBeVisible();
+ await expect(page.getByText("Galstyan’s Speaking Club — местное сообщество для практики английского языка, встреч и живого общения.",{exact:true})).toBeVisible();
+ expect(errors).toEqual([]);
+});
 test("FAQ categories, bilingual search, keyboard controls and stable anchors",async({page})=>{
  const errors=await mock(page);await page.goto("/faq/");await expect(page.locator("[data-faq-id]")).toHaveCount(53);
  for(const category of ["About the club","English level","Meetups","Member account","Booking and payments","Loyalty","Website features","Privacy and security"]){
@@ -59,7 +70,7 @@ test("FAQ categories, bilingual search, keyboard controls and stable anchors",as
  await page.reload();await expect(page.getByRole("heading",{name:"Хорошие вопросы заслуживают понятных ответов"})).toBeVisible();expect(errors).toEqual([]);
 });
 test("responsive help, policies and target cards at every requested width",async({page})=>{
- await mock(page,"member");for(const width of [320,375,390,430,768,1024,1440]){
+ await mock(page,"member");for(const width of [320,375,390,430,720,768,1024,1440]){
   await page.setViewportSize({width,height:900});for(const path of ["/faq/","/privacy/","/terms/","/cookies/","/membership/","/how-it-works/","/contact/"]){
    await page.goto(path);await expect(page.locator("h1")).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${path} at ${width}`).toBe(true);
   }

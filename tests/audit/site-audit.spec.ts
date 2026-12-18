@@ -75,3 +75,13 @@ test("admin legacy profiles load without hiding records; every tab fits both the
  }
  await page.locator(".admin-sidebar").getByRole("button",{name:"Members",exact:true}).click();await expect(page.locator(".member-primary").getByText(profile.display_name).first()).toBeVisible();expect(errors).toEqual([]);
 });
+test("bilingual bundled-question editor stays disabled until real Tatnet checks pass",async({page})=>{
+ const errors=await setup(page,"admin");let overrideWrites=0;
+ page.on("request",request=>{if(request.url().includes("/rest/v1/question_overrides")&&request.method()!=="GET")overrideWrites++;});
+ await page.goto("/admin/");await expect(page.locator(".admin-shell")).toBeVisible();
+ await page.locator(".admin-sidebar").getByRole("button",{name:"Questions",exact:true}).click();
+ await expect(page.getByText(/bilingual library editor is disabled for this release/i)).toBeVisible();
+ await expect(page.getByRole("heading",{name:"Edit English and Russian wording"})).toHaveCount(0);
+ await expect(page.getByRole("heading",{name:"Add a speaking prompt"})).toBeVisible();
+ expect(overrideWrites).toBe(0);expect(errors).toEqual([]);
+});

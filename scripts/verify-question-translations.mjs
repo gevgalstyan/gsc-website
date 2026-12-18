@@ -3,9 +3,10 @@ import { chromium } from "@playwright/test";
 
 const questionBank = JSON.parse(readFileSync(new URL("../src/data/questions.json", import.meta.url), "utf8"));
 const categoriesToCheck = [
-  "Travel", "Funny", "Deep", "Career", "Movies", "Food",
+  "Ice Breakers", "Travel", "Funny", "Deep", "Career", "Movies", "Food",
   "Dreams", "Tech & AI", "Mindset & Habits", "Friendship & Relationships",
   "Would You Rather", "Storytelling", "Culture & Traditions", "Music", "Health & Lifestyle",
+  "Education & Learning", "Nature & Environment", "Language & Communication", "Society & the Future",
 ];
 const origin = process.env.GSC_QUESTIONS_VERIFY_ORIGIN ?? "https://galstyansspeakingclub.ru";
 const allQuestions = Object.values(questionBank).flat();

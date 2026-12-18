@@ -27,7 +27,7 @@ grant select on public.profiles,public.user_roles,public.meetup_bookings,public.
 grant update(display_name,avatar_path,telegram_username,english_level,onboarding_completed,
  first_name,surname,age,nationality,gender) on public.profiles to authenticated;
 -- Roles are assigned ONLY by the owner-run bootstrap; no client role mutations.
-grant select on public.meetups,public.managed_questions to anon,authenticated;
+grant select on public.meetups,public.managed_questions,public.question_overrides to anon,authenticated;
 grant insert(title,description,starts_at,ends_at,timezone,location_name,address,capacity,
  price_minor,currency,status,is_public,booking_opens_at,booking_closes_at,category,image_url),
  update(title,description,starts_at,ends_at,timezone,location_name,address,capacity,
@@ -37,6 +37,7 @@ grant insert(meetup_id),update(status) on public.meetup_bookings to authenticate
 grant insert,update,delete on public.attendance,public.special_rewards,public.managed_questions to authenticated;
 grant select,insert,update,delete on public.attendance_admin_notes,public.special_reward_admin_notes to authenticated;
 grant insert,update,delete on public.question_progress,public.question_favorites,public.question_deck_state to authenticated;
+grant insert,update on public.question_overrides to authenticated;
 grant update(read_at) on public.notifications to authenticated;
 grant select,insert,update,delete on public.site_content,public.site_faq_items,public.site_content_revisions,public.media_assets to authenticated;
 grant select on public.site_content_public,public.site_faq_public to anon,authenticated;
