@@ -16,7 +16,7 @@ Updated 2026-12-18. This is a local review build; production and production data
 
 Recovered from `9a19157`: restrained club identity and local photography, readable public meetups and homepage content during the account/booking pause, safer public social links, protected draft/publish question overrides, and regression coverage. The 2,000 source question records and their Russian translations remain bundled unchanged.
 
-Additional local fixes: contact-page Russian copy now includes the eyebrow, breadcrumb and final local-club section; editor actions prevent duplicate submissions and report recoverable connection failures without exposing provider details; browser auth build/test wrappers run with Windows command names; representative navigation, policy, contact and dashboard controls meet the 44px touch-size target.
+Additional local fixes: contact-page Russian copy now includes the eyebrow, breadcrumb and final local-club section; editor actions prevent duplicate submissions and report recoverable connection failures without exposing provider details; Windows build/test wrappers use the active Node npm CLI; representative navigation, policy, contact and dashboard controls meet the 44px touch-size target. The bilingual bundled-question override editor is explicitly disabled in this release until its migration and real Tatnet authorization/persistence flows are verified. Existing managed-question additions remain available.
 
 The admin question editor stores bilingual changes as overlays keyed by the existing IDs. Drafts are not substituted into the published question library until the database publication operation succeeds. Existing authorization policies remain the boundary; this work did not weaken them.
 
@@ -43,7 +43,8 @@ Passed in this worktree:
 - `npm run validate:static`: 27 HTML documents and 467 local link destinations.
 - `npm run test:auth`: 42 tests; `npm run tatnet:schema:check`; `npm run test:tatnet`: 12 isolated PGlite tests.
 - `npm run test:audit:browser`: 15/15 with synthetic browser/data fixtures. Targeted refinement browser tests passed for contact language switching and responsive help/policy layouts. `node scripts/verify-question-translations.mjs` passed its category, All Categories, Favorites, reveal/reset and copy checks at desktop/mobile sizes.
-- Auth configuration browser fixture: the missing-CAPTCHA case passed on desktop and mobile after fixing the Windows executable path. A later full wrapper rerun stalled while moving to the next build and was interrupted; the missing-Supabase case was not verified in that rerun. No live authentication test was performed.
+- Auth test diagnosis: the original 4 failures were fixture issues, not login/CAPTCHA defects. The static export test waited for `networkidle` while session activity continued and attempted browser navigation to text downloads/protected guest shells; profile save expected `age` although the form intentionally patches only requested `first_name` and `surname`. The fixtures now test exported resources directly and assert the actual requested fields. All mocked Auth browser cases passed: 78/78 across desktop/mobile. Missing-CAPTCHA and missing-Supabase safety fixtures passed. No live Tatnet account login was performed.
+- The anonymous admin browser regression passes at narrow, desktop and iPhone-emulated widths and confirms the bilingual override editor is absent while the existing managed-question form remains available.
 
 Automated browser fixtures and PGlite tests use synthetic sessions/data. They do **not** establish successful login with a real account or database authorization in Tatnet.
 
@@ -58,12 +59,12 @@ To complete this verification, the owner must provide access to an isolated Tatn
 ## Known limits and release state
 
 - Public FAQ projection and search metadata remain static/build-time and are not immediately editable through the admin workspace.
-- Real CMS, meetup, image storage and question overlay persistence were not tested against a staging database. No migrations were applied.
+- Real CMS, meetup, image storage and question overlay persistence were not tested against a staging database. No migrations were applied. The bilingual override editor must stay disabled until a real isolated Tatnet staging test completes.
 - Chromium responsive emulation is not physical iPhone/Safari testing.
-- No production merge, database change or deployment occurred. Production remains unchanged.
+- No production branch change, database change or deployment occurred during this preparation. The reviewed publishing script now targets this branch and exact caller-supplied commit, checks the `7aa63cef1d3075818023e251cfe37d97e0167e56` production base as an ancestor (not necessarily the direct parent), preserves and checks legal date `2026-12-16`, verifies the unchanged question JSON and disabled editor gate, checks ignored token configuration, records a secret-free rollback record outside temporary folders, and tests public Auth/Tatnet, question translation, language and theme behavior after deployment. Offline curl-argument and Git-state tests passed under Windows PowerShell 5.1; no API credential or production API request was used in this environment.
 
 ## Recovery bundle
 
-The verified Git bundle containing the recovered review branch and its `timeweb-static` base is saved outside temporary folders at `D:\gsc-project\recovery\gsc-site-design-refresh-review-final.bundle`. The implementation/fix commit is `5fa69ee38f477e426569e57557ca78a75cc91413`; the bundle includes the final branch head and base `7aa63cef1d3075818023e251cfe37d97e0167e56`.
+The verified Git bundle from the preceding recovery stage is at `D:\gsc-project\recovery\gsc-site-design-refresh-review-final.bundle`; a refreshed bundle for this final prepared release is created after the final commit at `D:\gsc-project\recovery\gsc-site-design-refresh-review-publish.bundle`, including its `timeweb-static` base `7aa63cef1d3075818023e251cfe37d97e0167e56`.
 
 One push attempt failed before reaching GitHub because Windows Git had no credential (`SEC_E_NO_CREDENTIALS`). The remote branch was not changed; authentication was not retried. Production was not deployed.

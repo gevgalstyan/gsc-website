@@ -75,29 +75,13 @@ test("admin legacy profiles load without hiding records; every tab fits both the
  }
  await page.locator(".admin-sidebar").getByRole("button",{name:"Members",exact:true}).click();await expect(page.locator(".member-primary").getByText(profile.display_name).first()).toBeVisible();expect(errors).toEqual([]);
 });
-test("admin edits bundled wording as a draft and publishes through the question override store",async({page})=>{
- await setup(page,"admin");
- const persisted:{row?:Record<string,unknown>}={};let writes=0;
- await page.route(`${backend}/rest/v1/question_overrides**`,async route=>{
-  const request=route.request();
-  if(request.method()==="GET")return route.fulfill({json:persisted.row?[persisted.row]:[]});
-  const draft=JSON.parse(request.postData()??"{}");writes++;
-  persisted.row={...persisted.row,...draft,updated_at:"2026-12-18T12:00:00Z"};
-  return route.fulfill({status:201,headers:{"content-type":"application/json"},json:request.headers().accept?.includes("object")?persisted.row:[persisted.row]});
- });
+test("bilingual bundled-question editor stays disabled until real Tatnet checks pass",async({page})=>{
+ const errors=await setup(page,"admin");let overrideWrites=0;
+ page.on("request",request=>{if(request.url().includes("/rest/v1/question_overrides")&&request.method()!=="GET")overrideWrites++;});
  await page.goto("/admin/");await expect(page.locator(".admin-shell")).toBeVisible();
  await page.locator(".admin-sidebar").getByRole("button",{name:"Questions",exact:true}).click();
- await page.getByLabel("Search original questions").fill("Ice Breakers-0");
- await page.getByRole("option").filter({hasText:"Ice Breakers-0"}).click();
- await page.getByLabel("English question").fill("What made you smile today?");
- await page.getByLabel("Russian translation").fill("Что заставило тебя сегодня улыбнуться?");
- await page.screenshot({path:`test-results/admin-question-editor-${test.info().project.name}.png`,fullPage:true});
- await page.getByRole("button",{name:"Save draft"}).click();await expect(page.getByText("Draft saved. Visitors will continue to see the published version.")).toBeVisible();
- expect(persisted.row?.is_published).not.toBe(true);
- await page.getByRole("button",{name:"Publish wording"}).click();await expect(page.getByText("Question published. It will appear after the public question list refreshes.")).toBeVisible();
- expect(persisted.row?.is_published).toBe(true);expect(persisted.row?.published_english_text).toBe("What made you smile today?");expect(writes).toBe(2);
- await page.reload();await page.locator(".admin-sidebar").getByRole("button",{name:"Questions",exact:true}).click();
- await page.getByLabel("Search original questions").fill("Ice Breakers-0");await page.getByRole("option").filter({hasText:"Ice Breakers-0"}).click();
- await expect(page.getByLabel("English question")).toHaveValue("What made you smile today?");
- await expect(page.locator(".question-override-status")).toContainText("Published edit is visible");
+ await expect(page.getByText(/bilingual library editor is disabled for this release/i)).toBeVisible();
+ await expect(page.getByRole("heading",{name:"Edit English and Russian wording"})).toHaveCount(0);
+ await expect(page.getByRole("heading",{name:"Add a speaking prompt"})).toBeVisible();
+ expect(overrideWrites).toBe(0);expect(errors).toEqual([]);
 });

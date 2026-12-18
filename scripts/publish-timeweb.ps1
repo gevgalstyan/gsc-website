@@ -1,13 +1,14 @@
 ﻿[CmdletBinding()]
 param(
     [string]$ExpectedBranch = 'timeweb-static',
-    [string]$ExpectedLocalBranch = 'codex/russian-translations-final-four',
+    [string]$ExpectedLocalBranch = 'codex/site-design-refresh-recovered',
     [string]$AppId = '246089',
     [int]$TimeoutMinutes = 30,
     [switch]$TestCurlArguments,
     [switch]$TestGitState,
     [string]$ExpectedCommit = '',
-    [string]$ExpectedProductionCommit = '56006e19e0055f87ef29680249629d1f4a19bd99'
+    [string]$ExpectedProductionCommit = '7aa63cef1d3075818023e251cfe37d97e0167e56',
+    [string]$TokenPath = 'D:\gsc-project\tmp\tatnet\.env.timeweb.local'
 )
 
 # Run from regular Windows PowerShell 5.1. curl.exe keeps Windows certificate
@@ -174,8 +175,8 @@ function Save-RollbackRecord($App, $Deployments, [string]$Commit, [string]$AppBr
     }
     $previousSuccessful = @($Deployments | Where-Object {
         [string]$_.commit_sha -ne $Commit -and [string]$_.status -match '^(success|successful|deployed|ready|completed)$'
-    } | Select-Object -First 1)
-    $path = Join-Path $script:RepoRoot ('tmp\timeweb-rollback-' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '.json')
+    } | Sort-Object { [string]$_.created_at } -Descending | Select-Object -First 1)
+    $path = Join-Path 'D:\gsc-project\recovery' ('timeweb-rollback-' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '.json')
     New-Item -ItemType Directory -Force -Path (Split-Path -Parent $path) | Out-Null
     $record = [ordered]@{
         captured_at = (Get-Date).ToString('o')
@@ -185,6 +186,7 @@ function Save-RollbackRecord($App, $Deployments, [string]$Commit, [string]$AppBr
         previous_deployment_id = if ($previousSuccessful.Count -gt 0) { [string]$previousSuccessful[0].id } else { $null }
         app = $safeApp
         recent_deployments = $recent
+        rollback_procedure = 'Redeploy the recorded previous_deployed_commit with POST /api/v1/apps/246089/deploy and JSON body {"commit_sha":"<previous_deployed_commit>"}; monitor its deployment ID until success, then verify the public site.'
         note = 'Rollback metadata only. Application secret values are intentionally excluded; use the recorded previous deployment in Timeweb.'
     }
     $record | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $path -Encoding UTF8
@@ -228,19 +230,27 @@ if ($TestGitState) {
     $parentOutput = & git rev-list --parents -n 1 HEAD
     $parentExit = $LASTEXITCODE
     $parents = if ($null -eq $parentOutput) { @() } else { ([string]$parentOutput).Trim() -split '\s+' }
-    if ($parentExit -ne 0 -or $parents.Count -ne 2 -or $parents[1] -ne $ExpectedProductionCommit) {
-        throw 'Git-state check found a release commit with an unexpected production parent.'
+    & git merge-base --is-ancestor $ExpectedProductionCommit HEAD
+    if ($parentExit -ne 0 -or $LASTEXITCODE -ne 0) {
+        throw 'Git-state check found that the verified production base is not an ancestor of this release.'
     }
-    Write-Output ('Exact release commit and production parent verified on ' + $ExpectedLocalBranch + '; no pending merge; no credentials read.')
+    Write-Output ('Exact release commit descends from verified production base on ' + $ExpectedLocalBranch + '; no pending merge; no credentials read.')
     return
 }
 
 try {
-    $tokenPath = Join-Path $script:RepoRoot '.env.timeweb.local'
-    $token = Read-EnvValue $tokenPath 'TIMEWEB_CLOUD_TOKEN'
-    if (-not $token) { Stop-Safely 'TIMEWEB_CLOUD_TOKEN is missing or empty in .env.timeweb.local.' }
-    & git check-ignore -q '.env.timeweb.local'
-    if ($LASTEXITCODE -ne 0) { Stop-Safely '.env.timeweb.local is not ignored by Git.' }
+    $tokenDirectory = Split-Path -Parent $TokenPath
+    $tokenRepoRootOutput = & git -C $tokenDirectory rev-parse --show-toplevel
+    $tokenRepoRootExit = $LASTEXITCODE
+    if ($tokenRepoRootExit -ne 0 -or -not $tokenRepoRootOutput) { Stop-Safely 'Could not verify the Git repository containing the configured token file.' }
+    $tokenRepoRoot = ([string]$tokenRepoRootOutput).Trim()
+    $tokenFileName = Split-Path -Leaf $TokenPath
+    & git -C $tokenRepoRoot check-ignore -q -- $tokenFileName
+    if ($LASTEXITCODE -ne 0) { Stop-Safely 'The configured token file is not excluded by Git ignore rules.' }
+    $tokenTracked = @(& git -C $tokenRepoRoot ls-files -- $tokenFileName)
+    if ($LASTEXITCODE -ne 0 -or $tokenTracked.Count -gt 0) { Stop-Safely 'The configured token file is tracked by Git.' }
+    $token = Read-EnvValue $TokenPath 'TIMEWEB_CLOUD_TOKEN'
+    if (-not $token) { Stop-Safely 'TIMEWEB_CLOUD_TOKEN is missing or empty in the configured token file.' }
     & git check-ignore -q '.env.local'
     if ($LASTEXITCODE -ne 0) { Stop-Safely '.env.local is not ignored by Git.' }
     $trackedPrivateFiles = @(& git ls-files -- '.env.local' '.env.timeweb.local')
@@ -290,18 +300,17 @@ try {
     if ($productionRemoteSha -ne $ExpectedProductionCommit -and $productionRemoteSha -ne $commit) {
         Stop-Safely 'The production branch is neither the verified production head nor the prepared release commit.'
     }
-    $releasePaths = @('scripts/publish-timeweb.ps1', 'scripts/validate-translations.mjs', 'scripts/verify-question-translations.mjs', 'src/data/questions.json')
-    $releaseFiles = @(& git diff --name-only ($ExpectedProductionCommit + '..' + $commit))
-    if ($LASTEXITCODE -ne 0 -or $releaseFiles.Count -ne $releasePaths.Count -or
-        @($releaseFiles | Where-Object { $releasePaths -notcontains [string]$_ }).Count -gt 0 -or
-        @($releasePaths | Where-Object { $releaseFiles -notcontains $_ }).Count -gt 0) {
-        Stop-Safely 'The release commit contains unexpected or missing files compared with the reviewed production parent.'
+    & git merge-base --is-ancestor $ExpectedProductionCommit $commit
+    if ($LASTEXITCODE -ne 0) { Stop-Safely 'The exact release commit does not descend from the verified latest production commit.' }
+    & git diff --quiet ($ExpectedProductionCommit + '..' + $commit) -- 'src/data/questions.json'
+    if ($LASTEXITCODE -ne 0) { Stop-Safely 'The bundled question library differs from the verified production base.' }
+    $adminSource = Get-Content -LiteralPath (Join-Path $script:RepoRoot 'src\components\admin-dashboard.tsx') -Raw
+    if ($adminSource -notmatch 'questionOverrideEditorEnabledForRelease\s*=\s*false' -or
+        $adminSource -notmatch 'questionOverrideEditorEnabledForRelease\s*&&\s*<section className="admin-panel question-library-admin"') {
+        Stop-Safely 'The bilingual bundled-question editor release gate is missing or enabled.'
     }
-    $releaseParents = @(([string](& git rev-list --parents -n 1 HEAD)).Trim() -split '\s+')
-    if ($LASTEXITCODE -ne 0 -or $releaseParents.Count -ne 2 -or $releaseParents[1] -ne $ExpectedProductionCommit) {
-        Stop-Safely 'The exact release commit is not a direct child of the verified latest production commit.'
-    }
-    Write-Output ('Exact release commit verified as a direct child of production: ' + $ExpectedProductionCommit + ' -> ' + $commit)
+    Write-Output ('Exact release commit descends from verified production base: ' + $ExpectedProductionCommit + ' -> ' + $commit)
+    Write-Output 'Bundled question source is unchanged; bilingual editor remains disabled.'
 
     $envPath = Join-Path $script:RepoRoot '.env.local'
     $backend = Read-EffectiveEnvValue $envPath 'NEXT_PUBLIC_SUPABASE_URL'
@@ -329,6 +338,7 @@ try {
         Stop-Safely 'Could not read the currently published legal effective date; refusing to alter it in this build.'
     }
     $date = $Matches[1]
+    if ($date -ne '2026-12-16') { Stop-Safely ('The published legal date is ' + $date + '; this release must preserve 2026-12-16.') }
     $env:NEXT_PUBLIC_LEGAL_EFFECTIVE_DATE = $date
     Write-Output ('Preserving the currently published legal effective date: ' + $date)
     $checks = @(
@@ -401,7 +411,7 @@ try {
     }
     $previousSuccessful = @($deployments | Where-Object {
         [string]$_.commit_sha -ne $commit -and [string]$_.status -match '^(success|successful|deployed|ready|completed)$'
-    } | Select-Object -First 1)
+    } | Sort-Object { [string]$_.created_at } -Descending | Select-Object -First 1)
     if ($previousSuccessful.Count -eq 0) { Stop-Safely 'Timeweb has no successful deployment to record as a rollback target.' }
     $rollbackCommit = [string]$previousSuccessful[0].commit_sha
     Save-RollbackRecord $app $deployments $commit $appBranch $productionRemoteSha
@@ -558,6 +568,8 @@ try {
     Write-Output ('Public login bundle confirms Tatnet project ' + $backendUri.Host)
     & node 'scripts/verify-question-translations.mjs'
     if ($LASTEXITCODE -ne 0) { Stop-Safely 'Live translated-question interaction check failed.' }
+    & node 'scripts/verify-live-presentation.mjs'
+    if ($LASTEXITCODE -ne 0) { Stop-Safely 'Live language/theme persistence check failed.' }
     if (Test-Path -LiteralPath $deployIntentPath) { Remove-Item -LiteralPath $deployIntentPath -Force }
     Write-Output 'Publication and public checks completed successfully.'
 } catch {
