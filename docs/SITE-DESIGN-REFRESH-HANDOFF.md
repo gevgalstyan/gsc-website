@@ -7,6 +7,7 @@ Updated 2026-12-18. This is a local review build; production and production data
 - Recovered commit: `9a191573e1ec7e1292dc49ccaf43272fad99b678` (`Refresh club site and add safe question editor`). It is a child of the reviewed production branch commit `7aa63cef1d3075818023e251cfe37d97e0167e56`.
 - Review worktree: `D:\gsc-project\tmp\site-design-refresh-review`.
 - Review branch: `codex/site-design-refresh-recovered`.
+- Local implementation/fix commit: `5fa69ee38f477e426569e57557ca78a75cc91413` (on top of recovered `9a19157`).
 - The original checkout at `D:\gsc-project\tmp\atnet` was preserved. Its previously uncommitted changes were copied into this separate review worktree; the original checkout was not reset or cleaned.
 - Recovery searches found the commit in that original local repository/worktree. The parent checkout and `D:\gsc-website` did not contain it; the latter was left untouched. No checkout was reset or cleaned.
 - Build output uses the ignored local `.env.local`; it is excluded from Git. The preview uses production-mode public Tatnet settings with registration and new bookings paused and legal date `2026-12-16`.
@@ -42,7 +43,7 @@ Passed in this worktree:
 - `npm run validate:static`: 27 HTML documents and 467 local link destinations.
 - `npm run test:auth`: 42 tests; `npm run tatnet:schema:check`; `npm run test:tatnet`: 12 isolated PGlite tests.
 - `npm run test:audit:browser`: 15/15 with synthetic browser/data fixtures. Targeted refinement browser tests passed for contact language switching and responsive help/policy layouts. `node scripts/verify-question-translations.mjs` passed its category, All Categories, Favorites, reveal/reset and copy checks at desktop/mobile sizes.
-- Auth configuration browser fixture: the missing-CAPTCHA case passed on desktop and mobile after fixing the Windows executable path. A later full wrapper rerun began successfully but stalled after that first fixture while moving to its next build; it was interrupted. The previous successful four-browser-case run is recorded in the working session, not a live authentication test.
+- Auth configuration browser fixture: the missing-CAPTCHA case passed on desktop and mobile after fixing the Windows executable path. A later full wrapper rerun stalled while moving to the next build and was interrupted; the missing-Supabase case was not verified in that rerun. No live authentication test was performed.
 
 Automated browser fixtures and PGlite tests use synthetic sessions/data. They do **not** establish successful login with a real account or database authorization in Tatnet.
 
@@ -63,4 +64,6 @@ To complete this verification, the owner must provide access to an isolated Tatn
 
 ## Recovery bundle
 
-After the final review commit, a Git bundle containing the recovered review branch and its `timeweb-static` base is saved outside temporary folders at `D:\gsc-project\recovery\gsc-site-design-refresh-review.bundle`. Verify it with `git bundle verify` before restoring elsewhere.
+The verified Git bundle containing the recovered review branch and its `timeweb-static` base is saved outside temporary folders at `D:\gsc-project\recovery\gsc-site-design-refresh-review-final.bundle`. The implementation/fix commit is `5fa69ee38f477e426569e57557ca78a75cc91413`; the bundle includes the final branch head and base `7aa63cef1d3075818023e251cfe37d97e0167e56`.
+
+One push attempt failed before reaching GitHub because Windows Git had no credential (`SEC_E_NO_CREDENTIALS`). The remote branch was not changed; authentication was not retried. Production was not deployed.
