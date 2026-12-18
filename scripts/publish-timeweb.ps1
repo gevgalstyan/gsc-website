@@ -126,6 +126,27 @@ function Find-BranchValue($Object) {
     return $null
 }
 
+function Resolve-GitPath([string]$GitPath, [string]$BasePath) {
+    if ([string]::IsNullOrWhiteSpace($GitPath)) { Stop-Safely 'Git returned an empty deployment marker path.' }
+    $candidate = $GitPath.Trim()
+    # Git for Windows can return an absolute drive path using forward slashes,
+    # especially when the repository is a linked worktree. Never Join-Path an
+    # already rooted path to the repository; that creates an invalid D:\D:\... path.
+    if ($candidate -match '^/([A-Za-z])/(.*)$') {
+        $candidate = $Matches[1] + ':\' + ($Matches[2] -replace '/', '\')
+    } elseif ($candidate -match '^[A-Za-z]:[\\/]') {
+        $candidate = $candidate -replace '/', '\'
+    } elseif ($candidate -match '^\\\\') {
+        $candidate = $candidate -replace '/', '\'
+    } elseif ([IO.Path]::IsPathRooted($candidate)) {
+        Stop-Safely 'Git returned an unsupported rooted deployment marker path.'
+    } else {
+        $candidate = Join-Path $BasePath $candidate
+    }
+    try { return [IO.Path]::GetFullPath($candidate) }
+    catch { Stop-Safely 'Git returned an invalid deployment marker path.' }
+}
+
 function Get-PendingMergeHead {
     $previousPreference = $ErrorActionPreference
     try {
@@ -234,7 +255,26 @@ if ($TestGitState) {
     if ($parentExit -ne 0 -or $LASTEXITCODE -ne 0) {
         throw 'Git-state check found that the verified production base is not an ancestor of this release.'
     }
+    $testIntentName = 'timeweb-publish-intent-246089-' + $ExpectedCommit + '.json'
+    $outsideRepoDirectory = [IO.Path]::GetPathRoot($script:RepoRoot)
+    Push-Location -LiteralPath $outsideRepoDirectory
+    try {
+        $testGitPathOutput = & git -C $script:RepoRoot rev-parse --git-path $testIntentName
+        $testGitPathExit = $LASTEXITCODE
+    } finally { Pop-Location }
+    if ($testGitPathExit -ne 0 -or $null -eq $testGitPathOutput) { throw 'Git-state check could not resolve the deployment marker path.' }
+    $resolvedGitPath = Resolve-GitPath -GitPath ([string]$testGitPathOutput) -BasePath $script:RepoRoot
+    $absoluteCandidate = ([string]$testGitPathOutput).Trim() -replace '/', '\'
+    $expectedAbsoluteGitPath = [IO.Path]::GetFullPath($absoluteCandidate)
+    $resolvedRelativePath = Resolve-GitPath -GitPath 'relative-marker-test\intent.json' -BasePath $script:RepoRoot
+    $expectedRelativePath = [IO.Path]::GetFullPath((Join-Path $script:RepoRoot 'relative-marker-test\intent.json'))
+    if (-not [IO.Path]::IsPathRooted($resolvedGitPath) -or $resolvedGitPath -ne $expectedAbsoluteGitPath -or
+        -not (Test-Path -LiteralPath (Split-Path -Parent $resolvedGitPath)) -or
+        $resolvedRelativePath -ne $expectedRelativePath) {
+        throw 'Git-state check failed absolute or relative marker path resolution.'
+    }
     Write-Output ('Exact release commit descends from verified production base on ' + $ExpectedLocalBranch + '; no pending merge; no credentials read.')
+    Write-Output 'Deployment marker path resolution passed for absolute Git worktree output and relative output from a different working directory.'
     return
 }
 
@@ -400,7 +440,7 @@ try {
     $intentPathOutput = & git rev-parse --git-path $intentName
     $intentPathExit = $LASTEXITCODE
     if ($intentPathExit -ne 0 -or $null -eq $intentPathOutput) { Stop-Safely 'Could not prepare the private deployment-resume marker path.' }
-    $deployIntentPath = [IO.Path]::GetFullPath((Join-Path $script:RepoRoot ([string]$intentPathOutput).Trim()))
+    $deployIntentPath = Resolve-GitPath -GitPath ([string]$intentPathOutput) -BasePath $script:RepoRoot
     $deployIntentExists = Test-Path -LiteralPath $deployIntentPath
     if ($deployIntentExists) {
         try { $deployIntent = Get-Content -LiteralPath $deployIntentPath -Raw | ConvertFrom-Json }
