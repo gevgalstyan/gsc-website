@@ -37,15 +37,15 @@ export function Footer() {
       <div className="footer-top">
         <div className="footer-brand">
           <Image src={logo} alt="Galstyan’s Speaking Club logo" width={60} height={60} />
-          <div><strong>{settings["settings.club_name"] || "Galstyan’s Speaking Club"}</strong><span>English ON.</span></div>
+          <div><strong>{settings["settings.club_name"] || "Galstyan’s Speaking Club"}</strong><span>{ru ? "Говорим по-английски." : "English ON."}</span></div>
         </div>
-        <div className="footer-entity"><p>English conversation club in Sergiev Posad.</p><small>Hosted by Gevorg Galstyan</small><span lang="ru">Разговорный клуб английского языка в Сергиевом Посаде</span></div>
+      <div className="footer-entity"><p>{ru ? "Разговорный клуб английского языка в Сергиевом Посаде." : "English conversation club in Sergiev Posad."}</p><small>{ru ? "Организатор — Геворг Галстян" : "Hosted by Gevorg Galstyan"}</small></div>
       </div>
       <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Galstyan’s Speaking Club</span>
-        <nav className="legal-links" aria-label="Footer navigation"><Link href="/about">About</Link><Link href="/meetups">Meetups</Link><Link href="/questions">Questions</Link><Link href="/how-it-works">How it works</Link><Link href="/community">Community</Link><Link href="/membership">Membership</Link><Link href="/faq">FAQ</Link><Link href="/contact">Contact</Link><Link href="/privacy/">{ru ? "Конфиденциальность" : "Privacy"}</Link><Link href="/terms/">{ru ? "Условия" : "Terms"}</Link><Link href="/cookies/">{ru ? "Cookie и хранение" : "Cookies"}</Link><Link href="/privacy-requests/">{ru ? "Запрос о данных" : "Data requests"}</Link></nav>
-        <div className={`social-links${socialsInteracted ? " interacted" : ""}`} aria-label="Social media">
-          {socialLinks.map((social) => <a className={`social-${social.label.toLowerCase()}`} key={social.label} href={settings[`settings.${social.label.toLowerCase()}_url`] || social.href} target="_blank" rel="noreferrer" aria-label={`Follow GSC on ${social.label}`} onPointerDown={() => setSocialsInteracted(true)} onFocus={() => setSocialsInteracted(true)}>{social.label === "Telegram" ? <Send aria-hidden="true" /> : social.label === "Instagram" ? <Instagram aria-hidden="true" /> : <span aria-hidden="true">{social.label === "Threads" ? "@" : "VK"}</span>}</a>)}
+        <nav className="legal-links" aria-label={ru ? "Навигация в подвале сайта" : "Footer navigation"}><Link href="/about">{ru ? "О клубе" : "About"}</Link><Link href="/meetups">{ru ? "Встречи" : "Meetups"}</Link><Link href="/questions">{ru ? "Вопросы" : "Questions"}</Link><Link href="/how-it-works">{ru ? "Как это работает" : "How it works"}</Link><Link href="/community">{ru ? "Сообщество" : "Community"}</Link><Link href="/membership">{ru ? "Участие" : "Membership"}</Link><Link href="/faq">{ru ? "Вопросы и ответы" : "FAQ"}</Link><Link href="/contact">{ru ? "Контакты" : "Contact"}</Link><Link href="/privacy/">{ru ? "Конфиденциальность" : "Privacy"}</Link><Link href="/terms/">{ru ? "Условия" : "Terms"}</Link><Link href="/cookies/">{ru ? "Файлы cookie" : "Cookies"}</Link><Link href="/privacy-requests/">{ru ? "Запрос о данных" : "Data requests"}</Link></nav>
+        <div className={`social-links${socialsInteracted ? " interacted" : ""}`} aria-label={ru ? "Социальные сети" : "Social media"}>
+          {socialLinks.map((social) => <a className={`social-${social.label.toLowerCase()}`} key={social.label} href={settings[`settings.${social.label.toLowerCase()}_url`] || social.href} target="_blank" rel="noreferrer" aria-label={ru ? `Открыть GSC в ${social.label}` : `Follow GSC on ${social.label}`} onPointerDown={() => setSocialsInteracted(true)} onFocus={() => setSocialsInteracted(true)}>{social.label === "Telegram" ? <Send aria-hidden="true" /> : social.label === "Instagram" ? <Instagram aria-hidden="true" /> : <span aria-hidden="true">{social.label === "Threads" ? "@" : "VK"}</span>}</a>)}
         </div>
       </div>
     </footer>

@@ -2,6 +2,7 @@
 
 import { Moon, Sun } from "lucide-react";
 import { useSyncExternalStore } from "react";
+import { useDashboardLanguage } from "@/hooks/use-dashboard-language";
 
 type Theme = "light" | "dark";
 
@@ -10,6 +11,7 @@ function currentTheme(): Theme {
 }
 
 export function ThemeToggle({ compact = false }: { compact?: boolean }) {
+  const ru = useDashboardLanguage().language === "ru";
   const theme = useSyncExternalStore(
     (onStoreChange) => {
       window.addEventListener("gsc-theme-change", onStoreChange);
@@ -28,8 +30,9 @@ export function ThemeToggle({ compact = false }: { compact?: boolean }) {
   }
 
   const isDark = theme === "dark";
-  return <button className={`theme-toggle${compact ? " theme-toggle-compact" : ""}`} type="button" onClick={toggleTheme} aria-label={`Switch to ${isDark ? "light" : "dark"} mode`} title={`Switch to ${isDark ? "light" : "dark"} mode`}>
+  const label = ru ? (isDark ? "Переключить на светлую тему" : "Переключить на тёмную тему") : `Switch to ${isDark ? "light" : "dark"} mode`;
+  return <button className={`theme-toggle${compact ? " theme-toggle-compact" : ""}`} type="button" onClick={toggleTheme} aria-label={label} title={label}>
     {isDark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
-    {!compact && <span>{isDark ? "Light" : "Dark"}</span>}
+    {!compact && <span>{ru ? (isDark ? "Светлая" : "Тёмная") : (isDark ? "Light" : "Dark")}</span>}
   </button>;
 }

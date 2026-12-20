@@ -12,3 +12,11 @@ export function authLinkFailure(code?: string, status?: number) {
   if (status && status >= 500) return "The sign-in service is temporarily unavailable. Please try again later. We could not confirm the result.";
   return "We could not complete this link. It may be incomplete, no longer valid, or already used. Request a fresh email, or log in if you have already verified your account.";
 }
+export function authLinkFailureLocalized(code?: string, status?: number, ru = false) {
+  if (!ru) return authLinkFailure(code, status);
+  if (code === "pkce_code_verifier_not_found" || code === "bad_code_verifier") return "Эта ссылка требует браузер, в котором вы начали регистрацию или сброс пароля. Откройте её там или запросите новое письмо. Очистка данных браузера или переход из почтового приложения в Safari тоже могут быть причиной.";
+  if (code === "otp_expired" || code === "flow_state_expired" || code === "flow_state_not_found") return "Срок действия ссылки истёк или она уже использована. Если вы подтвердили почту, войдите в аккаунт. В противном случае запросите новое письмо и откройте только последнее.";
+  if (code === "access_denied") return "Запрос на вход не был подтверждён. Попробуйте снова или запросите новое письмо.";
+  if (status && status >= 500) return "Сервис входа временно недоступен. Попробуйте позже. Результат запроса подтвердить не удалось.";
+  return "Не удалось обработать ссылку. Возможно, она неполная, недействительная или уже использована. Запросите новое письмо либо войдите, если почта уже подтверждена.";
+}

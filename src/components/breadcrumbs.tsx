@@ -1,7 +1,7 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { StructuredData } from "@/components/structured-data";
 import { absoluteUrl } from "@/lib/seo";
+import { BreadcrumbNavigation } from "@/components/breadcrumb-navigation";
 
 export function Breadcrumbs({ label, path, schemaLabel }: { label: ReactNode; path: string; schemaLabel?: string }) {
   const data = {
@@ -15,9 +15,7 @@ export function Breadcrumbs({ label, path, schemaLabel }: { label: ReactNode; pa
 
   return (
     <>
-      <nav className="breadcrumbs" aria-label="Breadcrumb">
-        <Link href="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">{label}</span>
-      </nav>
+      <BreadcrumbNavigation label={label} path={path} />
       <StructuredData data={data} />
     </>
   );

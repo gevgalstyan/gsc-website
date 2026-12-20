@@ -2,7 +2,7 @@
 
 Start here, then read the relevant section of [КАРТА_ПРОЕКТА.md](КАРТА_ПРОЕКТА.md) and the actual source. Contributor safety rules: [AGENTS.md](AGENTS.md).
 
-Verified against GitHub's read-only `timeweb-static` commit `7aa63cef1d3075818023e251cfe37d97e0167e56` on 2026-12-18. This describes repository code, not proof of the current deployment, DNS, Auth settings or applied database schema. The recovered redesign findings and local verification are tracked in [SITE-REDESIGN-AUDIT.md](docs/SITE-REDESIGN-AUDIT.md) and its current [recovery handoff](docs/SITE-REDESIGN-HANDOFF.md).
+Verified against the locally available `origin/timeweb-static` commit `b7fe52f8cc96e467a6f2622d7e7bc92b8a930412` on 2026-12-21. A fresh Git fetch was blocked by Windows Git TLS credential availability, so this is not claimed as the latest remote head or current deployed commit. This describes repository code, not proof of deployment, DNS, Auth settings or applied database schema. The recovered redesign findings and local verification are tracked in [SITE-REDESIGN-AUDIT.md](docs/SITE-REDESIGN-AUDIT.md), [design refresh handoff](docs/SITE-DESIGN-REFRESH-HANDOFF.md), and [localization verification](docs/LOCALIZATION-VERIFICATION.md).
 
 ## Architecture at a glance
 
