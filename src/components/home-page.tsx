@@ -28,6 +28,7 @@ import { privacyProtectionEnabled } from "@/lib/privacy-protection";
 import { useDashboardLanguage } from "@/hooks/use-dashboard-language";
 import styles from "./home-page.module.css";
 import { LocalizedHostPhoto } from "@/components/localized-host-photo";
+import { selectExistingPublicContent, type ExistingPublicContentRow } from "@/lib/public-content-locale";
 
 function meetupDate(meetup: PublishedMeetup, ru: boolean) {
   const date = new Date(meetup.starts_at);
@@ -59,6 +60,9 @@ export function HomePage({ initialAuthOpen = false, viewer, meetups = [], conten
   const [publicContent, setPublicContent] = useState(content);
   const [publicDataState, setPublicDataState] = useState<"loading" | "ready" | "error">(deferPublicData ? "loading" : "ready");
   const [publicDataAttempt, setPublicDataAttempt] = useState(0);
+  const displayContent = ru
+    ? selectExistingPublicContent("ru", Object.entries(publicContent).map(([key, value]) => ({ key, value, published_value: value })))
+    : publicContent;
 
   useEffect(() => {
     if (browserViewer.authLoading || browserViewer.role !== "loggedOut") return;
@@ -81,7 +85,7 @@ export function HomePage({ initialAuthOpen = false, viewer, meetups = [], conten
     ])
       .then(([meetups, contentRows]) => {
         setPublicMeetups(meetups as PublishedMeetup[]);
-        if (contentRows) setPublicContent(Object.fromEntries((contentRows.data ?? []).map((item: { key: string; value: string; published_value: string | null }) => [item.key, item.published_value ?? item.value])));
+        if (contentRows) setPublicContent(selectExistingPublicContent(ru ? "ru" : "en", (contentRows.data ?? []) as ExistingPublicContentRow[]));
         setPublicDataState("ready");
       })
       .catch(() => { if (!controller.signal.aborted) setPublicDataState("error"); })
@@ -91,7 +95,7 @@ export function HomePage({ initialAuthOpen = false, viewer, meetups = [], conten
     window.addEventListener("focus", refreshWhenVisible);
     document.addEventListener("visibilitychange", refreshWhenVisible);
     return () => { controller.abort(); window.clearTimeout(timeout); window.removeEventListener("focus", refreshWhenVisible); document.removeEventListener("visibilitychange", refreshWhenVisible); };
-  }, [browserViewer.userId, deferPublicData, publicDataAttempt]);
+  }, [browserViewer.userId, deferPublicData, publicDataAttempt, ru]);
 
   function retryPublicData() {
     setPublicDataState("loading");
@@ -102,14 +106,14 @@ export function HomePage({ initialAuthOpen = false, viewer, meetups = [], conten
     <>
       <Header onAuth={() => setAuthOpen(true)} viewer={browserViewer} liveViewer={browserViewer} />
       <main>
-        {publicContent["settings.banner_text"] && <aside className="site-banner" role="status">{publicContent["settings.banner_text"]}</aside>}
+        {displayContent["settings.banner_text"] && <aside className="site-banner" role="status">{displayContent["settings.banner_text"]}</aside>}
         <section id="home" className="hero section">
           <div className="hero-copy">
-          <span className="eyebrow"><i /> {publicContent["home.hero.eyebrow"] || (ru ? "Сергиев Посад · разговорный английский" : "Sergiev Posad · English speaking community")}</span>
-            {publicContent["home.hero.title"] === "English Speaking Club in Sergiev Posad" || !publicContent["home.hero.title"] ? <h1>{ru ? <>Разговорный<br /><em>английский</em><small> в Сергиевом Посаде</small></> : <>English<br /><em>Speaking Club</em><small> in Sergiev Posad</small></>}</h1> : <h1>{publicContent["home.hero.title"]}</h1>}
-            <p className="hero-lead">{publicContent["home.hero.subtitle"] || publicContent["homepage.hero.lead"] || (ru ? "Дружелюбный разговорный клуб английского языка в Сергиевом Посаде. Практикуйте английский в живом общении." : "A friendly English conversation club in Sergiev Posad. Practice spoken English with real people.")}</p>
+          <span className="eyebrow"><i /> {displayContent["home.hero.eyebrow"] || (ru ? "Сергиев Посад · разговорный английский" : "Sergiev Posad · English speaking community")}</span>
+            {displayContent["home.hero.title"] === "English Speaking Club in Sergiev Posad" || !displayContent["home.hero.title"] ? <h1>{ru ? <>Разговорный<br /><em>английский</em><small> в Сергиевом Посаде</small></> : <>English<br /><em>Speaking Club</em><small> in Sergiev Posad</small></>}</h1> : <h1>{displayContent["home.hero.title"]}</h1>}
+            <p className="hero-lead">{displayContent["home.hero.subtitle"] || displayContent["homepage.hero.lead"] || (ru ? "Дружелюбный разговорный клуб английского языка в Сергиевом Посаде. Практикуйте английский в живом общении." : "A friendly English conversation club in Sergiev Posad. Practice spoken English with real people.")}</p>
             <div className="hero-buttons">
-              <AuthAwareCta kind="join" role={browserViewer.role} className={`button button-primary${browserViewer.role === "loggedOut" ? ` ${styles.joinPulse}` : ""}`} loggedOutLabel={publicContent["home.hero.cta"] || "Join the club"} loggedOutHref={publicContent["home.hero.cta_url"] || "/?auth=register"} adminDestination="admin" onLoggedOutAuth={() => setAuthOpen(true)} />
+              <AuthAwareCta kind="join" role={browserViewer.role} className={`button button-primary${browserViewer.role === "loggedOut" ? ` ${styles.joinPulse}` : ""}`} loggedOutLabel={displayContent["home.hero.cta"] || (ru ? "Присоединиться к клубу" : "Join the club")} loggedOutHref={displayContent["home.hero.cta_url"] || "/?auth=register"} adminDestination="admin" onLoggedOutAuth={() => setAuthOpen(true)} />
               <Link className="button button-quiet" href="/meetups">{ru ? "Посмотреть встречи" : "Explore meetups"} <ArrowDown /></Link>
             </div>
             <p className="hero-proof"><span>{ru ? "Встречи офлайн" : "Offline meetups"}</span><i aria-hidden="true" /><span>{ru ? "Разговорный английский" : "Spoken English"}</span><i aria-hidden="true" /><span>Сергиев Посад</span></p>
@@ -162,7 +166,7 @@ export function HomePage({ initialAuthOpen = false, viewer, meetups = [], conten
 
         <section id="community" className="section community-section">
           <div className="community-panel">
-            <div className="community-copy"><span className="eyebrow">{ru ? "Принципы GSC" : "The GSC way"}</span><h2>{ru ? <>Сообщество для практики английского в <em>Сергиевом Посаде.</em></> : <>An English-speaking community in <em>Sergiev Posad.</em></>}</h2><p>{ru ? "Мы общаемся только на английском от начала до конца встречи. Когда исчезает страх ошибиться, говорить становится легче." : "From the first minute to the last, we speak English only. You’ll discover that fluency grows when the fear of mistakes disappears."}</p><a className="button button-light" href={publicContent["settings.telegram_url"] || socialLinks[0].href} target="_blank" rel="noreferrer">{ru ? "Наш Telegram" : "Join our Telegram"} <ArrowRight /></a></div>
+            <div className="community-copy"><span className="eyebrow">{ru ? "Принципы GSC" : "The GSC way"}</span><h2>{ru ? <>Сообщество для практики английского в <em>Сергиевом Посаде.</em></> : <>An English-speaking community in <em>Sergiev Posad.</em></>}</h2><p>{ru ? "Мы общаемся только на английском от начала до конца встречи. Когда исчезает страх ошибиться, говорить становится легче." : "From the first minute to the last, we speak English only. You’ll discover that fluency grows when the fear of mistakes disappears."}</p><a className="button button-light" href={displayContent["settings.telegram_url"] || socialLinks[0].href} target="_blank" rel="noreferrer">{ru ? "Наш Telegram" : "Join our Telegram"} <ArrowRight /></a></div>
             <div className="principles">
               <div><span>01</span><Check /><h3>{ru ? "Только английский" : "English only"}</h3><p>{ru ? "Простое правило, которое многое меняет." : "The simplest rule—and the one that changes everything."}</p></div>
               <div><span>02</span><Check /><h3>{ru ? "Живое общение" : "Real connection"}</h3><p>{ru ? "Интересные люди и разговоры, которые хочется запомнить." : "Interesting people and conversations worth remembering."}</p></div>

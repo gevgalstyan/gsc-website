@@ -713,10 +713,10 @@ export const faqItems: readonly FaqItem[] = [
     "id": "language",
     "category": "Website features",
     "question": "How do I switch between English and Russian?",
-    "answer": "Use EN / РУ for this help center and the legal documents; the account has a shared language preference. The question library has its own translation control, and only the 100 authored Ice Breakers currently have Russian translations, not all 2,000 questions.",
+    "answer": "Use EN / РУ for this help center and the legal documents; the account has a shared language preference. The question library has a separate Translate control, and Russian translations are available for all 2,000 conversation questions.",
     "ru": {
       "question": "Как переключать английский и русский?",
-      "answer": "Кнопка EN / РУ переключает справку и юридические документы; личный кабинет использует то же предпочтение языка. У библиотеки есть отдельная кнопка перевода, причём русский перевод есть у 100 авторских Ice Breakers, а не у всех 2 000 вопросов."
+      "answer": "Кнопка EN / РУ переключает справку и юридические документы; личный кабинет использует то же предпочтение языка. У библиотеки вопросов есть отдельная кнопка «Перевести». Русский перевод доступен для всех 2 000 разговорных вопросов."
     }
   },
   {

@@ -8,6 +8,7 @@ import { Instagram, Send } from "lucide-react";
 import { useEffect, useState } from "react";
 import { socialLinks } from "@/lib/site-data";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
+import { selectExistingPublicContent, type ExistingPublicContentRow } from "@/lib/public-content-locale";
 
 export function Footer() {
   const ru = useDashboardLanguage().language === "ru";
@@ -23,12 +24,12 @@ export function Footer() {
     void client.from("site_content_public").select("key,value,published_value").eq("is_public", true).eq("published_is_enabled", true).abortSignal(controller.signal)
       .then(({ data }) => {
         if (!active || !data) return;
-        setSettings(Object.fromEntries(data.map((item) => [item.key, item.published_value ?? item.value])));
+        setSettings(selectExistingPublicContent(ru ? "ru" : "en", data as ExistingPublicContentRow[]));
       }, () => { /* Keep authored footer links when the optional public projection is unavailable. */ });
     const refresh = () => { if (document.visibilityState === "visible") setRefreshVersion((version) => version + 1); };
     window.addEventListener("focus", refresh); document.addEventListener("visibilitychange", refresh);
     return () => { active = false; controller.abort(); window.removeEventListener("focus", refresh); document.removeEventListener("visibilitychange", refresh); };
-  }, [refreshVersion]);
+  }, [refreshVersion, ru]);
 
   const logo = isSiteMedia(settings["settings.logo"]) ? settings["settings.logo"] : "/gsc-logo.jpg";
 

@@ -11,6 +11,8 @@ import Image from "next/image";
 import { ChangeEvent, useMemo, useRef, useState } from "react";
 import { ArrowDown, ArrowUp, Check, Eye, History, ImagePlus, Monitor, Plus, RotateCcw, Save, Send, Smartphone, Trash2, Upload } from "lucide-react";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
+import { useDashboardLanguage } from "@/hooks/use-dashboard-language";
+import { adminText } from "@/lib/admin-copy";
 
 export type EditableContent = {
   key: string;
@@ -103,6 +105,8 @@ export function ContentEditor({
   currentUserId: string;
   mode?: "content" | "media" | "settings";
 }) {
+  const { language } = useDashboardLanguage();
+  const t = (text: string) => adminText(language, text);
   const [content, setContent] = useState(initialContent);
   const [faq, setFaq] = useState(initialFaq);
   const [revisions, setRevisions] = useState(initialRevisions);
@@ -112,7 +116,8 @@ export function ContentEditor({
   const [showPreview, setShowPreview] = useState(false);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
-  const [error, setError] = useState("");
+  const [error, setRawError] = useState("");
+  const setError = (message: string) => setRawError(t(message));
   const [uploadAlt, setUploadAlt] = useState("");
   const actionLock = useRef(false);
 
@@ -141,7 +146,7 @@ export function ContentEditor({
     || (page === "faq" && faq.some((item, index) => item.draft_question !== item.published_question || item.draft_answer !== item.published_answer || item.is_enabled !== item.published_is_enabled || index * 10 !== item.published_sort_order));
 
   function flash(message: string) {
-    setNotice(message);
+    setNotice(t(message));
     window.setTimeout(() => setNotice(""), 4500);
   }
 
@@ -154,7 +159,10 @@ export function ContentEditor({
     if (!actionAlreadyLocked && !beginAction()) return false;
     const invalid = pageContent.find((item) => item.content_type === "url" ? !validLink(item.draft_value ?? "") : item.content_type === "image" ? !validImage(item.draft_value ?? "") : false);
     if (invalid) {
-      setError(invalid.content_type === "image" ? `${invalid.label ?? invalid.key} must use a project image or one uploaded in Media.` : `${invalid.label ?? invalid.key} must be an http(s) URL or a site path beginning with /.`);
+      const label = invalid.label ?? invalid.key;
+      setError(invalid.content_type === "image"
+        ? language === "ru" ? `Поле «${label}» должно ссылаться на изображение проекта или файл из раздела «Медиа».` : `${label} must use a project image or one uploaded in Media.`
+        : language === "ru" ? `В поле «${label}» укажите URL с http(s) или путь сайта, начинающийся с /.` : `${label} must be an http(s) URL or a site path beginning with /.`);
       if (!actionAlreadyLocked) finishAction();
       return false;
     }
@@ -210,7 +218,7 @@ export function ContentEditor({
 
   // Publishes one page atomically through the database RPC and records a revision.
   async function publish() {
-    if (!window.confirm(`Publish the current ${page === "settings" ? "site settings" : `${page} page`} draft?`)) return;
+    if (!window.confirm(language === "ru" ? `Опубликовать черновик: ${page === "settings" ? "настройки сайта" : t(pages.find(([slug]) => slug === page)?.[1] ?? page)}?` : `Publish the current ${page === "settings" ? "site settings" : `${page} page`} draft?`)) return;
     if (!beginAction()) return;
     try {
       const saved = await saveDraft(true, true);
@@ -239,7 +247,7 @@ export function ContentEditor({
   }
 
   async function discard() {
-    if (!hasDraftChanges || !window.confirm("Discard the unpublished changes for this page?")) return;
+    if (!hasDraftChanges || !window.confirm(t("Discard the unpublished changes for this page?"))) return;
     if (!beginAction()) return;
     try {
       const client = getSupabaseBrowserClient();
@@ -255,7 +263,7 @@ export function ContentEditor({
 
   // Restores a historical snapshot into draft state so it can be reviewed first.
   async function restoreRevision(id: string) {
-    if (!window.confirm("Restore this published version into the draft? You can preview it before publishing.")) return;
+    if (!window.confirm(t("Restore this published version into the draft? You can preview it before publishing."))) return;
     if (!beginAction()) return;
     try {
       const client = getSupabaseBrowserClient();
@@ -328,7 +336,7 @@ export function ContentEditor({
   async function deleteMedia(asset: MediaAsset) {
     const used = content.some((item) => item.draft_value === asset.public_url || item.published_value === asset.public_url);
     if (used) return setError("This image is in use. Replace it in the content editor before deleting it.");
-    if (!window.confirm("Delete this unused image? This cannot be undone.")) return;
+    if (!window.confirm(t("Delete this unused image? This cannot be undone."))) return;
     if (!beginAction()) return;
     const client = getSupabaseBrowserClient();
     if (!client) { finishAction(); return setError("The media service is unavailable. Try again when online."); }
@@ -345,19 +353,19 @@ export function ContentEditor({
   if (mode === "media") return <MediaManager media={media} uploadAlt={uploadAlt} setUploadAlt={setUploadAlt} uploadImage={uploadImage} deleteMedia={deleteMedia} busy={busy} notice={notice} error={error} />;
 
   return <section className="content-editor-shell">
-    {mode === "content" && <nav className="content-page-nav" aria-label="Website pages">
-      <p>Website pages</p>
-      {pages.map(([slug, label]) => <button key={slug} className={page === slug ? "active" : ""} onClick={() => { setPage(slug); setShowPreview(false); }} disabled={busy}>{label}</button>)}
+    {mode === "content" && <nav className="content-page-nav" aria-label={t("Website pages")}>
+      <p>{t("Website pages")}</p>
+      {pages.map(([slug, label]) => <button key={slug} className={page === slug ? "active" : ""} onClick={() => { setPage(slug); setShowPreview(false); }} disabled={busy}>{t(label)}</button>)}
     </nav>}
 
     <div className="content-editor-workspace">
       <header className="content-editor-header">
-        <div><p className="dashboard-kicker">{mode === "settings" ? "Global configuration" : "Structured page editor"}</p><h2>{mode === "settings" ? "Site settings" : pages.find(([slug]) => slug === page)?.[1]}</h2><span className={hasDraftChanges ? "draft-state changed" : "draft-state"}>{hasDraftChanges ? "Unpublished changes" : "Published version"}</span></div>
+        <div><p className="dashboard-kicker">{mode === "settings" ? t("Global configuration") : t("Structured page editor")}</p><h2>{mode === "settings" ? t("Site settings") : t(pages.find(([slug]) => slug === page)?.[1] ?? page)}</h2><span className={hasDraftChanges ? "draft-state changed" : "draft-state"}>{hasDraftChanges ? t("Unpublished changes") : t("Published version")}</span></div>
         <div className="content-editor-actions">
-          <button onClick={() => void saveDraft()} disabled={busy}><Save />Save draft</button>
-          <button onClick={() => setShowPreview((value) => !value)} aria-pressed={showPreview}><Eye />Preview</button>
-          <button className="publish" onClick={() => void publish()} disabled={busy}><Send />Publish</button>
-          <button onClick={() => void discard()} disabled={busy || !hasDraftChanges}><RotateCcw />Discard changes</button>
+          <button onClick={() => void saveDraft()} disabled={busy}><Save />{t("Save draft")}</button>
+          <button onClick={() => setShowPreview((value) => !value)} aria-pressed={showPreview}><Eye />{t("Preview")}</button>
+          <button className="publish" onClick={() => void publish()} disabled={busy}><Send />{t("Publish")}</button>
+          <button onClick={() => void discard()} disabled={busy || !hasDraftChanges}><RotateCcw />{t("Discard changes")}</button>
         </div>
       </header>
       {notice && <div className="editor-message success" role="status"><Check />{notice}</div>}
@@ -365,40 +373,47 @@ export function ContentEditor({
 
       <div className={showPreview ? "content-editor-columns with-preview" : "content-editor-columns"}>
         <div className="content-fields">
-          {Object.entries(grouped).map(([section, fields]) => <fieldset key={section} className="content-field-group"><legend>{section}</legend>{fields?.map((item) => <label key={item.key} className="content-field">
-            <span>{item.label ?? item.key}<small>{item.key}</small></span>
-            {item.content_type === "textarea" || item.content_type === "seo" ? <textarea value={item.draft_value ?? ""} maxLength={20000} onChange={(event) => updateContent(item.key, { draft_value: event.target.value })} /> : item.content_type === "image" ? <div className="content-image-picker"><input value={item.draft_value ?? ""} maxLength={2048} onChange={(event) => updateContent(item.key, { draft_value: event.target.value })} /><select aria-label={`Choose uploaded image for ${item.label ?? item.key}`} value="" onChange={(event) => event.target.value && updateContent(item.key, { draft_value: event.target.value })}><option value="">Choose from Media…</option>{media.map((asset) => <option key={asset.id} value={asset.public_url}>{asset.alt_text || asset.storage_path}</option>)}</select></div> : <input type={item.content_type === "url" ? "url" : "text"} value={item.draft_value ?? ""} maxLength={20000} onChange={(event) => updateContent(item.key, { draft_value: event.target.value })} />}
-            <span className="content-field-toggle"><input type="checkbox" checked={item.is_enabled} onChange={(event) => updateContent(item.key, { is_enabled: event.target.checked })} /> Enabled</span>
+          {language === "ru" && mode === "content" && <p className="editor-message" role="note">{t("Stored CMS copy is unchanged by the interface language. The current schema has no Russian content fields; dynamic public copy keeps its stored language until bilingual CMS support is released.")}</p>}
+          {Object.entries(grouped).map(([section, fields]) => <fieldset key={section} className="content-field-group"><legend>{t(section)}</legend>{fields?.map((item) => <label key={item.key} className="content-field">
+            <span>{t(item.label ?? item.key)}<small>{item.key}</small></span>
+            {item.content_type === "textarea" || item.content_type === "seo" ? <textarea value={item.draft_value ?? ""} maxLength={20000} onChange={(event) => updateContent(item.key, { draft_value: event.target.value })} /> : item.content_type === "image" ? <div className="content-image-picker"><input value={item.draft_value ?? ""} maxLength={2048} onChange={(event) => updateContent(item.key, { draft_value: event.target.value })} /><select aria-label={`${t("Choose an uploaded image")} ${t(item.label ?? item.key)}`} value="" onChange={(event) => event.target.value && updateContent(item.key, { draft_value: event.target.value })}><option value="">{t("Choose from Media…")}</option>{media.map((asset) => <option key={asset.id} value={asset.public_url}>{asset.alt_text || asset.storage_path}</option>)}</select></div> : <input type={item.content_type === "url" ? "url" : "text"} value={item.draft_value ?? ""} maxLength={20000} onChange={(event) => updateContent(item.key, { draft_value: event.target.value })} />}
+            <span className="content-field-toggle"><input type="checkbox" checked={item.is_enabled} onChange={(event) => updateContent(item.key, { is_enabled: event.target.checked })} /> {t("Enabled")}</span>
           </label>)}</fieldset>)}
           {page === "faq" && <FaqEditor items={faq} update={updateFaq} add={addFaq} move={moveFaq} />}
         </div>
         {showPreview && <DraftPreview page={page} fields={pageContent} faq={faq} previewMode={previewMode} setPreviewMode={setPreviewMode} />}
       </div>
 
-      <section className="revision-panel"><div><History /><h3>Revision history</h3></div>{revisions.filter((item) => item.page_slug === page).slice(0, 8).map((item) => <article key={item.id}><span>{item.action}</span><time dateTime={item.created_at}>{new Date(item.created_at).toLocaleString()} · {item.changed_by === currentUserId ? "You" : "Administrator"}</time><button onClick={() => void restoreRevision(item.id)} disabled={busy}>Restore to draft</button></article>)}{!revisions.some((item) => item.page_slug === page) && <p>No published revisions yet.</p>}</section>
+      <section className="revision-panel"><div><History /><h3>{t("Revision history")}</h3></div>{revisions.filter((item) => item.page_slug === page).slice(0, 8).map((item) => <article key={item.id}><span>{t(item.action)}</span><time dateTime={item.created_at}>{new Date(item.created_at).toLocaleString(language === "ru" ? "ru-RU" : "en-GB")} {t("·")}{t(item.changed_by === currentUserId ? "You" : "Administrator")}</time><button onClick={() => void restoreRevision(item.id)} disabled={busy}>{t("Restore to draft")}</button></article>)}{!revisions.some((item) => item.page_slug === page) && <p>{t("No published revisions yet.")}</p>}</section>
     </div>
   </section>;
 }
 
 function FaqEditor({ items, update, add, move }: { items: EditableFaq[]; update: (id: string, patch: Partial<EditableFaq>) => void; add: () => void; move: (index: number, direction: -1 | 1) => void }) {
-  return <fieldset className="content-field-group faq-editor"><legend>FAQ items</legend>{items.map((item, index) => <article key={item.id}>
-    <div className="faq-editor-order"><button aria-label="Move question up" disabled={index === 0} onClick={() => move(index, -1)}><ArrowUp /></button><button aria-label="Move question down" disabled={index === items.length - 1} onClick={() => move(index, 1)}><ArrowDown /></button><span>{index + 1}</span></div>
-    <label>Question<input value={item.draft_question} maxLength={500} onChange={(event) => update(item.id, { draft_question: event.target.value })} /></label>
-    <label>Answer<textarea value={item.draft_answer} maxLength={5000} onChange={(event) => update(item.id, { draft_answer: event.target.value })} /></label>
-    <label className="content-field-toggle"><input type="checkbox" checked={item.is_enabled} onChange={(event) => update(item.id, { is_enabled: event.target.checked })} /> Enabled</label>
-    <button className="faq-remove" onClick={() => update(item.id, { is_enabled: false, draft_question: item.draft_question })}><Trash2 />Remove from site</button>
-  </article>)}<button className="add-content-item" onClick={add}><Plus />Add FAQ item</button></fieldset>;
+  const { language } = useDashboardLanguage();
+  const t = (text: string) => adminText(language, text);
+  return <fieldset className="content-field-group faq-editor"><legend>{t("FAQ items")}</legend>{language === "ru" && <p className="editor-message" role="note">{t("FAQ text is stored in one language in the current schema; the interface switch does not translate saved answers.")}</p>}{items.map((item, index) => <article key={item.id}>
+    <div className="faq-editor-order"><button aria-label={t("Move question up")} disabled={index === 0} onClick={() => move(index, -1)}><ArrowUp /></button><button aria-label={t("Move question down")} disabled={index === items.length - 1} onClick={() => move(index, 1)}><ArrowDown /></button><span>{index + 1}</span></div>
+    <label>{t("Question")}<input value={item.draft_question} maxLength={500} onChange={(event) => update(item.id, { draft_question: event.target.value })} /></label>
+    <label>{t("Answer")}<textarea value={item.draft_answer} maxLength={5000} onChange={(event) => update(item.id, { draft_answer: event.target.value })} /></label>
+    <label className="content-field-toggle"><input type="checkbox" checked={item.is_enabled} onChange={(event) => update(item.id, { is_enabled: event.target.checked })} /> {t("Enabled")}</label>
+    <button className="faq-remove" onClick={() => update(item.id, { is_enabled: false, draft_question: item.draft_question })}><Trash2 />{t("Remove from site")}</button>
+  </article>)}<button className="add-content-item" onClick={add}><Plus />{t("Add FAQ item")}</button></fieldset>;
 }
 
 function DraftPreview({ page, fields, faq, previewMode, setPreviewMode }: { page: string; fields: EditableContent[]; faq: EditableFaq[]; previewMode: "desktop" | "mobile"; setPreviewMode: (mode: "desktop" | "mobile") => void }) {
+  const { language } = useDashboardLanguage();
+  const t = (text: string) => adminText(language, text);
   const value = (suffix: string) => fields.find((item) => item.key.endsWith(suffix))?.draft_value ?? "";
-  const title = value("hero.title") || value("local_heading") || value("host.name") || "Page preview";
-  const intro = value("intro") || value("hero.subtitle") || value("host.bio") || "Your draft content will appear here.";
+  const title = value("hero.title") || value("local_heading") || value("host.name") || t("Page preview");
+  const intro = value("intro") || value("hero.subtitle") || value("host.bio") || t("Your draft content will appear here.");
   const photo = fields.find((item) => item.content_type === "image" && item.is_enabled)?.draft_value;
   const cta = fields.find((item) => item.key.endsWith(".cta"))?.draft_value;
-  return <aside className="draft-preview-panel"><header><span>Draft preview</span><div><button className={previewMode === "desktop" ? "active" : ""} onClick={() => setPreviewMode("desktop")} aria-label="Desktop preview"><Monitor /></button><button className={previewMode === "mobile" ? "active" : ""} onClick={() => setPreviewMode("mobile")} aria-label="Mobile preview"><Smartphone /></button></div></header><div className={`draft-preview-frame ${previewMode}`}><div className="draft-preview-page"><small>{page.replaceAll("-", " ")}</small>{photo && validImage(photo) && <div className="draft-preview-image"><Image src={photo} alt="Draft preview" fill sizes="420px" unoptimized /></div>}<h3>{title}</h3>{intro.split(/\n\n+/).slice(0, 4).map((paragraph, index) => <p key={`${index}:${paragraph}`}>{paragraph}</p>)}{cta && <span className="draft-preview-cta">{cta}</span>}{page === "faq" && faq.filter((item) => item.is_enabled).slice(0, 3).map((item) => <details key={item.id}><summary>{item.draft_question || "Untitled question"}</summary><p>{item.draft_answer}</p></details>)}</div></div></aside>;
+  return <aside className="draft-preview-panel"><header><span>{t("Draft preview")}</span><div><button className={previewMode === "desktop" ? "active" : ""} onClick={() => setPreviewMode("desktop")} aria-label={t("Desktop preview")}><Monitor /></button><button className={previewMode === "mobile" ? "active" : ""} onClick={() => setPreviewMode("mobile")} aria-label={t("Mobile preview")}><Smartphone /></button></div></header><div className={`draft-preview-frame ${previewMode}`}><div className="draft-preview-page"><small>{t(pages.find(([slug]) => slug === page)?.[1] ?? page)}</small>{photo && validImage(photo) && <div className="draft-preview-image"><Image src={photo} alt={t("Draft preview")} fill sizes="420px" unoptimized /></div>}<h3>{title}</h3>{intro.split(/\n\n+/).slice(0, 4).map((paragraph, index) => <p key={`${index}:${paragraph}`}>{paragraph}</p>)}{cta && <span className="draft-preview-cta">{cta}</span>}{page === "faq" && faq.filter((item) => item.is_enabled).slice(0, 3).map((item) => <details key={item.id}><summary>{item.draft_question || t("Untitled question")}</summary><p>{item.draft_answer}</p></details>)}</div></div></aside>;
 }
 
 function MediaManager({ media, uploadAlt, setUploadAlt, uploadImage, deleteMedia, busy, notice, error }: { media: MediaAsset[]; uploadAlt: string; setUploadAlt: (value: string) => void; uploadImage: (event: ChangeEvent<HTMLInputElement>) => void; deleteMedia: (asset: MediaAsset) => void; busy: boolean; notice: string; error: string }) {
-  return <section className="media-manager"><header><div><p className="dashboard-kicker">Public asset library</p><h2>Media</h2><p>Upload optimized source images, then select their URL in the Content Editor. Files are limited to 5 MB.</p></div><label className="media-upload"><ImagePlus /><span>Upload image</span><input type="file" accept="image/jpeg,image/png,image/webp,image/avif" onChange={uploadImage} disabled={busy} /></label></header><label className="media-alt-input">Alt text for the next upload<input value={uploadAlt} maxLength={500} onChange={(event) => setUploadAlt(event.target.value)} placeholder="Describe the image for people using screen readers" /></label>{notice && <div className="editor-message success"><Check />{notice}</div>}{error && <div className="editor-message error">{error}</div>}<div className="media-grid">{media.map((asset) => <article key={asset.id}><div><Image src={asset.public_url} alt={asset.alt_text || "Uploaded site image"} fill sizes="(max-width: 700px) 90vw, 260px" unoptimized /></div><strong>{asset.alt_text || "No alt text yet"}</strong><small>{asset.mime_type.replace("image/", "").toUpperCase()} · {friendlyBytes(asset.size_bytes)}</small><button onClick={() => navigator.clipboard.writeText(asset.public_url)}><Upload />Copy URL</button><button className="media-delete" onClick={() => void deleteMedia(asset)} disabled={busy}><Trash2 />Delete unused</button></article>)}</div>{!media.length && <p className="admin-empty">No uploaded site media yet. The host photo and logo remain available from the project’s public assets.</p>}</section>;
+  const { language } = useDashboardLanguage();
+  const t = (text: string) => adminText(language, text);
+  return <section className="media-manager"><header><div><p className="dashboard-kicker">{t("Public asset library")}</p><h2>{t("Media")}</h2><p>{t("Upload optimized source images, then select their URL in the Content Editor. Files are limited to 5 MB.")}</p></div><label className="media-upload"><ImagePlus /><span>{t("Upload image")}</span><input type="file" accept="image/jpeg,image/png,image/webp,image/avif" onChange={uploadImage} disabled={busy} /></label></header><label className="media-alt-input">{t("Alt text for the next upload")}<input value={uploadAlt} maxLength={500} onChange={(event) => setUploadAlt(event.target.value)} placeholder={t("Describe the image for people using screen readers")} /></label>{notice && <div className="editor-message success"><Check />{notice}</div>}{error && <div className="editor-message error">{error}</div>}<div className="media-grid">{media.map((asset) => <article key={asset.id}><div><Image src={asset.public_url} alt={asset.alt_text || t("Uploaded site image")} fill sizes="(max-width: 700px) 90vw, 260px" unoptimized /></div><strong>{asset.alt_text || t("No alt text yet")}</strong><small>{asset.mime_type.replace("image/", "").toUpperCase()} · {friendlyBytes(asset.size_bytes)}</small><button onClick={() => navigator.clipboard.writeText(asset.public_url)}><Upload />{t("Copy URL")}</button><button className="media-delete" onClick={() => void deleteMedia(asset)} disabled={busy}><Trash2 />{t("Delete unused")}</button></article>)}</div>{!media.length && <p className="admin-empty">{t("No uploaded site media yet. The host photo and logo remain available from the project’s public assets.")}</p>}</section>;
 }

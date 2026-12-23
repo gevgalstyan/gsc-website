@@ -93,7 +93,7 @@ Exact routes and page files: [route catalogue](КАРТА_ПРОЕКТА.md#rout
 | Безопасность и минимальные grants | [hardening.sql](supabase/tatnet/hardening.sql), [permissions.sql](supabase/tatnet/permissions.sql); только входы локального генератора |
 | Единственный новый admin | [bootstrap-admin.sql](supabase/tatnet/bootstrap-admin.sql); owner-only, подтверждённый email/password, UUID из нового Auth |
 | Изоляция прав и совместимость | [tatnet-clean.test.mjs](tests/sql/tatnet-clean.test.mjs), [локальный fixture](tests/helpers/supabase-fixture.mjs) |
-| Публичный CMS-контракт | [home-page.tsx](src/components/home-page.tsx), [footer.tsx](src/components/footer.tsx): `site_content_public`; `site_faq_public` пока не используется публичной FAQ |
+| Публичный CMS-контракт | [home-page.tsx](src/components/home-page.tsx), [public-content-locale.ts](src/lib/public-content-locale.ts), [footer.tsx](src/components/footer.tsx): старые проекции без RU-полей; русский интерфейс не подменяет статический RU-контент английским CMS-текстом |
 
 Новая схема содержит 22 таблицы, без старых пользователей и тестовых строк.
 `site_content`/`site_faq_items` — закрытые admin-источники; публичные проекции синхронизируются
@@ -109,3 +109,5 @@ For the Tatnet release set NEXT_PUBLIC_LEGAL_EFFECTIVE_DATE to the Moscow public
 ## Current local redesign stage
 
 See [SITE-REDESIGN-AUDIT.md](docs/SITE-REDESIGN-AUDIT.md) for the observed baseline and [SITE-REDESIGN-HANDOFF.md](docs/SITE-REDESIGN-HANDOFF.md) for the recovered branch, preview, screenshots, verified checks and staging blockers. The published question library is unchanged; editor changes are protected overlays requiring the new database migration. Public meetup reads do not enable signup or bookings. Public FAQ and SEO remain build-time/static and need separate integration work.
+
+Schema-compatible localization release: [LOCALIZATION-VERIFICATION.md](docs/LOCALIZATION-VERIFICATION.md). The bilingual CMS migration remains on `codex/full-site-localization`; this release uses only existing public projections and existing admin schema fields.
