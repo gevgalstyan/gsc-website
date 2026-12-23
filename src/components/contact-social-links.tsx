@@ -5,6 +5,7 @@ import { MessageCircle, Send } from "lucide-react";
 import { useDashboardLanguage } from "@/hooks/use-dashboard-language";
 import { socialLinks } from "@/lib/site-data";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
+import { selectExistingPublicContent, type ExistingPublicContentRow } from "@/lib/public-content-locale";
 import { SupportEmail } from "@/components/operator-details";
 
 function safeHttpsLink(value: string | undefined, fallback: string) {
@@ -25,12 +26,12 @@ export function ContactSocialLinks() {
     let active = true;
     void client.from("site_content_public").select("key,value,published_value").eq("is_public", true).eq("published_is_enabled", true).abortSignal(controller.signal)
       .then(({ data }) => {
-        if (active && data) setSettings(Object.fromEntries(data.map((row) => [row.key, row.published_value ?? row.value])));
+        if (active && data) setSettings(selectExistingPublicContent(ru ? "ru" : "en", data as ExistingPublicContentRow[]));
       }, () => { /* Keep the checked-in public channel links when the projection is unavailable. */ });
     const refresh = () => { if (document.visibilityState === "visible") setRefreshVersion((version) => version + 1); };
     window.addEventListener("focus", refresh); document.addEventListener("visibilitychange", refresh);
     return () => { active = false; controller.abort(); window.removeEventListener("focus", refresh); document.removeEventListener("visibilitychange", refresh); };
-  }, [refreshVersion]);
+  }, [refreshVersion, ru]);
 
   const telegram = safeHttpsLink(settings["settings.telegram_url"] ?? settings["contact.telegram_url"], socialLinks[0].href);
   return <section className="section public-section public-contact-settings" aria-label={ru ? "Контакты клуба" : "Club contact links"}>

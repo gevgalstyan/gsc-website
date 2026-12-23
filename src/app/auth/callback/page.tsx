@@ -4,9 +4,10 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import { safeAuthDestination } from "@/lib/auth-redirect";
-import { authLinkFailure } from "@/lib/auth-link";
+import { authLinkFailureLocalized } from "@/lib/auth-link";
 import { EmailLinkConfirmation } from "@/components/email-link-confirmation";
 import styles from "@/components/email-auth.module.css";
+import { useDashboardLanguage } from "@/hooks/use-dashboard-language";
 
 function BrowserCallback() {
   const params = useSearchParams();
@@ -15,8 +16,9 @@ function BrowserCallback() {
   return link.tokenHash !== null ? <EmailLinkConfirmation tokenHash={link.tokenHash} type={link.type} next={link.next} /> : <SessionCallback link={link} />;
 }
 function SessionCallback({ link }: { link: { next: string | null; code: string | null; error: string | null } }) {
+  const ru = useDashboardLanguage().language === "ru";
   const started = useRef(false);
-  const [message, setMessage] = useState("Completing secure sign-in…");
+  const [message, setMessage] = useState(ru ? "Завершаем защищённый вход…" : "Completing secure sign-in…");
   useEffect(() => {
     if (started.current) return;
     started.current = true;
@@ -29,9 +31,9 @@ function SessionCallback({ link }: { link: { next: string | null; code: string |
     void (async () => {
       try {
         const client = getSupabaseBrowserClient();
-        if (!client) { setMessage("Member access is unavailable in this browser. Allow storage for this site or try another browser."); return; }
-        if (errorCode) { setMessage(authLinkFailure(errorCode)); return; }
-        if ((accessToken && !refreshToken) || (!accessToken && refreshToken)) { setMessage("This link is incomplete. Open the full link from your email or request a fresh email."); return; }
+        if (!client) { setMessage(ru ? "В этом браузере вход недоступен. Разрешите хранилище для сайта или попробуйте другой браузер." : "Member access is unavailable in this browser. Allow storage for this site or try another browser."); return; }
+        if (errorCode) { setMessage(authLinkFailureLocalized(errorCode, undefined, ru)); return; }
+        if ((accessToken && !refreshToken) || (!accessToken && refreshToken)) { setMessage(ru ? "Ссылка неполная. Откройте ссылку целиком из письма или запросите новое письмо." : "This link is incomplete. Open the full link from your email or request a fresh email."); return; }
         let result;
         if (link.code) {
           result = await client.auth.exchangeCodeForSession(link.code);
@@ -39,17 +41,17 @@ function SessionCallback({ link }: { link: { next: string | null; code: string |
           result = await client.auth.setSession({ access_token: accessToken, refresh_token: refreshToken });
         } else {
           // An authenticated member may return here, but an empty link is not evidence of verification.
-          setMessage("This page has no sign-in details. Log in if your email is already verified, or request a fresh email."); return;
+          setMessage(ru ? "На этой странице нет данных для входа. Войдите, если почта уже подтверждена, или запросите новое письмо." : "This page has no sign-in details. Log in if your email is already verified, or request a fresh email."); return;
         }
-        if (result.error) { setMessage(authLinkFailure(result.error.code, result.error.status)); return; }
-        if (!result.data.session) { setMessage("The link did not establish a session. Please log in or request a fresh email."); return; }
+        if (result.error) { setMessage(authLinkFailureLocalized(result.error.code, result.error.status, ru)); return; }
+        if (!result.data.session) { setMessage(ru ? "Ссылка не создала сеанс. Войдите или запросите новое письмо." : "The link did not establish a session. Please log in or request a fresh email."); return; }
         // Ask Auth for the trusted current user; do not rely solely on stored session claims.
         const verified = await client.auth.getUser();
-        if (verified.error || !verified.data.user?.email_confirmed_at) { setMessage("We could not confirm a verified account. Log in or request a new verification email."); return; }
+        if (verified.error || !verified.data.user?.email_confirmed_at) { setMessage(ru ? "Не удалось подтвердить аккаунт. Войдите или запросите новое письмо для подтверждения." : "We could not confirm a verified account. Log in or request a new verification email."); return; }
         window.location.replace(next.startsWith("/reset-password") || recovery ? "/reset-password/" : `/auth/verified/?next=${encodeURIComponent(next)}`);
-      } catch { setMessage("We couldn’t complete sign-in. Check your connection and request a fresh email if needed."); }
+      } catch { setMessage(ru ? "Не удалось завершить вход. Проверьте подключение и при необходимости запросите новое письмо." : "We couldn’t complete sign-in. Check your connection and request a fresh email if needed."); }
     })();
-  }, [link]);
-  return <main className={styles.page}><section className={styles.panel}><h1>Secure member access</h1><p className={styles.intro} role="status">{message}</p><Link className={styles.textButton} href="/login/">Log In</Link><Link className={styles.textButton} href="/forgot-password/">Request a new password reset link</Link><Link className={styles.textButton} href="/verify-email/">Request a new verification email</Link></section></main>;
+  }, [link, ru]);
+  return <main className={styles.page}><section className={styles.panel}><h1>{ru ? "Защищённый вход участника" : "Secure member access"}</h1><p className={styles.intro} role="status">{message}</p><Link className={styles.textButton} href="/login/">{ru ? "Войти" : "Log In"}</Link><Link className={styles.textButton} href="/forgot-password/">{ru ? "Запросить новую ссылку для сброса пароля" : "Request a new password reset link"}</Link><Link className={styles.textButton} href="/verify-email/">{ru ? "Запросить новое письмо подтверждения" : "Request a new verification email"}</Link></section></main>;
 }
 export default function Page() { return <Suspense fallback={<main>Completing secure sign-in…</main>}><BrowserCallback /></Suspense>; }

@@ -4,9 +4,11 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 import { missingProfileColumns, dataLoadExplanation } from "@/lib/profile-schema";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import { validateNames, type RegistrationDetails } from "@/lib/registration";
+import { useDashboardLanguage } from "@/hooks/use-dashboard-language";
 
 import styles from "./email-auth.module.css";
 export function MemberPersonalDetails({ userId }: { userId: string }) {
+  const ru = useDashboardLanguage().language === "ru";
   const [revision,setRevision] = useState(0);
   const [legacy,setLegacy] = useState(false);
   const [details, setDetails] = useState<Pick<RegistrationDetails, "first_name" | "surname"> | null>(null);
@@ -39,9 +41,10 @@ export function MemberPersonalDetails({ userId }: { userId: string }) {
     finally { lock.current = false; setBusy(false); }
   }
   if (legacy) return null; // Optional fields are unavailable; the main profile editor remains usable.
-  return <section className={styles.panel} style={{ maxWidth: "none", marginBottom: 24 }} aria-label="Personal details"><h2>Personal details</h2>{details && <form className={styles.form} noValidate onSubmit={save} aria-busy={busy}><DataNotice kind="profile" /><p className={styles.intro}>Email: {email || "Available in your Auth account"}. Contact the club if you need help changing it.</p><fieldset disabled={busy}>{(["first_name","surname"] as const).map(field => <label key={field} className={styles.field}>
-      {field === "first_name" ? "First name" : "Surname"}
+  const renderedNotice = ru ? ({ "Additional personal fields are not enabled yet. Your main profile settings are available below; no profile information has been removed.": "Дополнительные личные поля пока недоступны. Основные настройки профиля доступны ниже; сведения из профиля не удалялись.", "Your profile record could not be found. Contact the club so it can be checked without replacing your account.": "Профиль не найден. Свяжитесь с клубом, чтобы его проверили и не заменяли ваш аккаунт.", "We couldn’t load your personal details. Please try again later.": "Не удалось загрузить личные данные. Повторите попытку позже.", "Personal details saved.": "Личные данные сохранены.", "We couldn’t save your details. Please try again.": "Не удалось сохранить данные. Повторите попытку.", "We couldn’t reach the profile service. Please try again.": "Не удалось связаться со службой профилей. Повторите попытку." } as Record<string, string>)[notice] ?? (notice ? "Не удалось загрузить личные данные. Повторите попытку." : "") : notice;
+  return <section className={styles.panel} style={{ maxWidth: "none", marginBottom: 24 }} aria-label={ru ? "Личные данные" : "Personal details"} lang={ru ? "ru" : "en"}><h2>{ru ? "Личные данные" : "Personal details"}</h2>{details && <form className={styles.form} noValidate onSubmit={save} aria-busy={busy}><DataNotice kind="profile" /><p className={styles.intro}>{ru ? "Электронная почта" : "Email"}: {email || (ru ? "Указана в аккаунте авторизации" : "Available in your Auth account")}. {ru ? "Свяжитесь с клубом, если нужна помощь с её изменением." : "Contact the club if you need help changing it."}</p><fieldset disabled={busy}>{(["first_name","surname"] as const).map(field => <label key={field} className={styles.field}>
+      {field === "first_name" ? (ru ? "Имя" : "First name") : (ru ? "Фамилия" : "Surname")}
       <input name={field} defaultValue={details[field]} maxLength={80} required aria-invalid={Boolean(errors[field])} />
       {errors[field] && <small role="alert">{errors[field]}</small>}
-    </label>)}</fieldset><button className={styles.primary} disabled={busy}>{busy ? "Saving…" : "Save personal details"}</button></form>}{notice && <p className={styles.notice} role="status">{notice}</p>}{!details && !legacy && <button className={styles.textButton} type="button" onClick={()=>setRevision(value=>value+1)}>Retry personal details</button>}</section>;
+    </label>)}</fieldset><button className={styles.primary} disabled={busy}>{busy ? (ru ? "Сохраняем…" : "Saving…") : (ru ? "Сохранить личные данные" : "Save personal details")}</button></form>}{notice && <p className={styles.notice} role="status">{renderedNotice}</p>}{!details && !legacy && <button className={styles.textButton} type="button" onClick={()=>setRevision(value=>value+1)}>{ru ? "Повторить загрузку личных данных" : "Retry personal details"}</button>}</section>;
 }

@@ -4,12 +4,13 @@ import type { Metadata, Viewport } from "next";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/seo";
 import { BrowserViewerProvider } from "@/hooks/use-browser-viewer";
 import { PrivacyNotice } from "@/components/privacy-notice";
+import { RoutePreferences } from "@/components/route-preferences";
 import "./globals.css";
 import "./business-flow.css";
 import "./design-system.css";
 import "./dashboard-experience.css";
 
-const themeScript = `(()=>{let saved;try{saved=localStorage.getItem('gsc-theme')}catch(e){}const theme=saved==='dark'||saved==='light'?saved:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme})()`;
+const themeScript = `(()=>{let saved,language;try{saved=localStorage.getItem('gsc-theme');language=localStorage.getItem('gsc-language')}catch(e){}const theme=saved==='dark'||saved==='light'?saved:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme;document.documentElement.lang=language==='ru'?'ru':'en'})()`;
 const canonicalOriginScript = `(()=>{if(location.hostname==='www.galstyansspeakingclub.ru'){location.replace('https://galstyansspeakingclub.ru'+location.pathname+location.search+location.hash)}})()`;
 
 
@@ -61,5 +62,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#07101c", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth"><head><script dangerouslySetInnerHTML={{ __html: canonicalOriginScript }} /><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head><body><BrowserViewerProvider><PrivacyNotice compact />{children}</BrowserViewerProvider></body></html>;
+  return <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth"><head><script dangerouslySetInnerHTML={{ __html: canonicalOriginScript }} /><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head><body><BrowserViewerProvider><RoutePreferences /><PrivacyNotice compact />{children}</BrowserViewerProvider></body></html>;
 }

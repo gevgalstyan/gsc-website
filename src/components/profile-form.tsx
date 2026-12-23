@@ -13,6 +13,7 @@ import { ChangeEvent, FormEvent, useEffect, useRef, useState } from "react";
 import { Camera, Trash2 } from "lucide-react";
 import { AvatarImageError, prepareAvatarImage, validateAvatarSource, loadAvatarImage } from "@/lib/avatar-image";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
+import { useDashboardLanguage } from "@/hooks/use-dashboard-language";
 
 // Enable only with the separately reviewed database extension.
 const recordConsent = process.env.NEXT_PUBLIC_PHOTO_CONSENT_LEDGER === "enabled";
@@ -44,6 +45,7 @@ export function ProfileForm({
   initialAvatarUrl: string | null;
   onboarding?: boolean;
 }) {
+  const ru = useDashboardLanguage().language === "ru";
   const inputRef = useRef<HTMLInputElement>(null);
   const previewRef = useRef<string | null>(null);
   const [avatarPath, setAvatarPath] = useState(initialProfile.avatar_path);
@@ -63,6 +65,31 @@ export function ProfileForm({
   const [deletionRequestOpen, setDeletionRequestOpen] = useState(false);
   const [deletionConfirmed, setDeletionConfirmed] = useState(false);
   const busy = saving || uploading;
+  const profileMessagesRu: Record<string, string> = {
+    "We couldn’t read the photo. Try a JPEG file.": "Не удалось прочитать фотографию. Выберите файл JPEG.",
+    "Your profile photo has been updated.": "Фотография профиля обновлена.",
+    "Profile photos are temporarily unavailable.": "Фотографии профиля временно недоступны.",
+    "We couldn’t remove your photo. Please try again.": "Не удалось удалить фотографию. Повторите попытку.",
+    "The photo was removed, but your profile could not be refreshed. Please reload the page.": "Фотография удалена, но профиль не удалось обновить. Перезагрузите страницу.",
+    "Photo removed. Please contact support to confirm consent withdrawal.": "Фотография удалена. Свяжитесь с поддержкой, чтобы подтвердить отзыв согласия.",
+    "Your uploaded photo has been removed.": "Загруженная фотография удалена.",
+    "Please add the name you’d like the community to use.": "Укажите имя, которым к вам будут обращаться участники сообщества.",
+    "We couldn’t save your profile. Please check the fields and try again.": "Не удалось сохранить профиль. Проверьте поля и повторите попытку.",
+    "Profile complete. Opening the club…": "Профиль заполнен. Открываем клуб…",
+    "Profile saved.": "Профиль сохранён.",
+    "Photo access was denied. Log in again and retry; the club may need to check private photo permissions.": "В доступе к фотографии отказано. Войдите снова и повторите попытку. Возможно, клубу нужно проверить разрешения на личные фотографии.",
+    "We couldn’t finish updating your photo. Check your connection and refresh to check the saved photo before retrying.": "Не удалось обновить фотографию. Проверьте подключение и перезагрузите страницу, чтобы убедиться, сохранилась ли фотография, прежде чем повторять попытку.",
+    "That photo is larger than 20 MB. Please choose a smaller image.": "Размер фотографии превышает 20 МБ. Выберите файл меньшего размера.",
+    "That photo is empty. Please choose another image.": "Файл фотографии пуст. Выберите другое изображение.",
+    "We couldn’t recognize this image. Choose a genuine JPEG, PNG or WebP file, not a renamed HEIC photo.": "Не удалось распознать изображение. Выберите настоящий файл JPEG, PNG или WebP, а не файл HEIC с изменённым расширением.",
+    "This browser couldn’t decode that photo. For HEIC/HEIF, export as JPEG using Most Compatible, then choose the JPEG file.": "Браузер не смог открыть эту фотографию. Для HEIC/HEIF экспортируйте её в JPEG с настройкой «Наиболее совместимый», затем выберите файл JPEG.",
+    "This browser couldn’t prepare the photo. Please try a JPEG or PNG.": "Браузер не смог подготовить фотографию. Попробуйте файл JPEG или PNG.",
+    "That image has no usable pixels.": "В этом изображении нет доступных пикселей.",
+    "This browser couldn’t prepare the photo.": "Браузер не смог подготовить фотографию.",
+    "This browser could not prepare a supported photo. Try exporting it as JPEG.": "Браузер не смог подготовить фотографию поддерживаемого формата. Попробуйте экспортировать её в JPEG.",
+    "The prepared photo is still larger than 5 MB. Please choose another image.": "Размер подготовленной фотографии всё ещё превышает 5 МБ. Выберите другое изображение.",
+  };
+  const noticeText = notice && ru ? profileMessagesRu[notice.text] ?? notice.text : notice?.text;
 
   useEffect(() => () => {
     if (previewRef.current) URL.revokeObjectURL(previewRef.current);
@@ -223,45 +250,45 @@ export function ProfileForm({
   return <>
     <MemberPersonalDetails userId={userId} />
     <div className="avatar-editor" aria-busy={uploading}>
-      <button className="avatar-picker" type="button" onClick={() => inputRef.current?.click()} disabled={busy} aria-label={avatarUrl ? "Change profile photo" : "Upload profile photo"}>
+      <button className="avatar-picker" type="button" onClick={() => inputRef.current?.click()} disabled={busy} aria-label={avatarUrl ? (ru ? "Изменить фотографию профиля" : "Change profile photo") : (ru ? "Загрузить фотографию профиля" : "Upload profile photo")}>
         {avatarUrl
-          ? <Image className="profile-avatar" src={avatarUrl} alt="Your profile photo" width={112} height={112} unoptimized />
+          ? <Image className="profile-avatar" src={avatarUrl} alt={ru ? "Ваша фотография профиля" : "Your profile photo"} width={112} height={112} unoptimized />
           : <span className="profile-avatar profile-placeholder" aria-hidden="true">{initials}</span>}
         <span className="avatar-camera" aria-hidden="true"><Camera size={18} /></span>
       </button>
       <div className="avatar-editor-copy">
-        <strong>Profile photo</strong>
-        <span>JPEG, PNG, WebP or HEIC · up to 20 MB. Photos are prepared as JPEG; HEIC requires browser support.</span>
+        <strong>{ru ? "Фотография профиля" : "Profile photo"}</strong>
+        <span>{ru ? "JPEG, PNG, WebP или HEIC · до 20 МБ. Фотографии подготавливаются в формате JPEG; для HEIC нужна поддержка браузера." : "JPEG, PNG, WebP or HEIC · up to 20 MB. Photos are prepared as JPEG; HEIC requires browser support."}</span>
         <div className="avatar-actions">
           <button className="button button-outline-dark button-compact" type="button" onClick={() => inputRef.current?.click()} disabled={busy}>
-            <Camera size={16} />{uploading ? "Uploading…" : avatarPath || avatarUrl ? "Change photo" : "Upload photo"}
+            <Camera size={16} />{uploading ? (ru ? "Загружаем…" : "Uploading…") : avatarPath || avatarUrl ? (ru ? "Изменить фото" : "Change photo") : (ru ? "Загрузить фото" : "Upload photo")}
           </button>
-          {avatarPath && <button className="avatar-remove" type="button" onClick={removePhoto} disabled={busy}><Trash2 size={16} />Remove photo</button>}
+          {avatarPath && <button className="avatar-remove" type="button" onClick={removePhoto} disabled={busy}><Trash2 size={16} />{ru ? "Удалить фото" : "Remove photo"}</button>}
         </div>
       </div>
-      <input ref={inputRef} className="sr-only" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif" onChange={event=>void choosePhoto(event)} disabled={busy} aria-label="Choose a profile photo" />
+      <input ref={inputRef} className="sr-only" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif" onChange={event=>void choosePhoto(event)} disabled={busy} aria-label={ru ? "Выбрать фотографию профиля" : "Choose a profile photo"} />
     </div>
-    {noticeArea==="photo" && notice && <p className={`form-status ${notice.kind}`} role="status" aria-live="polite">{notice.text}</p>}
-    {uploading && <p className="form-status" role="status">Preparing and uploading your photo… Keep this page open.</p>}
-    {cropFile && cropUrl && <div className="modal-backdrop" role="presentation"><section className="avatar-crop-dialog" role="dialog" aria-modal="true" aria-labelledby="avatar-crop-title"><span className="eyebrow">Profile photo</span><h2 id="avatar-crop-title">Frame your photo</h2><p>Move, zoom, and preview the square image before it is saved.</p><div className="avatar-crop-preview"><Image src={cropUrl} alt="Photo crop preview" width={280} height={280} unoptimized style={{ transform: `translate(${cropX * 12}%, ${cropY * 12}%) scale(${cropZoom})` }} /></div><label>Zoom<input type="range" min="1" max="2.5" step="0.05" value={cropZoom} onChange={(event) => setCropZoom(Number(event.target.value))} /></label><label>Horizontal position<input type="range" min="-1" max="1" step="0.05" value={cropX} onChange={(event) => setCropX(Number(event.target.value))} /></label><label>Vertical position<input type="range" min="-1" max="1" step="0.05" value={cropY} onChange={(event) => setCropY(Number(event.target.value))} /></label><PhotoConsent checked={photoConsent} onChange={setPhotoConsent} /><div className="public-actions"><button className="button button-outline-dark" type="button" onClick={cancelCrop} disabled={uploading}>Cancel</button><button className="button button-primary" type="button" onClick={saveCroppedPhoto} disabled={uploading || !photoConsent}>{uploading ? "Saving…" : "Save photo"}</button></div></section></div>}
+    {noticeArea==="photo" && notice && <p className={`form-status ${notice.kind}`} role="status" aria-live="polite">{noticeText}</p>}
+    {uploading && <p className="form-status" role="status">{ru ? "Подготавливаем и загружаем фото… Не закрывайте страницу." : "Preparing and uploading your photo… Keep this page open."}</p>}
+    {cropFile && cropUrl && <div className="modal-backdrop" role="presentation"><section className="avatar-crop-dialog" role="dialog" aria-modal="true" aria-labelledby="avatar-crop-title" lang={ru ? "ru" : "en"}><span className="eyebrow">{ru ? "Фотография профиля" : "Profile photo"}</span><h2 id="avatar-crop-title">{ru ? "Кадрирование фото" : "Frame your photo"}</h2><p>{ru ? "Переместите и увеличьте изображение, затем проверьте квадратную область перед сохранением." : "Move, zoom, and preview the square image before it is saved."}</p><div className="avatar-crop-preview"><Image src={cropUrl} alt={ru ? "Предварительный просмотр обрезки фото" : "Photo crop preview"} width={280} height={280} unoptimized style={{ transform: `translate(${cropX * 12}%, ${cropY * 12}%) scale(${cropZoom})` }} /></div><label>{ru ? "Масштаб" : "Zoom"}<input type="range" min="1" max="2.5" step="0.05" value={cropZoom} onChange={(event) => setCropZoom(Number(event.target.value))} /></label><label>{ru ? "Положение по горизонтали" : "Horizontal position"}<input type="range" min="-1" max="1" step="0.05" value={cropX} onChange={(event) => setCropX(Number(event.target.value))} /></label><label>{ru ? "Положение по вертикали" : "Vertical position"}<input type="range" min="-1" max="1" step="0.05" value={cropY} onChange={(event) => setCropY(Number(event.target.value))} /></label><PhotoConsent checked={photoConsent} onChange={setPhotoConsent} /><div className="public-actions"><button className="button button-outline-dark" type="button" onClick={cancelCrop} disabled={uploading}>{ru ? "Отмена" : "Cancel"}</button><button className="button button-primary" type="button" onClick={saveCroppedPhoto} disabled={uploading || !photoConsent}>{uploading ? (ru ? "Сохраняем…" : "Saving…") : (ru ? "Сохранить фото" : "Save photo")}</button></div></section></div>}
     <form className="account-form" onSubmit={submit} aria-busy={saving}><DataNotice kind="profile" />
-      <label>Display name<input name="display_name" value={displayName} onChange={(event) => setDisplayName(event.target.value)} maxLength={80} autoComplete="name" required={onboarding} disabled={busy} /></label>
-      <label>Telegram username<input name="telegram_username" defaultValue={initialProfile.telegram_username ?? ""} pattern="@?[A-Za-z0-9_]{5,32}" placeholder="@username" disabled={busy} /></label>
-      <label>English level<select name="english_level" value={englishLevel} onChange={(event) => setEnglishLevel(event.target.value)} disabled={busy}><option value="">Choose your level</option><option value="beginner">Beginner</option><option value="elementary">Elementary</option><option value="pre-intermediate">Pre-intermediate</option><option value="intermediate">Intermediate</option><option value="upper-intermediate">Upper-intermediate</option><option value="advanced">Advanced</option></select></label>
-      <button className="button button-primary" disabled={busy}>{saving ? "Saving…" : onboarding ? "Complete profile" : "Save profile"}</button>
-      {noticeArea==="profile" && notice && <p className={`form-status ${notice.kind}`} role="status" aria-live="polite">{notice.text}</p>}
+      <label>{ru ? "Отображаемое имя" : "Display name"}<input name="display_name" value={displayName} onChange={(event) => setDisplayName(event.target.value)} maxLength={80} autoComplete="name" required={onboarding} disabled={busy} /></label>
+      <label>{ru ? "Имя пользователя в Telegram" : "Telegram username"}<input name="telegram_username" defaultValue={initialProfile.telegram_username ?? ""} pattern="@?[A-Za-z0-9_]{5,32}" placeholder="@username" disabled={busy} /></label>
+      <label>{ru ? "Уровень английского" : "English level"}<select name="english_level" value={englishLevel} onChange={(event) => setEnglishLevel(event.target.value)} disabled={busy}><option value="">{ru ? "Выберите уровень" : "Choose your level"}</option><option value="beginner">{ru ? "Начальный" : "Beginner"}</option><option value="elementary">{ru ? "Элементарный" : "Elementary"}</option><option value="pre-intermediate">{ru ? "Ниже среднего" : "Pre-intermediate"}</option><option value="intermediate">{ru ? "Средний" : "Intermediate"}</option><option value="upper-intermediate">{ru ? "Выше среднего" : "Upper-intermediate"}</option><option value="advanced">{ru ? "Продвинутый" : "Advanced"}</option></select></label>
+      <button className="button button-primary" disabled={busy}>{saving ? (ru ? "Сохраняем…" : "Saving…") : onboarding ? (ru ? "Заполнить профиль" : "Complete profile") : (ru ? "Сохранить профиль" : "Save profile")}</button>
+      {noticeArea==="profile" && notice && <p className={`form-status ${notice.kind}`} role="status" aria-live="polite">{noticeText}</p>}
     </form>
     {!onboarding && <section className="account-deletion-request" aria-labelledby="deletion-request-title">
       <div>
-        <p className="dashboard-kicker">Account and data</p>
-        <h2 id="deletion-request-title">Request account deletion</h2><a href="/privacy-requests/">Виды запросов и безопасная подготовка / Prepare a privacy request</a>
-        <p>A deletion request is reviewed by the club before any account or member data is removed. Your bookings, attendance history, rewards, and question progress may no longer be available afterwards. Send your request to <SupportEmail />.</p>
+        <p className="dashboard-kicker">{ru ? "Аккаунт и данные" : "Account and data"}</p>
+        <h2 id="deletion-request-title">{ru ? "Запросить удаление аккаунта" : "Request account deletion"}</h2><a href="/privacy-requests/">{ru ? "Виды запросов и безопасная подготовка" : "Prepare a privacy request"}</a>
+        <p>{ru ? <>Клуб проверит запрос перед удалением аккаунта или данных участника. После удаления записи, история посещений, награды и прогресс по вопросам могут стать недоступны. Отправьте запрос на адрес <SupportEmail />.</> : <>A deletion request is reviewed by the club before any account or member data is removed. Your bookings, attendance history, rewards, and question progress may no longer be available afterwards. Send your request to <SupportEmail />.</>}</p>
       </div>
-      {!deletionRequestOpen ? <button className="button button-outline-dark button-compact" type="button" onClick={() => setDeletionRequestOpen(true)}>Request deletion</button> : <div className="deletion-confirmation">
-        <label><input type="checkbox" checked={deletionConfirmed} onChange={(event) => setDeletionConfirmed(event.target.checked)} />I understand that this is a deletion request and that the club will verify it before acting.</label>
+      {!deletionRequestOpen ? <button className="button button-outline-dark button-compact" type="button" onClick={() => setDeletionRequestOpen(true)}>{ru ? "Запросить удаление" : "Request deletion"}</button> : <div className="deletion-confirmation">
+        <label><input type="checkbox" checked={deletionConfirmed} onChange={(event) => setDeletionConfirmed(event.target.checked)} />{ru ? "Я понимаю, что это запрос на удаление и клуб проверит его перед выполнением." : "I understand that this is a deletion request and that the club will verify it before acting."}</label>
         <div className="account-actions">
-          <a className="button button-outline-dark button-compact" href="/privacy-requests/" aria-disabled={!deletionConfirmed} onClick={(event) => { if (!deletionConfirmed) event.preventDefault(); }}>Prepare a private deletion request</a>
-          <button className="button button-compact" type="button" onClick={() => { setDeletionRequestOpen(false); setDeletionConfirmed(false); }}>Cancel</button>
+          <a className="button button-outline-dark button-compact" href="/privacy-requests/" aria-disabled={!deletionConfirmed} onClick={(event) => { if (!deletionConfirmed) event.preventDefault(); }}>{ru ? "Подготовить личный запрос" : "Prepare a private deletion request"}</a>
+          <button className="button button-compact" type="button" onClick={() => { setDeletionRequestOpen(false); setDeletionConfirmed(false); }}>{ru ? "Отмена" : "Cancel"}</button>
         </div>
       </div>}
     </section>}

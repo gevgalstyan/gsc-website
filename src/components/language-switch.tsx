@@ -1,7 +1,13 @@
 "use client";
 import { useDashboardLanguage } from "@/hooks/use-dashboard-language";
-/** Shared preference; only surfaces with reviewed translations opt into it. */
+import { useEffect } from "react";
+
+/** One persistent site language control shared by public and dashboard chrome. */
 export function LanguageSwitch() {
   const { language, setLanguage } = useDashboardLanguage();
-  return <button type="button" className="language-switch" aria-label={language === "en" ? "Switch help and policies to Russian" : "Переключить справку и документы на английский"} onClick={() => setLanguage(language === "en" ? "ru" : "en")}><span lang="en">EN</span><span aria-hidden="true"> / </span><span lang="ru">РУ</span><span className="sr-only"> ({language})</span></button>;
+  useEffect(() => { document.documentElement.lang = language; }, [language]);
+  return <div className="language-switch-group" role="group" aria-label={language === "ru" ? "Язык сайта" : "Website language"}>
+    <button type="button" className="language-switch" lang="en" aria-label="English" aria-pressed={language === "en"} onClick={() => { if (language !== "en") setLanguage("en"); }}>EN</button>
+    <button type="button" className="language-switch" lang="ru" aria-label="Русский" aria-pressed={language === "ru"} onClick={() => { if (language !== "ru") setLanguage("ru"); }}>РУ</button>
+  </div>;
 }

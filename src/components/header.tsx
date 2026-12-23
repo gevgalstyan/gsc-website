@@ -18,6 +18,7 @@ import { navigation } from "@/lib/site-data";
 import type { Viewer } from "@/lib/viewer";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import { useBrowserViewer } from "@/hooks/use-browser-viewer";
+import { useDashboardLanguage } from "@/hooks/use-dashboard-language";
 
 // ======================================================
 // DESKTOP / MOBILE NAVIGATION
@@ -32,6 +33,8 @@ export function Header({ onAuth, viewer, liveViewer }: { onAuth?: () => void; vi
   const profileRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const router = useRouter();
+  const { language } = useDashboardLanguage();
+  const ru = language === "ru";
   const isAuthenticated = browserViewer.role !== "loggedOut";
 
   // Locks background scrolling and traps keyboard focus while the mobile drawer is open.
@@ -112,11 +115,11 @@ export function Header({ onAuth, viewer, liveViewer }: { onAuth?: () => void; vi
       <b>{browserViewer.name}</b><ChevronDown size={15} />
     </button>
     {profileOpen && <div className="profile-menu" role="menu">
-      <Link href="/account" role="menuitem" onClick={() => setProfileOpen(false)}>My account</Link>
-      <Link href="/account#settings" role="menuitem" onClick={() => setProfileOpen(false)}>Profile</Link>
-      <Link href="/account#bookings" role="menuitem" onClick={() => setProfileOpen(false)}>Meetups &amp; bookings</Link>
-      {browserViewer.role === "admin" && <Link href="/admin" role="menuitem" onClick={() => setProfileOpen(false)}>Admin dashboard</Link>}
-      <button type="button" role="menuitem" onClick={signOut}>Log out</button>
+      <Link href="/account" role="menuitem" onClick={() => setProfileOpen(false)}>{ru ? "Личный кабинет" : "My account"}</Link>
+      <Link href="/account#settings" role="menuitem" onClick={() => setProfileOpen(false)}>{ru ? "Профиль" : "Profile"}</Link>
+      <Link href="/account#bookings" role="menuitem" onClick={() => setProfileOpen(false)}>{ru ? "Встречи и записи" : "Meetups & bookings"}</Link>
+      {browserViewer.role === "admin" && <Link href="/admin" role="menuitem" onClick={() => setProfileOpen(false)}>{ru ? "Панель администратора" : "Admin dashboard"}</Link>}
+      <button type="button" role="menuitem" onClick={signOut}>{ru ? "Выйти" : "Log out"}</button>
     </div>}
   </div>;
 
@@ -124,42 +127,42 @@ export function Header({ onAuth, viewer, liveViewer }: { onAuth?: () => void; vi
     <header className="site-header">
       <div className="header-inner">
         <Link className="wordmark" href="/" aria-label="GSC home">
-          <Image src="/gsc-logo.jpg" alt="Galstyan’s Speaking Club logo" width={48} height={48} loading="eager" />
+          <Image src="/gsc-logo.jpg" alt={ru ? "Логотип Galstyan’s Speaking Club" : "Galstyan’s Speaking Club logo"} width={48} height={48} loading="eager" />
           <span><b>Galstyan&apos;s</b><small>Speaking Club</small></span>
         </Link>
-        <nav className="desktop-nav" aria-label="Main navigation">
-          {navigation.map((item) => <Link prefetch={false} className={isActive(item.href) ? "active" : undefined} aria-current={isActive(item.href) ? "page" : undefined} key={item.href} href={item.href}>{item.label}</Link>)}
+        <nav className="desktop-nav" aria-label={ru ? "Главная навигация" : "Main navigation"}>
+          {navigation.map((item) => <Link prefetch={false} className={isActive(item.href) ? "active" : undefined} aria-current={isActive(item.href) ? "page" : undefined} key={item.href} href={item.href}>{ru ? ({Home:"Главная",About:"О клубе",Meetups:"Встречи",Questions:"Вопросы", "How it works":"Как это работает",Community:"Сообщество",FAQ:"Вопросы и ответы",Contact:"Контакты"}[item.label] ?? item.label) : item.label}</Link>)}
         </nav>
         <div className="header-actions">
           <LanguageSwitch />
           <ThemeToggle compact />
           {isAuthenticated && <NotificationBell key={browserViewer.userId} initialNotifications={browserViewer.notifications} />}
-          {browserViewer.authLoading ? <span role="status">Checking access…</span> : isAuthenticated ? profileControl : onAuth ? <button className="button button-small button-outline desktop-auth" onClick={openAuth}>{privacyProtectionEnabled ? "Sign in" : "Join / Login"}</button> : <Link className="button button-small button-outline desktop-auth" href="/?auth=login">{privacyProtectionEnabled ? "Sign in" : "Join / Login"}</Link>}
-          <button ref={menuButtonRef} className="menu-button" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} aria-controls="mobile-navigation"><Menu /></button>
+          {browserViewer.authLoading ? <span role="status">{ru ? "Проверяем доступ…" : "Checking access…"}</span> : isAuthenticated ? profileControl : onAuth ? <button className="button button-small button-outline desktop-auth" onClick={openAuth}>{privacyProtectionEnabled ? (ru ? "Войти" : "Sign in") : (ru ? "Вступить / Войти" : "Join / Login")}</button> : <Link className="button button-small button-outline desktop-auth" href="/?auth=login">{privacyProtectionEnabled ? (ru ? "Войти" : "Sign in") : (ru ? "Вступить / Войти" : "Join / Login")}</Link>}
+          <button ref={menuButtonRef} className="menu-button" onClick={() => setOpen(true)} aria-label={ru ? "Открыть меню" : "Open menu"} aria-expanded={open} aria-controls="mobile-navigation"><Menu /></button>
         </div>
       </div>
       {open && (
-        <div ref={drawerRef} id="mobile-navigation" className="mobile-drawer" role="dialog" aria-modal="true" aria-label="Navigation menu">
+        <div ref={drawerRef} id="mobile-navigation" className="mobile-drawer" role="dialog" aria-modal="true" aria-label={ru ? "Меню навигации" : "Navigation menu"}>
           <div className="drawer-head">
-            <span className="eyebrow">Navigate</span>
-            <button className="menu-button" onClick={() => { closeMenu(); menuButtonRef.current?.focus(); }} aria-label="Close menu"><X /></button>
+            <span className="eyebrow">{ru ? "Навигация" : "Navigate"}</span>
+            <button className="menu-button" onClick={() => { closeMenu(); menuButtonRef.current?.focus(); }} aria-label={ru ? "Закрыть меню" : "Close menu"}><X /></button>
           </div>
-          <nav aria-label="Mobile navigation">
+          <nav aria-label={ru ? "Мобильная навигация" : "Mobile navigation"}>
             {navigation.map((item, index) => (
               <Link prefetch={false} className={isActive(item.href) ? "active" : undefined} aria-current={isActive(item.href) ? "page" : undefined} key={item.href} href={item.href} onClick={closeMenu}>
-                <span>0{index + 1}</span>{item.label}
+                <span>0{index + 1}</span>{ru ? ({Home:"Главная",About:"О клубе",Meetups:"Встречи",Questions:"Вопросы", "How it works":"Как это работает",Community:"Сообщество",FAQ:"Вопросы и ответы",Contact:"Контакты"}[item.label] ?? item.label) : item.label}
               </Link>
             ))}
           </nav>
-          {browserViewer.authLoading ? <p role="status">Checking access…</p> : isAuthenticated ? <div className="mobile-account-panel">
-            <div className="mobile-account-heading">{browserViewer.avatarUrl ? <Image src={browserViewer.avatarUrl} alt="" width={38} height={38} unoptimized /> : <span>{profileInitial}</span>}<div><small>Signed in as</small><strong>{browserViewer.name}</strong></div></div>
-            <Link className="mobile-profile-link" href="/account" onClick={closeMenu}><UserCircle size={18} />My account</Link>
-            <Link className="mobile-profile-link" href="/account#settings" onClick={closeMenu}>Profile</Link>
-            <Link className="mobile-profile-link" href="/account#bookings" onClick={closeMenu}>Meetups &amp; bookings</Link>
-            {browserViewer.role === "admin" && <Link className="mobile-profile-link" href="/admin" onClick={closeMenu}>Admin dashboard</Link>}
-            <button className="mobile-logout" type="button" onClick={signOut}>Log out</button>
-          </div> : onAuth ? <button className="button button-primary mobile-auth-action" onClick={() => { closeMenu(); openAuth(); }}>{privacyProtectionEnabled ? "Sign in" : "Join / Login"}</button> : <Link className="button button-primary mobile-auth-action" href="/?auth=login" onClick={closeMenu}>{privacyProtectionEnabled ? "Sign in" : "Join / Login"}</Link>}
-          <p>English ON. <span>•</span> Sergiev Posad</p>
+          {browserViewer.authLoading ? <p role="status">{ru ? "Проверяем доступ…" : "Checking access…"}</p> : isAuthenticated ? <div className="mobile-account-panel">
+            <div className="mobile-account-heading">{browserViewer.avatarUrl ? <Image src={browserViewer.avatarUrl} alt="" width={38} height={38} unoptimized /> : <span>{profileInitial}</span>}<div><small>{ru ? "Вход выполнен:" : "Signed in as"}</small><strong>{browserViewer.name}</strong></div></div>
+            <Link className="mobile-profile-link" href="/account" onClick={closeMenu}><UserCircle size={18} />{ru ? "Личный кабинет" : "My account"}</Link>
+            <Link className="mobile-profile-link" href="/account#settings" onClick={closeMenu}>{ru ? "Профиль" : "Profile"}</Link>
+            <Link className="mobile-profile-link" href="/account#bookings" onClick={closeMenu}>{ru ? "Встречи и записи" : "Meetups & bookings"}</Link>
+            {browserViewer.role === "admin" && <Link className="mobile-profile-link" href="/admin" onClick={closeMenu}>{ru ? "Панель администратора" : "Admin dashboard"}</Link>}
+            <button className="mobile-logout" type="button" onClick={signOut}>{ru ? "Выйти" : "Log out"}</button>
+          </div> : onAuth ? <button className="button button-primary mobile-auth-action" onClick={() => { closeMenu(); openAuth(); }}>{privacyProtectionEnabled ? (ru ? "Войти" : "Sign in") : (ru ? "Вступить / Войти" : "Join / Login")}</button> : <Link className="button button-primary mobile-auth-action" href="/?auth=login" onClick={closeMenu}>{privacyProtectionEnabled ? (ru ? "Войти" : "Sign in") : (ru ? "Вступить / Войти" : "Join / Login")}</Link>}
+          <p>{ru ? "Говорим по-английски." : "English ON."} <span>•</span> {ru ? "Сергиев Посад" : "Sergiev Posad"}</p>
         </div>
       )}
     </header>
